@@ -16,7 +16,7 @@
     "team": "/team/",
 
     "configuring": "/docs/latest/use/configure/",
-    "fixProblems": "/docs/latest/use/command-line-interface#fix-problems/",
+    "fixProblems": "/docs/latest/use/command-line-interface#fix-problems",
 
     "donate": "/donate/",
     "openCollective": "https://opencollective.com/eslint",
