@@ -35,10 +35,13 @@ const pageTitle = site.shared.title_format.replace(
 );
 const pageDesc = site.shared.description;
 
-// the English 404 page is published as /404.html rather than /404/
-const pagePath =
-	Astro.url.pathname === "/404/" ? "/404.html" : Astro.url.pathname;
-const pageUrl = `https://${site.hostname}${pagePath}`;
+// "not found" pages are shown at any URL, so they don't have a URL of their own
+const isNotFound = hook === "404_page";
+const pagePath = Astro.url.pathname;
+const pageUrl = isNotFound
+	? undefined
+	: (canonical ?? `https://${site.hostname}${pagePath}`);
+const shareUrl = isNotFound ? undefined : `https://${site.hostname}${pagePath}`;
 const coverImage =
 	Astro.props.coverImage ?? `https://${site.hostname}/icon-512.png`;
 const coverImageAlt = Astro.props.coverImageAlt ?? site.shared.eslint_logo_alt;
@@ -65,7 +68,7 @@ const alternates = multilingual
 		<!-- SEO -->
 		<title>{pageTitle}</title>
 		<meta name="description" content={pageDesc} />
-		<link rel="canonical" href={canonical ?? pageUrl} />
+		{pageUrl && <link rel="canonical" href={pageUrl} />}
 		{alternates.map(alternate => (
 			<link
 				rel="alternate"
@@ -99,7 +102,7 @@ const alternates = multilingual
 		<meta property="og:image:alt" content={coverImageAlt} />
 		<meta property="og:locale" content={site.locale.replaceAll("-", "_")} />
 		<meta property="og:type" content="website" />
-		<meta property="og:url" content={pageUrl} />
+		{shareUrl && <meta property="og:url" content={shareUrl} />}
 		<!-- Twitter -->
 		<meta name="twitter:title" content={pageTitle} />
 		<meta name="twitter:card" content="summary_large_image" />
