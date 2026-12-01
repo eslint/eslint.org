@@ -2,23 +2,12 @@
 /**
  * @fileoverview Links to the other pages of a paginated list.
  */
+import type { Page } from "astro";
 import { fill, getSite } from "../lib/site";
 
 interface Props {
-	currentPage: number;
-	totalPages: number;
-
-	/** The URL of the first page. */
-	first: string;
-
-	/** The URL of the last page. */
-	last: string;
-
-	/** The URL of the previous page, if there is one. */
-	previous?: string | null;
-
-	/** The URL of the next page, if there is one. */
-	next?: string | null;
+	/** The page of the list, as created by `paginate()`. */
+	page: Page;
 
 	/** Whether to show the links when there is only one page. */
 	alwaysShowLinks?: boolean;
@@ -26,15 +15,9 @@ interface Props {
 
 const site = await getSite(Astro.currentLocale);
 const text = site.blog_page.pagination;
-const {
-	currentPage,
-	totalPages,
-	first,
-	last,
-	previous,
-	next,
-	alwaysShowLinks = false,
-} = Astro.props;
+const { page, alwaysShowLinks = false } = Astro.props;
+const { currentPage, lastPage: totalPages } = page;
+const { first, last, prev: previous, next } = page.url;
 const status = fill(text.status, {
 	PAGE_NUMBER: currentPage,
 	TOTAL_PAGE_COUNT: totalPages,

@@ -184,6 +184,7 @@ function createRedirects(site, translations, englishSections, imageRedirects) {
 # Internal Redirects
 /demo/*                             /play/:splat 302!
 /sitemap.xml                        /sitemap-0.xml 301!
+/blog/page/:page                    /blog/:page/ 301!
 `);
 
 	if (locals.docs_latest) {

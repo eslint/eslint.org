@@ -19,7 +19,7 @@ import matter from "gray-matter";
 const BLOG_DIR = new URL("../content/blog/", import.meta.url);
 const DATED_FILENAME = /^(?<date>\d{4}-\d{2}-\d{2})-(?<slug>.+)\.md$/u;
 
-// later pages of paginated lists (`/blog/page/2/`) and the "not found" pages
+// later pages of paginated lists (`/blog/2/`) and the "not found" pages
 // of translations (`/ja/404/`) aren't listed
 const UNLISTED_PAGE = /\/\d+\/$/u;
 

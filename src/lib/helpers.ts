@@ -5,6 +5,9 @@
 
 type Attributes = Record<string, string>;
 
+// the later pages of the list of all blog posts, such as `/blog/2/`
+const BLOG_LIST_PAGE = /^\/blog\/\d+\/$/u;
+
 /**
  * Determines if a link points to the current page or one of its ancestors.
  * @param itemUrl The URL of the link in question.
@@ -34,7 +37,7 @@ export function setBlogActiveState(
 	itemUrl: string,
 	pageUrl: string,
 ): Attributes {
-	return itemUrl === pageUrl || pageUrl.indexOf("/blog/page/") >= 0
+	return itemUrl === pageUrl || BLOG_LIST_PAGE.test(pageUrl)
 		? { "aria-current": "page" }
 		: {};
 }

@@ -10,43 +10,40 @@ import Pagination from "@/components/Pagination.astro";
 import BlogLayout from "@/layouts/BlogLayout.astro";
 import {
 	getCardProps,
+	getCategories,
 	getPublishedPosts,
-	paginateByCategory,
+	POSTS_PER_CATEGORY_PAGE,
 } from "@/lib/blog";
 import { getAuthors } from "@/lib/data";
 
-export const getStaticPaths = (async () => {
+export const getStaticPaths = (async ({ paginate }) => {
 	const posts = await getPublishedPosts();
 
-	return paginateByCategory(posts).map(category => ({
-		params: { slug: category.slug },
-		props: { category },
-	}));
+	return getCategories(posts).flatMap(category =>
+		paginate(
+			posts.filter(post => post.data.categories.includes(category.title)),
+			{
+				params: { category: category.slug },
+				props: { category },
+				pageSize: POSTS_PER_CATEGORY_PAGE,
+			},
+		),
+	);
 }) satisfies GetStaticPaths;
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-const { category } = Astro.props;
+const { category, page } = Astro.props;
 const authors = await getAuthors();
-const getPageUrl = (slug: string | null) =>
-	slug ? `/blog/category/${slug}` : null;
 ---
 
 <BlogLayout hook="category_page" title={category.title}>
 	<h2 hidden>{category.title}</h2>
 	<div class="blog-posts">
-		{category.items.map(post => (
+		{page.data.map(post => (
 			<Card {...getCardProps(post, authors)} />
 		))}
 	</div>
 
-	<Pagination
-		slot="pagination"
-		currentPage={category.currentPage}
-		totalPages={category.totalPages}
-		first={getPageUrl(category.hrefs.first)!}
-		last={getPageUrl(category.hrefs.last)!}
-		previous={getPageUrl(category.hrefs.previous)}
-		next={getPageUrl(category.hrefs.next)}
-	/>
+	<Pagination slot="pagination" page={page} />
 </BlogLayout>

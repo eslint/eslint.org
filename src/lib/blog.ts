@@ -25,22 +25,6 @@ export interface Category {
 	totalItems: number;
 }
 
-export interface CategoryPage {
-	title: string;
-	slug: string;
-	currentPage: number;
-	totalItems: number;
-	totalPages: number;
-	items: Post[];
-	hrefs: {
-		all: string[];
-		first: string;
-		last: string;
-		next: string | null;
-		previous: string | null;
-	};
-}
-
 //-----------------------------------------------------------------------------
 // Data
 //-----------------------------------------------------------------------------
@@ -168,43 +152,4 @@ export function getCategories(posts: Post[]): Category[] {
 		totalItems: posts.filter(post => post.data.categories.includes(title))
 			.length,
 	}));
-}
-
-/**
- * Splits the posts of each category into pages. The first page of a category
- * has the slug of the category (`release-notes`) and the following pages add
- * the page number (`release-notes/2`).
- */
-export function paginateByCategory(
-	posts: Post[],
-	itemsPerPage = POSTS_PER_CATEGORY_PAGE,
-): CategoryPage[] {
-	return getCategories(posts).flatMap(category => {
-		const postsInCategory = posts.filter(post =>
-			post.data.categories.includes(category.title),
-		);
-		const totalPages = Math.ceil(postsInCategory.length / itemsPerPage);
-		const slugs = Array.from({ length: totalPages }, (_, index) =>
-			index === 0 ? category.slug : `${category.slug}/${index + 1}`,
-		);
-
-		return slugs.map((slug, index) => ({
-			title: category.title,
-			slug,
-			currentPage: index + 1,
-			totalItems: postsInCategory.length,
-			totalPages,
-			items: postsInCategory.slice(
-				index * itemsPerPage,
-				(index + 1) * itemsPerPage,
-			),
-			hrefs: {
-				all: slugs,
-				first: slugs[0],
-				last: slugs.at(-1)!,
-				next: slugs[index + 1] ?? null,
-				previous: slugs[index - 1] ?? null,
-			},
-		}));
-	});
 }

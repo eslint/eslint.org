@@ -1,7 +1,7 @@
 ---
 /**
  * @fileoverview The list of all blog posts. The first page is `/blog/` and
- * the following pages are `/blog/page/2/`, `/blog/page/3/`, and so on.
+ * the following pages are `/blog/2/`, `/blog/3/`, and so on.
  */
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import Card from "@/components/Card.astro";
@@ -10,46 +10,23 @@ import BlogLayout from "@/layouts/BlogLayout.astro";
 import { getCardProps, getPosts, POSTS_PER_PAGE } from "@/lib/blog";
 import { getAuthors } from "@/lib/data";
 
-export const getStaticPaths = (async () => {
-	const posts = await getPosts();
-	const totalPages = Math.ceil(posts.length / POSTS_PER_PAGE);
-
-	return Array.from({ length: totalPages }, (_, index) => ({
-		params: { page: index === 0 ? undefined : `page/${index + 1}` },
-		props: {
-			posts: posts.slice(
-				index * POSTS_PER_PAGE,
-				(index + 1) * POSTS_PER_PAGE,
-			),
-			currentPage: index + 1,
-			totalPages,
-		},
-	}));
-}) satisfies GetStaticPaths;
+export const getStaticPaths = (async ({ paginate }) =>
+	paginate(await getPosts(), {
+		pageSize: POSTS_PER_PAGE,
+	})) satisfies GetStaticPaths;
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-const { posts, currentPage, totalPages } = Astro.props;
+const { page } = Astro.props;
 const authors = await getAuthors();
-const getPageUrl = (page: number) =>
-	page === 1 ? "/blog/" : `/blog/page/${page}/`;
 ---
 
 <BlogLayout hook="blog_page">
 	<div class="blog-posts">
-		{posts.map(post => (
+		{page.data.map(post => (
 			<Card {...getCardProps(post, authors)} />
 		))}
 	</div>
 
-	<Pagination
-		slot="pagination"
-		currentPage={currentPage}
-		totalPages={totalPages}
-		first={getPageUrl(1)}
-		last={getPageUrl(totalPages)}
-		previous={currentPage > 1 ? getPageUrl(currentPage - 1) : null}
-		next={currentPage < totalPages ? getPageUrl(currentPage + 1) : null}
-		alwaysShowLinks
-	/>
+	<Pagination slot="pagination" page={page} alwaysShowLinks />
 </BlogLayout>
