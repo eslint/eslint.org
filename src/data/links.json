@@ -5,20 +5,20 @@
     "mastodon": "https://fosstodon.org/@eslint",
     "twitter": "https://twitter.com/geteslint",
 
-    "blog": "/blog",
+    "blog": "/blog/",
     "docs": "/docs/latest/",
-    "playground": "/play",
+    "playground": "/play/",
     "codeExplorer": "https://explorer.eslint.org/",
-    "getStarted": "/docs/latest/use/getting-started",
-    "sponsors": "/sponsors",
-    "branding": "/branding",
+    "getStarted": "/docs/latest/use/getting-started/",
+    "sponsors": "/sponsors/",
+    "branding": "/branding/",
     "store": "https://eslint.threadless.com",
-    "team": "/team",
+    "team": "/team/",
 
     "configuring": "/docs/latest/use/configure/",
     "fixProblems": "/docs/latest/use/command-line-interface#fix-problems",
 
-    "donate": "/donate",
+    "donate": "/donate/",
     "openCollective": "https://opencollective.com/eslint",
     "githubSponsors": "https://github.com/sponsors/eslint"
 }
