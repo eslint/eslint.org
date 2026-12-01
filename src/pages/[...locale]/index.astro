@@ -1,35 +1,29 @@
 ---
-import Ad from "../../components/Ad.astro";
-import Card from "../../components/Card.astro";
-import DonationItem from "../../components/DonationItem.astro";
-import HeaderAnimation from "../../components/HeaderAnimation.astro";
-import ResponsiveImage from "../../components/ResponsiveImage.astro";
-import Stat from "../../components/Stat.astro";
-import TestimonialsSlider from "../../components/TestimonialsSlider.astro";
-import MainLayout from "../../layouts/MainLayout.astro";
-import { getCardProps, getPosts } from "../../lib/blog";
+import Ad from "@/components/Ad.astro";
+import Card from "@/components/Card.astro";
+import DonationItem from "@/components/DonationItem.astro";
+import HeaderAnimation from "@/components/HeaderAnimation.astro";
+import ResponsiveImage from "@/components/ResponsiveImage.astro";
+import Stat from "@/components/Stat.astro";
+import TestimonialsSlider from "@/components/TestimonialsSlider.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import { getCardProps, getPosts } from "@/lib/blog";
 import {
 	getAuthors,
 	getDonations,
 	getSponsors,
 	getStats,
 	techsponsors,
-} from "../../lib/data";
+} from "@/lib/data";
 import {
 	capitalize,
 	dollars,
 	formatStatsNumber,
 	readableDateFromISO,
 	shortDateFromISO,
-} from "../../lib/format";
-import { getRemoteImageWidth } from "../../lib/images";
-import {
-	fill,
-	getSite,
-	links,
-	localizeUrl,
-	getLocalePaths,
-} from "../../lib/site";
+} from "@/lib/format";
+import { getRemoteImageWidth } from "@/lib/images";
+import { fill, getSite, links, localizeUrl, getLocalePaths } from "@/lib/site";
 
 export const getStaticPaths = getLocalePaths;
 

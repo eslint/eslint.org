@@ -4,8 +4,8 @@
  */
 import type { GetStaticPaths } from "astro";
 import { render } from "astro:content";
-import PostLayout from "../../../../layouts/PostLayout.astro";
-import { getPosts, getPostUrl, type Post } from "../../../../lib/blog";
+import PostLayout from "@/layouts/PostLayout.astro";
+import { getPosts, getPostUrl, type Post } from "@/lib/blog";
 
 interface Props {
 	post: Post;

@@ -5,16 +5,16 @@
  * `/blog/category/<category>/2/`, and so on.
  */
 import type { GetStaticPaths } from "astro";
-import Card from "../../../components/Card.astro";
-import Pagination from "../../../components/Pagination.astro";
-import BlogLayout from "../../../layouts/BlogLayout.astro";
+import Card from "@/components/Card.astro";
+import Pagination from "@/components/Pagination.astro";
+import BlogLayout from "@/layouts/BlogLayout.astro";
 import {
 	getCardProps,
 	getPublishedPosts,
 	paginateByCategory,
 	type CategoryPage,
-} from "../../../lib/blog";
-import { getAuthors } from "../../../lib/data";
+} from "@/lib/blog";
+import { getAuthors } from "@/lib/data";
 
 interface Props {
 	category: CategoryPage;

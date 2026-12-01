@@ -1,16 +1,10 @@
 ---
-import Faqs from "../../components/Faqs.astro";
-import Hero from "../../components/Hero.astro";
-import MainLayout from "../../layouts/MainLayout.astro";
-import { budget, getSponsors } from "../../lib/data";
-import { dollars } from "../../lib/format";
-import {
-	fill,
-	getSite,
-	links,
-	localizeUrl,
-	getLocalePaths,
-} from "../../lib/site";
+import Faqs from "@/components/Faqs.astro";
+import Hero from "@/components/Hero.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import { budget, getSponsors } from "@/lib/data";
+import { dollars } from "@/lib/format";
+import { fill, getSite, links, localizeUrl, getLocalePaths } from "@/lib/site";
 
 export const getStaticPaths = getLocalePaths;
 

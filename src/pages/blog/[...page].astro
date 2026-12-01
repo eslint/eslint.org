@@ -4,16 +4,11 @@
  * the following pages are `/blog/page/2/`, `/blog/page/3/`, and so on.
  */
 import type { GetStaticPaths } from "astro";
-import Card from "../../components/Card.astro";
-import Pagination from "../../components/Pagination.astro";
-import BlogLayout from "../../layouts/BlogLayout.astro";
-import {
-	getCardProps,
-	getPosts,
-	POSTS_PER_PAGE,
-	type Post,
-} from "../../lib/blog";
-import { getAuthors } from "../../lib/data";
+import Card from "@/components/Card.astro";
+import Pagination from "@/components/Pagination.astro";
+import BlogLayout from "@/layouts/BlogLayout.astro";
+import { getCardProps, getPosts, POSTS_PER_PAGE, type Post } from "@/lib/blog";
+import { getAuthors } from "@/lib/data";
 
 interface Props {
 	posts: Post[];
