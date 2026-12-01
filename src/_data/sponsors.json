@@ -1,8 +1,8 @@
 {
     "totals": {
-        "annualDonations": 106092.45897239997,
-        "monthlyDonations": 8841.038247700002,
-        "sponsorCount": 137
+        "annualDonations": 103080,
+        "monthlyDonations": 8590,
+        "sponsorCount": 105
     },
     "diamond": [],
     "platinum": [],
@@ -65,7 +65,7 @@
             "url": "https://liftoff.io/",
             "image": "https://images.opencollective.com/liftoff/2d6c3b6/logo.png",
             "monthlyDonation": 500,
-            "totalDonations": 39000,
+            "totalDonations": 39500,
             "source": "opencollective",
             "tier": "silver-sponsor"
         },
@@ -101,7 +101,7 @@
             "url": "https://discord.com",
             "image": "https://images.opencollective.com/discordapp/f9645d9/logo.png",
             "monthlyDonation": 200,
-            "totalDonations": 18200,
+            "totalDonations": 18400,
             "source": "opencollective",
             "tier": "bronze-sponsor"
         },
@@ -136,17 +136,8 @@
             "url": "https://www.principal.com/about-us",
             "image": "https://images.opencollective.com/principal/431e690/logo.png",
             "monthlyDonation": 140,
-            "totalDonations": 7100,
+            "totalDonations": 7240,
             "source": "opencollective",
-            "tier": "backer"
-        },
-        {
-            "name": "juju",
-            "url": null,
-            "image": "https://github.com/juju.png",
-            "monthlyDonation": 77.14776163,
-            "totalDonations": "055.8400281056.0363021539.2947255510.0275016310.0424624185.5376718999.4764601472.46666159124.55208989124.55208989103.9277956982.5811393777.14776163",
-            "source": "thanks.dev",
             "tier": "backer"
         },
         {
@@ -156,15 +147,6 @@
             "monthlyDonation": 60,
             "totalDonations": 2040,
             "source": "opencollective",
-            "tier": "backer"
-        },
-        {
-            "name": "Sentry",
-            "url": "https://sentry.io",
-            "image": "https://github.com/getsentry.png",
-            "monthlyDonation": 57.54513796,
-            "totalDonations": "0445.40816326460.93340067460.91105300456.5440021861.4703811116.12558911426.30697155198.7050523186.16143728302.21612313220.0139270980.2617104271.2284701967.26918957285.48772580209.60328591209.70414805211.72971887211.72971887143.25614914142.19107370211.7116023568.5504542167.0642759775.1777536475.1777536475.1777536475.1777536475.1777536457.54513796",
-            "source": "thanks.dev",
             "tier": "backer"
         },
         {
@@ -185,30 +167,12 @@
             "tier": "backer"
         },
         {
-            "name": "charmed-kubernetes",
-            "url": null,
-            "image": "https://github.com/charmed-kubernetes.png",
-            "monthlyDonation": 41.22460824,
-            "totalDonations": "031.1306793531.336060066.9171802245.3145889553.1344685238.7696696164.8452393264.8452393254.4188382443.7551642141.22460824",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
             "name": "STORIS",
             "url": "https://www.storis.com/",
             "image": "https://images.opencollective.com/storis/d58857b/logo.png",
             "monthlyDonation": 35,
-            "totalDonations": 1930,
+            "totalDonations": 1965,
             "source": "opencollective",
-            "tier": "backer"
-        },
-        {
-            "name": "Frontend Masters",
-            "url": "https://FrontendMasters.com",
-            "image": "https://github.com/frontendmasters.png",
-            "monthlyDonation": 34.72949541,
-            "totalDonations": "015.8755124116.5134570116.2135154615.9458794115.8539151315.8101133352.4053066815.7938353462.0867446158.6823441856.1351804555.6041253354.9398559947.1456875611.0450076411.0450076411.0450076411.0450076411.0450076411.0450076411.0522232711.1344221611.2132473611.4548048559.0177864044.9594486342.8820776745.7864663243.7469113053.1771373349.7139531839.0324811538.7123139637.0870797134.72949541",
-            "source": "thanks.dev",
             "tier": "backer"
         },
         {
@@ -225,17 +189,8 @@
             "url": "https://www.agendrix.com/",
             "image": "https://images.opencollective.com/agendrix/32bd295/logo.png",
             "monthlyDonation": 20,
-            "totalDonations": 1135,
+            "totalDonations": 1155,
             "source": "opencollective",
-            "tier": "backer"
-        },
-        {
-            "name": "Canonical",
-            "url": "https://canonical.com",
-            "image": "https://github.com/canonical.png",
-            "monthlyDonation": 14.47036161,
-            "totalDonations": "013.1523181713.0949178512.4986023910.0441172110.0737259420.0390773720.0397015120.0402284620.0397732620.0424056214.8715717018.3015744713.9110254419.5901908819.5901908817.0911417115.5288412514.47036161",
-            "source": "thanks.dev",
             "tier": "backer"
         },
         {
@@ -252,7 +207,7 @@
             "url": "https://mfbtech.com",
             "image": "https://images.opencollective.com/mfbtech/3c62a0c/logo.png",
             "monthlyDonation": 10,
-            "totalDonations": 560,
+            "totalDonations": 570,
             "source": "opencollective",
             "tier": "backer"
         },
@@ -261,7 +216,7 @@
             "url": "https://raider.io",
             "image": "https://images.opencollective.com/raiderio_wow/6935515/logo.png",
             "monthlyDonation": 10,
-            "totalDonations": 700,
+            "totalDonations": 710,
             "source": "opencollective",
             "tier": "backer"
         },
@@ -338,39 +293,12 @@
             "tier": "backer"
         },
         {
-            "name": "square",
-            "url": null,
-            "image": "https://github.com/square.png",
-            "monthlyDonation": 9.34837858,
-            "totalDonations": "08.426817307.033780176.496383325.655986995.379024760.922801240.931320922.032353961.5062005410.174285658.446040648.596097949.896723259.896723259.302285579.34837858",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
-            "name": "canonical-launchpad",
-            "url": null,
-            "image": null,
-            "monthlyDonation": 6.39416401,
-            "totalDonations": "07.518717617.159719009.822891199.822891197.670773776.557564266.39416401",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
             "name": "CrawlJobs",
             "url": "https://www.crawljobs.com/",
             "image": "https://images.opencollective.com/crawljobs-poland/fa43a17/logo.png",
             "monthlyDonation": 6,
             "totalDonations": 1792,
             "source": "opencollective",
-            "tier": "backer"
-        },
-        {
-            "name": "Block Open Source",
-            "url": "https://block.xyz/open-source",
-            "image": "https://github.com/block.png",
-            "monthlyDonation": 5.35707154,
-            "totalDonations": "03.406750532.577835202.289833644.452156164.456149960.970635480.538141004.287286775.342948075.163306425.665920805.665920805.373885135.35707154",
-            "source": "thanks.dev",
             "tier": "backer"
         },
         {
@@ -486,7 +414,7 @@
             "url": "https://marco.solazzi.me",
             "image": "https://images.opencollective.com/marco-solazzi/1a0bd80/avatar.png",
             "monthlyDonation": 5,
-            "totalDonations": 160,
+            "totalDonations": 165,
             "source": "opencollective",
             "tier": "backer"
         },
@@ -504,7 +432,7 @@
             "url": null,
             "image": "https://images.opencollective.com/tekker/3acc0d5/avatar.png",
             "monthlyDonation": 5,
-            "totalDonations": 340,
+            "totalDonations": 345,
             "source": "opencollective",
             "tier": "backer"
         },
@@ -513,7 +441,7 @@
             "url": "http://www.nfriedly.com",
             "image": "https://images.opencollective.com/nfriedly/c7be1d5/avatar.png",
             "monthlyDonation": 5,
-            "totalDonations": 370,
+            "totalDonations": 375,
             "source": "opencollective",
             "tier": "backer"
         },
@@ -522,7 +450,7 @@
             "url": "https://about.me/peterdehaan",
             "image": "https://images.opencollective.com/pdehaan/1b46cd1/avatar.png",
             "monthlyDonation": 5,
-            "totalDonations": 415,
+            "totalDonations": 420,
             "source": "opencollective",
             "tier": "backer"
         },
@@ -531,7 +459,7 @@
             "url": "https://thirdiron.com",
             "image": "https://images.opencollective.com/third_iron/862a5cf/logo.png",
             "monthlyDonation": 5,
-            "totalDonations": 470,
+            "totalDonations": 475,
             "source": "opencollective",
             "tier": "backer"
         },
@@ -540,7 +468,7 @@
             "url": "https://www.gavinmogan.com",
             "image": "https://images.opencollective.com/gavinmogan/a52dc41/avatar.png",
             "monthlyDonation": 5,
-            "totalDonations": 470,
+            "totalDonations": 475,
             "source": "opencollective",
             "tier": "backer"
         },
@@ -549,7 +477,7 @@
             "url": "https://alexeyraspopov.com/",
             "image": "https://images.opencollective.com/alexeyraspopov/a2cfdf9/avatar.png",
             "monthlyDonation": 5,
-            "totalDonations": 470,
+            "totalDonations": 475,
             "source": "opencollective",
             "tier": "backer"
         },
@@ -558,7 +486,7 @@
             "url": "https://twitter.com/LJHarb",
             "image": "https://images.opencollective.com/ljharb/b75a3f8/avatar.png",
             "monthlyDonation": 5,
-            "totalDonations": 470,
+            "totalDonations": 475,
             "source": "opencollective",
             "tier": "backer"
         },
@@ -840,7 +768,7 @@
             "url": "https://kostasbariotis.com",
             "image": "https://images.opencollective.com/konmpar/6f12288/avatar.png",
             "monthlyDonation": 2,
-            "totalDonations": 150,
+            "totalDonations": 152,
             "source": "opencollective",
             "tier": "backer"
         },
@@ -866,15 +794,6 @@
             "url": "https://danoc.me/",
             "monthlyDonation": 2,
             "source": "github",
-            "tier": "backer"
-        },
-        {
-            "name": "CyleWaitForIt",
-            "url": null,
-            "image": "https://github.com/cylewaitforit.png",
-            "monthlyDonation": 1.447367,
-            "totalDonations": "00.049901880.577580860.827197610.406989510.809057531.185944591.504313711.519241201.577490021.424329991.792061561.845633881.478682771.446777741.437047391.44736700",
-            "source": "thanks.dev",
             "tier": "backer"
         },
         {
@@ -966,213 +885,6 @@
             "url": "https://github.com/pacocartones",
             "monthlyDonation": 1,
             "source": "github",
-            "tier": "backer"
-        },
-        {
-            "name": "Adam Haglund",
-            "url": "https://yuna.moe",
-            "image": "https://github.com/beeequeue.png",
-            "monthlyDonation": 0.99464552,
-            "totalDonations": "00.975791150.845425870.770900350.384908350.704400081.246786321.074608000.940594600.99464552",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
-            "name": "Jean-François VIAL",
-            "url": "https://modulaweb.fr",
-            "image": "https://github.com/j33f.png",
-            "monthlyDonation": 0.4250534,
-            "totalDonations": "00.42505340",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
-            "name": "Jos de Jong",
-            "url": "https://josdejong.com",
-            "image": "https://github.com/josdejong.png",
-            "monthlyDonation": 0.41984464,
-            "totalDonations": "00.205514810.162804730.781636100.620541660.719292870.681864050.438591590.438591590.408373970.359062590.358202530.011151730.011153570.015433870.005107600.005370460.005376970.005220070.005628550.339412470.327833490.324853960.647595740.562550820.498355930.456198540.456198540.442330050.41984464",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
-            "name": "Sharp Hall",
-            "url": "http://sharphall.org",
-            "image": "https://github.com/sharph.png",
-            "monthlyDonation": 0.32024875,
-            "totalDonations": "00.256147130.252428730.249730920.263261750.263261750.264196850.391978300.367332360.004143800.005619350.003624580.004040850.007930090.003753120.003757120.149154970.185997620.239540820.245238010.313722910.322378960.497154100.500982190.513066730.316095940.32024875",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
-            "name": "changesets",
-            "url": "https://changesets.dev/",
-            "image": "https://github.com/changesets.png",
-            "monthlyDonation": 0.2399402,
-            "totalDonations": "00.223895780.520059050.397113020.223165370.217747800.23994020",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
-            "name": "Amuzil",
-            "url": "http://amuzil.com",
-            "image": "https://github.com/amuzil.png",
-            "monthlyDonation": 0.19107603,
-            "totalDonations": "00.104836190.121308070.120212680.120212680.119249220.117561820.118681180.314521420.125877560.124754530.138897180.341630410.184456910.186183450.185816280.181921690.189037820.19107603",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
-            "name": "DoubleGate",
-            "url": "https://about.me/parobek",
-            "image": "https://github.com/doublegate.png",
-            "monthlyDonation": 0.14066454,
-            "totalDonations": "00.000345920.188938940.188011740.184825350.248556080.248556080.227463510.224294210.216195110.212284430.148814650.14066454",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
-            "name": "Jongerenraad Zutphen",
-            "url": "https://jrzutphen.nl",
-            "image": "https://github.com/jrzutphen.png",
-            "monthlyDonation": 0.09740321,
-            "totalDonations": "00.052038360.060200120.059589040.059589040.060085200.059262750.059812820.165913370.063973390.063394520.070609440.175712410.093797350.094717090.094561760.092564720.096332550.09740321",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
-            "name": "Aliaksei Yaletski",
-            "url": "https://tiendil.org",
-            "image": "https://github.com/tiendil.png",
-            "monthlyDonation": 0.0926572,
-            "totalDonations": "00.154469060.153432820.153776360.145902710.173218460.168980290.163344920.163344920.102572410.09265720",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
-            "name": "pillarjs",
-            "url": "https://expressjs.com/",
-            "image": "https://github.com/pillarjs.png",
-            "monthlyDonation": 0.08927723,
-            "totalDonations": "00.089878450.079007620.069406200.070405760.065740560.065740560.066250130.063865390.063469010.057386560.057386560.067989580.058800530.101388360.111231450.108158170.183646100.119370100.092652450.092652450.092652450.092652840.08927723",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
-            "name": "jshttp",
-            "url": "https://expressjs.com/",
-            "image": "https://github.com/jshttp.png",
-            "monthlyDonation": 0.08512926,
-            "totalDonations": "00.122468210.103472600.103535120.096432590.096432590.096235930.098517180.097905920.098580590.098580590.108947270.102074360.130439630.141743530.132381980.220841450.149404430.088044220.088044220.088044220.087070140.08512926",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
-            "name": "expressjs",
-            "url": "https://expressjs.com/",
-            "image": "https://github.com/expressjs.png",
-            "monthlyDonation": 0.07633149,
-            "totalDonations": "00.036993410.031956500.031166930.029207030.029207030.029375870.028498350.028321520.040052610.040052610.043397360.040838530.050023920.054032550.051786150.087580670.111997250.077763970.077763970.077763970.077373460.07633149",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
-            "name": "Jasara Technology Inc.",
-            "url": "https://jasaratech.com",
-            "image": "https://github.com/jasara.png",
-            "monthlyDonation": 0.04496876,
-            "totalDonations": "00.002268010.002268951.019500890.872472890.712082540.704064930.628425510.628425510.600942440.602028720.609868690.006322380.006322830.006666400.618682480.621348240.593919230.646743060.057340100.045417730.045417730.044711740.04496876",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
-            "name": "peopleofthebook",
-            "url": null,
-            "image": "https://github.com/peopleofthebook.png",
-            "monthlyDonation": 0.03915294,
-            "totalDonations": "00.03915294",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
-            "name": "plurals",
-            "url": null,
-            "image": "https://github.com/plurals.png",
-            "monthlyDonation": 0.03171425,
-            "totalDonations": "00.038991720.028657820.025241780.025257120.023524640.023524640.023662280.021764800.021629760.028625540.029385320.037444000.034565740.035732920.032091510.032091510.032091510.032091750.03171425",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
-            "name": "Borderless",
-            "url": "http://borderless.pub",
-            "image": "https://github.com/borderless.png",
-            "monthlyDonation": 0.02454572,
-            "totalDonations": "00.018086400.047381980.002942660.003561150.003287090.003555470.003953530.003895520.003687860.045300870.005236730.039536870.029764490.026221970.026223230.024388920.024388920.024547280.022571300.022425540.000062110.000062110.000067740.029749220.030279180.028942140.052067600.035484230.024832000.024832000.024832000.024830540.02454572",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
-            "name": "Types",
-            "url": null,
-            "image": "https://github.com/types.png",
-            "monthlyDonation": 0.01609838,
-            "totalDonations": "00.016318570.016318570.016318570.016285650.01609838",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
-            "name": "stream-utils",
-            "url": null,
-            "image": "https://github.com/stream-utils.png",
-            "monthlyDonation": 0.01394002,
-            "totalDonations": "00.013150590.014712370.014394560.025162790.013736770.014364170.014364170.014364170.014364130.01394002",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
-            "name": "ServieJS",
-            "url": null,
-            "image": "https://github.com/serviejs.png",
-            "monthlyDonation": 0.01160087,
-            "totalDonations": "00.005115920.013698750.001641920.001951920.001995270.001948880.002332340.002230960.002177010.002087210.002296610.015117100.014149090.012250070.012249880.011406570.011406570.011500110.010583210.010509660.000085800.000085800.000094010.000022740.000024510.000025300.000025120.000027670.014140220.014480660.013848140.017674020.013535010.011731660.011731660.011731660.011727250.01160087",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
-            "name": "Blake Embrey",
-            "url": "http://blakeembrey.me/",
-            "image": "https://github.com/blakeembrey.png",
-            "monthlyDonation": 0.00945097,
-            "totalDonations": "00.005415800.000533090.001606820.001553130.001647770.001866400.001845610.001738910.003049130.002179140.014938270.011472110.010012840.010008130.009408140.009408140.009475110.008693480.008664780.000059460.000059460.000068830.010751700.011031320.011322280.015616930.011031030.009567150.009567150.009567150.009564670.00945097",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
-            "name": "TypeStrong",
-            "url": null,
-            "image": "https://github.com/typestrong.png",
-            "monthlyDonation": 0.00755457,
-            "totalDonations": "00.003410240.015248400.001100760.001275070.001245090.001285740.001500770.001496250.001382360.001410270.001469810.012471970.009082980.007916030.007883620.007334610.007334610.007378550.006932930.007169710.000157850.000157850.000173170.009204770.009800120.009443780.010270670.008784220.007644590.007644590.007644590.007642540.00755457",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
-            "name": "RegexHQ",
-            "url": "https://x.com/wgw_eth",
-            "image": "https://github.com/regexhq.png",
-            "monthlyDonation": 0.00142708,
-            "totalDonations": "00.001081720.001082380.001008130.001008130.001014030.000932680.000926890.001226730.001259290.001684870.001555360.001607880.001444060.001444060.001444060.001444070.00142708",
-            "source": "thanks.dev",
-            "tier": "backer"
-        },
-        {
-            "name": "timely-deploy",
-            "url": null,
-            "image": "https://github.com/timely-deploy.png",
-            "monthlyDonation": 0.00117669,
-            "totalDonations": "00.007694850.004561920.003529240.004101030.003628910.004094640.004800190.004788970.004480280.004434840.006867220.000965030.001107280.000962010.000953620.000869920.000869920.000882050.000807410.000801260.001410740.001453090.001381740.001115450.001276920.001193390.001193390.001193390.001188450.00117669",
-            "source": "thanks.dev",
             "tier": "backer"
         },
         {
