@@ -4,7 +4,7 @@
  * `/blog/category/<category>/` and the following pages are
  * `/blog/category/<category>/2/`, and so on.
  */
-import type { GetStaticPaths } from "astro";
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import Card from "@/components/Card.astro";
 import Pagination from "@/components/Pagination.astro";
 import BlogLayout from "@/layouts/BlogLayout.astro";
@@ -12,13 +12,8 @@ import {
 	getCardProps,
 	getPublishedPosts,
 	paginateByCategory,
-	type CategoryPage,
 } from "@/lib/blog";
 import { getAuthors } from "@/lib/data";
-
-interface Props {
-	category: CategoryPage;
-}
 
 export const getStaticPaths = (async () => {
 	const posts = await getPublishedPosts();
@@ -28,6 +23,8 @@ export const getStaticPaths = (async () => {
 		props: { category },
 	}));
 }) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { category } = Astro.props;
 const authors = await getAuthors();
