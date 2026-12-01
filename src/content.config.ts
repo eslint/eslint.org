@@ -26,12 +26,12 @@ const person = z.looseObject({
 	name: z.string().nullish(),
 	title: z.string().nullish(),
 	website: z.string().nullish(),
-	avatar_url: z.string().nullish(),
+	avatar_url: z.url().nullish(),
 	bio: z.string().nullish(),
 	twitter_username: z.string().nullish(),
 	github_username: z.string().nullish(),
-	mastodon_url: z.string().nullish(),
-	bluesky_url: z.string().nullish(),
+	mastodon_url: z.url().nullish(),
+	bluesky_url: z.url().nullish(),
 	location: z.string().nullish(),
 });
 
@@ -99,9 +99,9 @@ const blog = defineCollection({
 		featured: z.union([z.boolean(), z.string()]).optional(),
 		original: z
 			.object({
-				url: z.string(),
+				url: z.url(),
 				date: z.coerce.date(),
-				site: z.object({ name: z.string(), url: z.string() }),
+				site: z.object({ name: z.string(), url: z.url() }),
 			})
 			.optional(),
 
