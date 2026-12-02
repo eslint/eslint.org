@@ -430,7 +430,7 @@ donate_page:
       title: Open Collective
       subtitle: "Ideal para empresas que pagam por transferência bancária e para quem não tem conta no GitHub."
       cta:
-        text: Contrubuir no Open Collective
+        text: Contribuir no Open Collective
       items:
         - text: Doe diretamente a uma organização sem fins lucrativos 501(c)(6)
         - text: Doações únicas e recorrentes

@@ -496,7 +496,7 @@ donate_page:
         text: ホームページとREADMEの5番目に高い位置にロゴを配置します。
 
   testimonials:
-    title: Testimonials
+    title: 推薦の声
     slider_label: 推薦の声
     previous_slide: 前のスライド
     next_slide: 次のスライド
