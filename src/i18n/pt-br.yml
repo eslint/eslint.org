@@ -355,21 +355,20 @@ sponsors_page:
       description: >
         Torne-se um patrocinador Diamond com uma doação mensal de $5.000 USD e coloque sua imagem de avatar do
         Open Collective ou do GitHub em nossos READMEs no GitHub e na página inicial do eslint.org.
-        Também faremos um tweet de agradecimento a partir da nossa conta oficial (mais de 38.000 seguidores).
+        Também publicaremos um agradecimento em nossas redes sociais.
     platinum:
       title: Patrocinadores Platinum
       description: >
         Torne-se um patrocinador platina com uma doação mensal de 2.000 USD. Sua imagem de avatar do Open Collective ou
         GitHub será exibida em nossos READMEs no GitHub e na página inicial do eslint.org.
-        Também publicaremos um agradecimento em nossa conta do Twitter (mais de 20.000
-        seguidores).
+        Também publicaremos um agradecimento em nossas redes sociais.
     gold:
       title: Patrocinadores Gold
       description: >
         Torne-se um patrocinador Gold com uma doação mensal de $1000 USD e coloque sua imagem de avatar do
         Open Collective ou do GitHub em nosso README no GitHub e na página inicial
-        do eslint.org. Também faremos um tweet de agradecimento a partir da nossa
-        conta oficial (mais de 20.000 seguidores).
+        do eslint.org. Também publicaremos um agradecimento em
+        nossas redes sociais.
     silver:
       title: Patrocinadores Silver
       description: >
@@ -411,16 +410,25 @@ donate_page:
     ESLint depende de doações para manutenção e desenvolvimento.
     Existem atualmente BACKER_COUNT empresas e organizações, indivíduos estão
     doando MONTHLY_DONATIONS mensalmente para nos ajudar.
+    Todas as doações vão para o Open Source Collective, uma organização sem fins lucrativos 501(c)(6) que atua como nosso anfitrião fiscal, e <a href="TRANSACTIONS_URL">todas as nossas despesas são públicas</a>.
   hero:
     cta:
       text: Veja nossos patrocinadores
       url: /sponsors
+  why:
+    title: "Por que apoiar o ESLint"
+    description: "O ESLint é um projeto da OpenJS Foundation mantido desde 2013 por um time dedicado de mantenedores e colaboradores. As doações o mantêm independente, seguro e atualizado para os milhões de projetos que dependem dele."
+    years: "Anos de manutenção"
+    links:
+      team: "Conheça o time"
+      governance: "Como o projeto é governado"
+      year_review: "Leia nossa retrospectiva anual mais recente"
   donation_options:
     title: Formas de doar
-    subtitle: Aceitamos doações através dos seguintes sites
+    subtitle: "As duas opções enviam sua doação para o mesmo lugar, então escolha a que for mais fácil para você."
     open_collective:
       title: Open Collective
-      subtitle: Nosso plano mais popular para empresas.
+      subtitle: "Ideal para empresas que pagam por transferência bancária e para quem não tem conta no GitHub."
       cta:
         text: Contrubuir no Open Collective
       items:
@@ -431,7 +439,7 @@ donate_page:
         - text: Disponível na maioria dos países
     github_sponsors:
       title: Patrocinadores GitHub
-      subtitle: Features e relatórios avançados.
+      subtitle: "Ideal se você já paga o GitHub, inclusive por fatura."
       cta:
         text: Contribua no GitHub
       items:
@@ -440,6 +448,7 @@ donate_page:
         - text: Pague com cartão de crédito ou use seu plano de cobranças existente no GitHub (incluindo faturamento)
         - text: Exiba um badge de patrocinador no seu perfil do GitHub.
         - text: Use seu login Github
+  individuals: "<strong>Doando como pessoa física?</strong> Não há valor mínimo. Uma doação única ou alguns dólares por mês fazem diferença e ajudam a manter o ESLint."
   budget:
     title: Como o dinheiro é usado
     subtitle: >
@@ -470,7 +479,7 @@ donate_page:
       text: >
         Adicionalmente de tempos em tempos, nós também usamos os fundos para pagar consultores
         para trabalharem em coisas que são importantes ao projeto e onde o time não tem tempo ou
-        conhecimento suficiente para completar o trabalho por si só. Por exemplo, nós recentemente
+        conhecimento suficiente para completar o trabalho por si só. Por exemplo, nós
         contratamos um designer e um desenvolvedor para redesenhar este website. Nós garantimos que
         gastamos menos do que recebemos por mês para podermos reservar para projetos deste tipo.
   donation_tiers:
@@ -487,13 +496,13 @@ donate_page:
         frequency: por mês
         text: Maior colocação de logotipo na página inicial e no readme e tudo no nível Platina.
       - name: Patrocinador Platina
-        amount: $2000-4999
+        amount: $2000–4999
         frequency: por mês
         text: Segunda maior colocação de logotipo na página inicial e no readme e tudo no nível Ouro.
       - name: Patrocinador Ouro
         amount: $1000–1999
         frequency: por mês
-        text: Terceira maior colocação de logotipo na página inicial e no readme, um tweet de agradecimento da nossa conta no Twitter (38.000 seguidores) e um post opcional de agradecimento no blog.
+        text: Terceira maior colocação de logotipo na página inicial e no readme, uma publicação de agradecimento em nossas redes sociais e um post opcional de agradecimento no blog.
       - name: Patrocinador Prata
         amount: $500–999
         frequency: por mês
@@ -556,7 +565,8 @@ donate_page:
 
   faq:
     title: FAQ - Perguntas frequentes
-    description: Tudo o que você precisa saber sobre o produto e cobranças. Não encontrou a resposta que procurava? Por favor entre em contato com nosso time.
+    description: >
+      Tudo o que você precisa saber sobre doações para o ESLint. Não encontrou a resposta que procurava? <a href="CHAT_URL">Pergunte ao time em nosso chat</a>.
     items:
     - q: Quem recebe o dinheiro doado?
       a: Todas as contribuições, independente se feitas através do <a href='https://opencollective.com'>Open
@@ -571,6 +581,7 @@ donate_page:
         não isenta de impostos.
     - q: Quem decide como o dinheiro é distribuído?
       a: O CDT toma todas as decisões no que tange a destinação dos recursos e o quanto é distribuído.
+        Você pode ler mais sobre <a href='/docs/latest/contribute/governance'>como o projeto é governado</a> e acompanhar as decisões do CDT nas nossas <a href='https://github.com/eslint/tsc-meetings'>atas de reuniões públicas</a>.
     - q: Posso acompanhar como o dinheiro é distribuído?
       a: Sim. Ao acessar nossa página do Open Collective você pode ver todos os gastos que foram submetidos e
         pagos. Todas as transações são completamente abertas e visíveis ao público.

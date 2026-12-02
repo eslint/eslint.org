@@ -338,19 +338,19 @@ sponsors_page:
       description: >
         通过每月捐赠 5,000 美元成为钻石赞助商。
         您的 Open Collective 或 GitHub 头像将显示在我们 GitHub 的 README 文件和
-        eslint.org 的首页上。我们还会在 Twitter 账户（超过 38,000 名关注者）上发推感谢。
+        eslint.org 的首页上。我们还会在社交媒体账户上发文感谢。
     platinum:
       title: 白金赞助商
       description: >
         通过每月捐赠 2,000 美元成为白金赞助商。
         您的 Open Collective 或 GitHub 头像将显示在我们 GitHub 的 README 文件和
-        eslint.org 的首页上。我们还会在 Twitter 账户（超过 38,000 名关注者）上发推感谢
+        eslint.org 的首页上。我们还会在社交媒体账户上发文感谢。
     gold:
       title: 金牌赞助商
       description: >
         每月捐赠 1000 美元，即可成为金牌赞助商。
         你的 Open Collective 或 GitHub 头像会出现在我们的 GitHub README 和 eslint.org 主页。
-        我们也会通过我们的 Twitter 账户（两万多名关注者）向你表示感谢。
+        我们也会通过我们的社交媒体账户向你表示感谢。
     silver:
       title: 银牌赞助商
       description: >
@@ -388,16 +388,25 @@ donate_page:
   description: >
     ESLint 依靠捐赠来进行持续的维护和开发。
     目前每月有 BACKER_COUNT 个公司、组织和个人捐赠了 MONTHLY_DONATIONS 来帮助我们。
+    所有捐款都由我们的财务托管方 Open Source Collective（一家 501(c)(6) 非营利组织）接收，<a href="TRANSACTIONS_URL">我们的每一笔支出都是公开可查的</a>。
   hero:
     cta:
       text: 查看我们的赞助商
       url: /sponsors
+  why:
+    title: "为什么支持 ESLint"
+    description: "ESLint 是 OpenJS Foundation 旗下的项目，自 2013 年以来一直由一支专注的维护者和贡献者团队维护。你的捐款能让 ESLint 保持独立、安全并持续更新，服务于数以百万计依赖它的项目。"
+    years: "维护年数"
+    links:
+      team: "认识团队"
+      governance: "项目治理方式"
+      year_review: "阅读我们最新的年度回顾"
   donation_options:
     title: 捐赠方式
-    subtitle: 我们通过以下方式接受捐赠。
+    subtitle: "两种方式的捐款都会进入同一个地方，选择对你更方便的即可。"
     open_collective:
       title: Open Collective
-      subtitle: 我们最受欢迎的公司计划。
+      subtitle: "最适合通过银行转账付款的公司，以及没有 GitHub 账户的人。"
       cta:
         text: 通过 Open Collective 捐赠
       items:
@@ -408,7 +417,7 @@ donate_page:
         - text: 在多数国家可用
     github_sponsors:
       title: GitHub Sponsors
-      subtitle: 高级特性和报告。
+      subtitle: "如果你已经在向 GitHub 付款（包括通过发票付款），这是最佳选择。"
       cta:
         text: 通过 GitHub 捐赠
       items:
@@ -417,6 +426,7 @@ donate_page:
         - text: 通过信用卡支付或使用与 GitHub 现有的计费关系（包括发票）
         - text: 你的 GitHub 档案将显示“Sponsors”徽章
         - text: 使用已有的 GitHub 登录
+  individuals: "<strong>以个人身份捐款？</strong>没有最低金额。一次性捐款或每月几美元都能积少成多，帮助维护 ESLint。"
   budget:
     title: 钱用到了哪
     subtitle: >
@@ -439,7 +449,7 @@ donate_page:
     footer:
       text: >
         此外，我们还会时不时地用这些资金来支付承包商，让他们去做那些对项目很重要，但团队没有时间或专业知识独自完成工作的工作。
-        例如，我们最近聘请了一个设计师和开发人员来重新设计了网站。我们确保每个月的支出少于收入，这样我们就可以为此类项目储蓄。
+        例如，我们曾聘请一个设计师和开发人员来重新设计了网站。我们确保每个月的支出少于收入，这样我们就可以为此类项目储蓄。
   donation_tiers:
     title: 捐赠等级
     subtitle: 我们接受任意金额的捐赠，但确实有等级系统，每个等级都有不同的奖励。
@@ -454,13 +464,13 @@ donate_page:
         frequency: 每月
         text: 主页和 README 文件中的最高徽标位置，以及白金赞助商的所有内容。
       - name: 白金赞助商
-        amount: $2000-4999
+        amount: $2000–4999
         frequency: 每月
         text: 主页和 README 文件中的第二高徽标位置，以及金牌赞助商的所有内容。
       - name: 金牌赞助商
         amount: $1000–1999
         frequency: 每月
-        text: 主页和 README 文件中的第三高徽标位置，来自我们 Twitter 账户（38,000 名关注者）的感谢推文，以及可选的感谢博客文章。
+        text: 主页和 README 文件中的第三高徽标位置，在我们社交媒体账户上的感谢帖子，以及可选的感谢博客文章。
       - name: 银牌赞助商
         amount: $500–999
         frequency: 每月
@@ -513,7 +523,8 @@ donate_page:
 
   faq:
     title: 常见问题
-    description: 你需要知道的关于产品和账单的一切。找不到你想要的答案？请与我们友好的团队联系。
+    description: >
+      关于向 ESLint 捐款你需要知道的一切。找不到你想要的答案？<a href="CHAT_URL">在我们的聊天室中询问团队</a>。
     items:
     - q: 捐赠由谁接收？
       a: 所有的捐赠，无论是通过 <a href='https://opencollective.com'>Open Collective</a> 或 GitHub 捐赠的，
@@ -527,6 +538,7 @@ donate_page:
         开发是一项慈善活动，因此不授予免税地位。
     - q: 资金分配是由谁来决定的？
       a: TSC 负责决定资金分配及其数量。
+        你可以进一步了解<a href='/docs/latest/contribute/governance'>项目的治理方式</a>，并在我们<a href='https://github.com/eslint/tsc-meetings'>公开的会议记录</a>中查看 TSC 的决定。
     - q: 我审查资金使用吗？
       a: 是的。通过访问我们的 Open Collective 页面，你可以查看每笔已提交或支付的费用。
         所有的交易都是开放和公开的。

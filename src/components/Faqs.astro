@@ -3,7 +3,7 @@
  * @fileoverview The frequently asked questions section.
  */
 import Accordion from "./Accordion.astro";
-import { getSite } from "../lib/site";
+import { fill, getSite, links } from "../lib/site";
 
 const site = await getSite(Astro.currentLocale);
 ---
@@ -14,9 +14,12 @@ const site = await getSite(Astro.currentLocale);
 			<h2 class="section-title" id="faqs-section-label">
 				{site.donate_page.faq.title}
 			</h2>
-			<p class="section-supporting-text">
-				{site.donate_page.faq.description}
-			</p>
+			<p
+				class="section-supporting-text"
+				set:html={fill(site.donate_page.faq.description, {
+					CHAT_URL: links.chat,
+				})}
+			/>
 		</div>
 		<div class="span-6-12">
 			<Accordion />
