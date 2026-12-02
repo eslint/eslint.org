@@ -1,0 +1,49 @@
+---
+/**
+ * @fileoverview The list of blog posts in a category. The first page is
+ * `/blog/category/<category>/` and the following pages are
+ * `/blog/category/<category>/2/`, and so on.
+ */
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import Card from "@/components/Card.astro";
+import Pagination from "@/components/Pagination.astro";
+import BlogLayout from "@/layouts/BlogLayout.astro";
+import {
+	getCardProps,
+	getCategories,
+	getPublishedPosts,
+	POSTS_PER_CATEGORY_PAGE,
+} from "@/lib/blog";
+import { getAuthors } from "@/lib/data";
+
+export const getStaticPaths = (async ({ paginate }) => {
+	const posts = await getPublishedPosts();
+
+	return getCategories(posts).flatMap(category =>
+		paginate(
+			posts.filter(post => post.data.categories.includes(category.title)),
+			{
+				params: { category: category.slug },
+				props: { category },
+				pageSize: POSTS_PER_CATEGORY_PAGE,
+			},
+		),
+	);
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { category, page } = Astro.props;
+const authors = await getAuthors();
+---
+
+<BlogLayout hook="category_page" title={category.title}>
+	<h2 hidden>{category.title}</h2>
+	<div class="blog-posts">
+		{page.data.map(post => (
+			<Card {...getCardProps(post, authors)} />
+		))}
+	</div>
+
+	<Pagination slot="pagination" page={page} />
+</BlogLayout>

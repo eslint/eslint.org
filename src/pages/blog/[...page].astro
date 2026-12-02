@@ -1,0 +1,32 @@
+---
+/**
+ * @fileoverview The list of all blog posts. The first page is `/blog/` and
+ * the following pages are `/blog/2/`, `/blog/3/`, and so on.
+ */
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import Card from "@/components/Card.astro";
+import Pagination from "@/components/Pagination.astro";
+import BlogLayout from "@/layouts/BlogLayout.astro";
+import { getCardProps, getPosts, POSTS_PER_PAGE } from "@/lib/blog";
+import { getAuthors } from "@/lib/data";
+
+export const getStaticPaths = (async ({ paginate }) =>
+	paginate(await getPosts(), {
+		pageSize: POSTS_PER_PAGE,
+	})) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { page } = Astro.props;
+const authors = await getAuthors();
+---
+
+<BlogLayout hook="blog_page">
+	<div class="blog-posts">
+		{page.data.map(post => (
+			<Card {...getCardProps(post, authors)} />
+		))}
+	</div>
+
+	<Pagination slot="pagination" page={page} alwaysShowLinks />
+</BlogLayout>
