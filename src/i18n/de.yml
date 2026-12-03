@@ -379,22 +379,22 @@ sponsors_page:
       description: >
         Werden Sie ein Diamant-Sponsor mit einer monatlichen Spende von 5.000 USD. Ihr Open Collective- oder
         GitHub-Avatarbild wird in unseren READMEs auf GitHub und auf der Startseite
-        von eslint.org angezeigt. Außerdem werden wir uns mit einem Dankeschön von
-        unserem Twitter-Account (über 38.000 Follower) bedanken.
+        von eslint.org angezeigt. Außerdem bedanken wir uns mit einem Beitrag
+        auf unseren Social-Media-Kanälen.
     platinum:
       title: Platin Sponsoren
       description: >
         Werden Sie ein Platin-Sponsor mit einer monatlichen Spende von 2.000 USD. Ihr Open Collective- oder
         GitHub-Avatarbild wird in unseren READMEs auf GitHub und auf der Startseite
-        von eslint.org angezeigt. Außerdem werden wir uns mit einem Dankeschön von
-        unserem Twitter-Account (über 38.000 Follower) bedanken.
+        von eslint.org angezeigt. Außerdem bedanken wir uns mit einem Beitrag
+        auf unseren Social-Media-Kanälen.
     gold:
       title: Gold Sponsoren
       description: >
         Mit einer monatlichen Spende von $1000 USD wirst Du Gold Sponsor. Wir fügen dein Open
         Collective- or GitHub-Avatarbild in unser README auf GitHub ein und
-        zeigen es auf unserer Homepage auf eslint.org. Wir twittern außerdem ein
-        Dankeschön von unserem Twitter-Account (der mehr als 38.000 Follower hat).
+        zeigen es auf unserer Homepage auf eslint.org. Außerdem bedanken wir uns
+        mit einem Beitrag auf unseren Social-Media-Kanälen.
     silver:
       title: Silber Sponsoren
       description: >
@@ -437,16 +437,26 @@ donate_page:
     ESLint ist für die fortlaufende Wartung und Entwicklung auf Spenden angewiesen.
     Derzeit gibt es BACKER_COUNT Firmen, Organisationen und Einzelpersonen, die
     monatlich MONTHLY_DONATIONS spenden, um uns zu unterstützen.
+    Alle Spenden gehen an das Open Source Collective, eine gemeinnützige Organisation nach 501(c)(6), die als unser Fiscal Host fungiert, und <a href="TRANSACTIONS_URL">jede unserer Ausgaben ist öffentlich einsehbar</a>.
   hero:
+    donate_cta: Jetzt spenden
     cta:
       text: Sponsoren anzeigen
       url: /sponsors
+  why:
+    title: "Warum ESLint unterstützen?"
+    description: "ESLint ist ein Projekt der OpenJS Foundation und wird seit 2013 von einem engagierten Team aus Maintainern und Mitwirkenden gepflegt. Spenden sorgen dafür, dass es unabhängig, sicher und aktuell bleibt – für die Millionen von Projekten, die darauf angewiesen sind."
+    years: "Jahre gepflegt"
+    links:
+      team: "Lerne das Team kennen"
+      governance: "So wird das Projekt geleitet"
+      year_review: "Lies unseren aktuellen Jahresrückblick"
   donation_options:
     title: Wie Du spenden kannst
-    subtitle: Wir akzeptieren Spenden über die folgenden Webseiten.
+    subtitle: "Beide Möglichkeiten leiten deine Spende an dieselbe Stelle weiter. Wähle einfach, was für dich bequemer ist."
     open_collective:
       title: Open Collective
-      subtitle: Die beliebteste Möglichkeit unter Firmen.
+      subtitle: "Ideal für Firmen, die per Banküberweisung zahlen, und für alle ohne GitHub-Konto."
       cta:
         text: Unterstütze uns via Open Collective
       items:
@@ -457,7 +467,7 @@ donate_page:
         - text: Verfügbar in den meisten Ländern
     github_sponsors:
       title: GitHub Sponsors
-      subtitle: Erweiterte Funktionen und Berichte.
+      subtitle: "Ideal, wenn Du bereits an GitHub zahlst, auch per Rechnung."
       cta:
         text: Unterstütze uns via GitHub
       items:
@@ -466,6 +476,7 @@ donate_page:
         - text: Zahle mit Kreditkarte oder mittels der bei GitHub hinterlegten Zahlungsmethode (inklusive Rechnungserstellung)
         - text: Zeige ein “Sponsor”-Badge auf deinem GitHub-Profil
         - text: Verwende deinen bestehenden GitHub-Login
+  individuals: "<strong>Du spendest als Einzelperson?</strong> Es gibt keinen Mindestbetrag. Auch eine einmalige Spende oder ein paar Dollar im Monat summieren sich und helfen, ESLint zu pflegen."
   budget:
     title: Wie das Geld verwendet wird
     subtitle: >
@@ -503,7 +514,7 @@ donate_page:
         Ab und an verwenden wir die gespendeten Mittel außerdem, um Auftragsarbeiten
         zu bezahlen, die für das Projekt wichtig sind, für die das Team aber
         weder die Zeit noch das Fachwissen hat, um sie selbst zu erledigen.
-        Zum Beispiel haben wir vor Kurzem einen Designer und einen Entwickler
+        Zum Beispiel haben wir einen Designer und einen Entwickler
         beauftragt, diese Website neu zu gestalten. Wir achten darauf, dass wir
         jeden Monat weniger ausgeben als wir einnehmen, um für Projekte dieser
         Art zu sparen.
@@ -521,13 +532,13 @@ donate_page:
         frequency: pro Monat
         text: Höchste Logo-Platzierung auf der Startseite und im README sowie alles aus der Platin-Stufe.
       - name: Platin Sponsor
-        amount: $2000-4999
+        amount: $2000–4999
         frequency: pro Monat
         text: Zweithöchste Logo-Platzierung auf der Startseite und im README sowie alles aus der Gold-Stufe.
       - name: Gold Sponsor
         amount: $1000–1999
         frequency: pro Monat
-        text: Dritthöchste Logo-Platzierung auf der Startseite und im README, ein Dankeschön-Tweet von unserem Twitter-Account (38.000 Follower) und ein optionaler Dankeschön-Blogpost.
+        text: Dritthöchste Logo-Platzierung auf der Startseite und im README, ein Dankeschön-Beitrag auf unseren Social-Media-Kanälen und ein optionaler Dankeschön-Blogpost.
       - name: Silber Sponsor
         amount: $500–999
         frequency: pro Monat
@@ -596,7 +607,8 @@ donate_page:
 
   faq:
     title: Häufig gestellte Fragen (F.A.Q.)
-    description: Alles, was Du über das Produkt und die Rechnungsstellung wissen musst. Die Antwort auf deine Frage ist nicht dabei? Bitte sprich mit unserem freundlichen Team.
+    description: >
+      Alles, was Du über Spenden an ESLint wissen musst. Die Antwort auf deine Frage ist nicht dabei? <a href="CHAT_URL">Frag das Team in unserem Chat</a>.
     items:
     - q: Wer erhält das gespdendete Geld?
       a: Alle Zuwendungen, ob durch <a href='https://opencollective.com'>Open
@@ -616,6 +628,7 @@ donate_page:
     - q: Wer entscheidet, wie das Geld verteilt wird?
       a: Das TSC trifft alle Entscheidungen darüber, wer das Geld erhält und wie
         viel verteilt wird.
+        Mehr darüber, <a href='/docs/latest/contribute/governance'>wie das Projekt geleitet wird</a>, erfährst Du in unserer Dokumentation. Die Entscheidungen des TSC kannst Du in unseren <a href='https://github.com/eslint/tsc-meetings'>öffentlichen Sitzungsprotokollen</a> nachlesen.
     - q: Kann ich sehen, wie das Geld verwendet wird?
       a: Ja. Wenn Du auf unsere Open Collective-Seite gehst kannst Du alle
         eingereichten und bezahlten Ausgaben sehen. Alle Transaktionen sind

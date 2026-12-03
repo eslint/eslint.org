@@ -347,19 +347,19 @@ sponsors_page:
       description: >
         月額5,000米ドルの寄付でダイヤモンドスポンサーになります。
         Open CollectiveまたはGitHubのアバター画像が、GitHubのREADMEとeslint.orgのホームページに表示されます。
-        また、フォロワー数38,000人以上のTwitterアカウントから感謝のツイートを投稿します。
+        また、ESLintのソーシャルメディアアカウントで感謝の投稿をします。
     platinum:
       title: プラチナスポンサー
       description: >
         月額 2,000 米ドルの寄付でプラチナスポンサーになりましょう。Open Collective または GitHub のアバター画像が、GitHub の
-        README と eslint.org のホームページに表示されます。また、Twitter アカウント（フォロワー38,000人以上）
-        から感謝のツイートを投稿します。
+        README と eslint.org のホームページに表示されます。また、ソーシャルメディアアカウントで
+        感謝の投稿をします。
     gold:
       title: ゴールドスポンサー
       description: >
         毎月1000ドルの寄付で、ゴールドスポンサーとなります。
         ゴールドスポンサーのアバター画像はESLintのREADMEとeslint.orgのトップページに記載いたします。
-        また、フォロワー数2万人以上のESLintのTwitterアカウントからお礼をツイートします。
+        また、ESLintのソーシャルメディアアカウントでお礼の投稿をします。
     silver:
       title: シルバースポンサー
       description: >
@@ -397,16 +397,26 @@ donate_page:
   description: >
     ESLintは、継続的なメンテナンスと開発のための寄付金に依存しています。
     現在、BACKER_COUNTの企業・団体・個人が、毎月MONTHLY_DONATIONSを寄付してくれています。
+    寄付金はすべて、ESLintの財務ホストである501(c)(6)非営利団体Open Source Collectiveが受け取り、<a href="TRANSACTIONS_URL">すべての支出は公開されています</a>。
   hero:
+    donate_cta: 今すぐ寄付する
     cta:
       text: スポンサーを見る
       url: /sponsors
+  why:
+    title: "ESLintを支援する理由"
+    description: "ESLintはOpenJS Foundationのプロジェクトであり、2013年から専任のメンテナーとコントリビューターのチームによって維持されています。寄付は、ESLintに依存する数百万のプロジェクトのために、ESLintの独立性・安全性・最新性を保つ力になります。"
+    years: "維持年数"
+    links:
+      team: "チームを見る"
+      governance: "プロジェクトの運営方法"
+      year_review: "最新の年間レビューを読む"
   donation_options:
     title: 寄付方法
-    subtitle: 以下のサイトを通じて寄付を受け付けています。
+    subtitle: "どちらの方法でも寄付金は同じ場所に届きます。ご都合のよい方をお選びください。"
     open_collective:
       title: Open Collective
-      subtitle: 法人向けで一番人気のプラン
+      subtitle: "銀行振込で支払う企業や、GitHubアカウントをお持ちでない方に最適です。"
       cta:
         text: Open Collectiveを通じた寄付
       items:
@@ -417,7 +427,7 @@ donate_page:
         - text: ほとんどの国で利用可能
     github_sponsors:
       title: GitHub Sponsors
-      subtitle: 高度な機能とレポート
+      subtitle: "すでにGitHubに支払いをしている場合（請求書払いを含む）に最適です。"
       cta:
         text: GitHubを通じて寄付
       items:
@@ -426,6 +436,7 @@ donate_page:
         - text: クレジットカードでの支払い、またはGitHubの既存の課金方法（請求書発行を含む）をご利用可能
         - text: GitHub プロフィールに "sponsor" バッジを表示する
         - text: 既存のGitHubログインを使用可能
+  individuals: "<strong>個人として寄付をお考えですか？</strong>最低金額はありません。一度きりの寄付でも、毎月数ドルの寄付でも、積み重なってESLintの維持に役立ちます。"
   budget:
     title: 資金の用途
     subtitle: >
@@ -453,7 +464,7 @@ donate_page:
     footer:
       text: >
         また、時々、この資金を使用して、請負業者に、プロジェクトにとって重要で、チームには時間や専門知識がなくて
-        自分たちの手で完成できない作業を依頼することがあります。例えば、最近、このウェブサイトのリニューアルの為にデザイナーと開発者を雇いました。
+        自分たちの手で完成できない作業を依頼することがあります。例えば、このウェブサイトのリニューアルの為にデザイナーと開発者を雇いました。
         そのようなプロジェクトのために貯蓄をすることができるよう、我々は毎月の支出を収入より少なくするよう心がけています。
   donation_tiers:
     title: 寄付のティアシステム
@@ -469,13 +480,13 @@ donate_page:
         frequency: 月ごと
         text: ホームページとREADMEの最上部にロゴを配置し、プラチナティアのすべての特典を含みます。
       - name: プラチナスポンサー
-        amount: $2000-4999
+        amount: $2000–4999
         frequency: 月ごと
         text: ホームページとREADMEの2番目に高い位置にロゴを配置し、ゴールドティアのすべての特典を含みます。
       - name: ゴールドスポンサー
         amount: $1000–1999
         frequency: 月ごと
-        text: ホームページとREADMEの3番目に高い位置にロゴを配置し、Twitterアカウント（フォロワー38,000人）からの感謝のツイートと、オプションで感謝のブログ投稿を含みます。
+        text: ホームページとREADMEの3番目に高い位置にロゴを配置し、ソーシャルメディアアカウントでの感謝の投稿と、オプションで感謝のブログ投稿を含みます。
       - name: シルバースポンサー
         amount: $500–999
         frequency: 月ごと
@@ -486,7 +497,7 @@ donate_page:
         text: ホームページとREADMEの5番目に高い位置にロゴを配置します。
 
   testimonials:
-    title: testimonials
+    title: 推薦の声
     slider_label: 推薦の声
     previous_slide: 前のスライド
     next_slide: 次のスライド
@@ -533,7 +544,8 @@ donate_page:
 
   faq:
     title: よくあるご質問
-    description: 製品・課金に関するすべての情報。お探しの答えが見つかりませんか？私たちのフレンドリーなチームとチャットでもできます。
+    description: >
+      ESLintへの寄付に関するすべての情報。お探しの答えが見つかりませんか？<a href="CHAT_URL">チャットでチームに質問してください</a>。
     items:
       - q: 寄付されたお金は誰が受け取るのですか？
         a:
@@ -550,6 +562,7 @@ donate_page:
           見なしていません。そのため、非課税措置の対象となりません。
       - q: お金の分配は誰が決めるのですか？
         a: TSCが、誰がどれだけお金を受け取るかをすべて決定します。
+          <a href='/docs/latest/contribute/governance'>プロジェクトの運営方法</a>について詳しく読むことができ、TSCの決定は<a href='https://github.com/eslint/tsc-meetings'>公開されている会議録</a>で確認できます。
       - q: お金の使い道を確認することはできますか？
         a:
           できます。Open Collectiveのページでは、申請・決済されたすべての経費を確認することができます。

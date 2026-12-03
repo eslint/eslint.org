@@ -1,8 +1,10 @@
 ---
 import Faqs from "@/components/Faqs.astro";
 import Hero from "@/components/Hero.astro";
+import Stat from "@/components/Stat.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
-import { budget, getSponsors } from "@/lib/data";
+import { getPostUrl, getPublishedPosts } from "@/lib/blog";
+import { budget, getSponsors, getStats } from "@/lib/data";
 import { dollars } from "@/lib/format";
 import { fill, getSite, links, localizeUrl, getLocalePaths } from "@/lib/site";
 
@@ -11,10 +13,20 @@ export const getStaticPaths = getLocalePaths;
 const site = await getSite(Astro.currentLocale);
 const text = site.donate_page;
 const sponsors = await getSponsors();
+const stats = await getStats();
+
+/** The year ESLint was first released. */
+const FIRST_RELEASE_YEAR = 2013;
+const yearsMaintained = new Date().getFullYear() - FIRST_RELEASE_YEAR;
+
+const latestYearReview = (await getPublishedPosts()).find(post =>
+	post.data.slug.endsWith("year-review"),
+);
 
 const supportingText = fill(text.description, {
 	BACKER_COUNT: sponsors.totals.sponsorCount,
 	MONTHLY_DONATIONS: dollars(sponsors.totals.monthlyDonations),
+	TRANSACTIONS_URL: links.openCollectiveTransactions,
 });
 
 /**
@@ -81,12 +93,73 @@ function getBudgetText(description: string): string {
 		title={text.title}
 		supportingText={supportingText}
 		primaryButton={{
+			text: text.hero.donate_cta,
+			url: "#ways-to-donate",
+		}}
+		secondaryButton={{
 			text: text.hero.cta.text,
 			url: localizeUrl(text.hero.cta.url, Astro.currentLocale),
 		}}
 	/>
 
 	<section>
+		<div class="content-container divider">
+			<header class="section-head center-text">
+				<h2 class="section-title h3">{text.why.title}</h2>
+				<p class="section-supporting-text fs-step-0">
+					{text.why.description}
+				</p>
+			</header>
+			<div class="metrics center-text">
+				<Stat value={yearsMaintained} label={text.why.years} />
+				<Stat
+					value={stats.weeklyDownloads}
+					label={site.homepage.stats.weekly_downloads}
+				/>
+				<Stat
+					value={stats.projectDependents}
+					label={site.homepage.stats.dependents}
+				/>
+			</div>
+			<ul role="list" class="donate-trust-links">
+				<li>
+					<a
+						class="c-btn c-btn--ghost donate-trust-links__link"
+						href={localizeUrl(links.team, Astro.currentLocale)}
+						>{text.why.links.team}<span
+							aria-hidden="true"
+							class="donate-trust-links__arrow"
+							>→</span
+						></a
+					>
+				</li>
+				<li>
+					<a
+						class="c-btn c-btn--ghost donate-trust-links__link"
+						href="/docs/latest/contribute/governance"
+						>{text.why.links.governance}<span
+							aria-hidden="true"
+							class="donate-trust-links__arrow"
+							>→</span
+						></a
+					>
+				</li>
+				{latestYearReview && <li>
+					<a
+						class="c-btn c-btn--ghost donate-trust-links__link"
+						href={getPostUrl(latestYearReview)}
+						>{text.why.links.year_review}<span
+							aria-hidden="true"
+							class="donate-trust-links__arrow"
+							>→</span
+						></a
+					>
+				</li>}
+			</ul>
+		</div>
+	</section>
+
+	<section id="ways-to-donate">
 		<div class="content-container divider">
 			<div class="section-head center-text">
 				<h2 class="section-title h3">
@@ -235,6 +308,10 @@ function getBudgetText(description: string): string {
 					</footer>
 				</article>
 			</div>
+			<p
+				class="donate-individuals section-supporting-text center-text"
+				set:html={text.individuals}
+			/>
 		</div>
 	</section>
 
@@ -363,7 +440,7 @@ function getBudgetText(description: string): string {
 	<section>
 		<div class="content-container divider">
 			<div class="section-head center-text">
-				<h2 class="section-title h3" hidden>
+				<h2 class="section-title h3 visually-hidden">
 					{site.donate_page.testimonials.title}
 				</h2>
 			</div>

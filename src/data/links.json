@@ -20,5 +20,6 @@
 
     "donate": "/donate/",
     "openCollective": "https://opencollective.com/eslint",
-    "githubSponsors": "https://github.com/sponsors/eslint"
+    "githubSponsors": "https://github.com/sponsors/eslint",
+    "openCollectiveTransactions": "https://opencollective.com/eslint/transactions"
 }
