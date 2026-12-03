@@ -421,6 +421,7 @@ donate_page:
     donnent MONTHLY_DONATIONS chaque mois pour nous aider.
     Tous les dons sont versés à l'Open Source Collective, une organisation à but non lucratif 501(c)(6) qui agit comme notre hôte fiscal, et <a href="TRANSACTIONS_URL">toutes nos dépenses sont publiques</a>.
   hero:
+    donate_cta: Faire un don
     cta:
       text: Voir nos Sponsors
       url: /sponsors

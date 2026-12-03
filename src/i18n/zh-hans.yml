@@ -390,6 +390,7 @@ donate_page:
     目前每月有 BACKER_COUNT 个公司、组织和个人捐赠了 MONTHLY_DONATIONS 来帮助我们。
     所有捐款都由我们的财务托管方 Open Source Collective（一家 501(c)(6) 非营利组织）接收，<a href="TRANSACTIONS_URL">我们的每一笔支出都是公开可查的</a>。
   hero:
+    donate_cta: 立即捐款
     cta:
       text: 查看我们的赞助商
       url: /sponsors

@@ -412,6 +412,7 @@ donate_page:
     doando MONTHLY_DONATIONS mensalmente para nos ajudar.
     Todas as doações vão para o Open Source Collective, uma organização sem fins lucrativos 501(c)(6) que atua como nosso anfitrião fiscal, e <a href="TRANSACTIONS_URL">todas as nossas despesas são públicas</a>.
   hero:
+    donate_cta: Doe agora
     cta:
       text: Veja nossos patrocinadores
       url: /sponsors

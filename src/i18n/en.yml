@@ -425,6 +425,7 @@ donate_page:
     the Open Source Collective, a 501(c)(6) non-profit that acts as our fiscal
     host, and <a href="TRANSACTIONS_URL">every expense we pay is publicly visible</a>.
   hero:
+    donate_cta: Donate now
     cta:
       text: See our Sponsors
       url: /sponsors

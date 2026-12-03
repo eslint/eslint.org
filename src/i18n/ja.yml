@@ -399,6 +399,7 @@ donate_page:
     現在、BACKER_COUNTの企業・団体・個人が、毎月MONTHLY_DONATIONSを寄付してくれています。
     寄付金はすべて、ESLintの財務ホストである501(c)(6)非営利団体Open Source Collectiveが受け取り、<a href="TRANSACTIONS_URL">すべての支出は公開されています</a>。
   hero:
+    donate_cta: 今すぐ寄付する
     cta:
       text: スポンサーを見る
       url: /sponsors

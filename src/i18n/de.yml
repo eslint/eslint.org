@@ -439,6 +439,7 @@ donate_page:
     monatlich MONTHLY_DONATIONS spenden, um uns zu unterstützen.
     Alle Spenden gehen an das Open Source Collective, eine gemeinnützige Organisation nach 501(c)(6), die als unser Fiscal Host fungiert, und <a href="TRANSACTIONS_URL">jede unserer Ausgaben ist öffentlich einsehbar</a>.
   hero:
+    donate_cta: Jetzt spenden
     cta:
       text: Sponsoren anzeigen
       url: /sponsors

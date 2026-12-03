@@ -93,8 +93,8 @@ function getBudgetText(description: string): string {
 		title={text.title}
 		supportingText={supportingText}
 		primaryButton={{
-			text: text.donation_options.open_collective.cta.text,
-			url: links.openCollective,
+			text: text.hero.donate_cta,
+			url: "#ways-to-donate",
 		}}
 		secondaryButton={{
 			text: text.hero.cta.text,
@@ -159,7 +159,7 @@ function getBudgetText(description: string): string {
 		</div>
 	</section>
 
-	<section>
+	<section id="ways-to-donate">
 		<div class="content-container divider">
 			<div class="section-head center-text">
 				<h2 class="section-title h3">

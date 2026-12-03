@@ -386,6 +386,7 @@ donate_page:
      हमारी मदद करने के लिए हर महीने MONTHLY_DONATIONS दान कर रहे हैं।
     सभी दान Open Source Collective को जाते हैं, जो एक 501(c)(6) गैर-लाभकारी संगठन है और हमारे फ़िस्कल होस्ट के रूप में काम करता है, और <a href="TRANSACTIONS_URL">हमारा हर खर्च सार्वजनिक रूप से देखा जा सकता है</a>।
   hero:
+    donate_cta: अभी दान करें
     cta:
       text: हमारे प्रायोजक देखें
       url: /sponsors
