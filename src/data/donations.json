@@ -1,5 +1,23 @@
 [
     {
+        "id": "or_vqo1qlWHFTbYAm5xScB0A",
+        "name": "Moti nesër",
+        "url": "https://www.motijavor.com/",
+        "image": "https://images.opencollective.com/moti-neser/b1bf67c/logo.png",
+        "amount": 1,
+        "date": "2026-12-03T01:25:57.409Z",
+        "source": "opencollective"
+    },
+    {
+        "id": "or_t9m5E6Bj8xNw6imq7ntqu",
+        "name": "Moti nesër",
+        "url": "https://www.motijavor.com/",
+        "image": "https://images.opencollective.com/moti-neser/b1bf67c/logo.png",
+        "amount": 1,
+        "date": "2026-12-03T01:24:07.071Z",
+        "source": "opencollective"
+    },
+    {
         "id": "SA_kwHOAFvahM4AGFAQ",
         "name": "Artyimeus",
         "image": "https://avatars.githubusercontent.com/u/318365874",
@@ -240,24 +258,6 @@
         "image": "https://images.opencollective.com/guest-f492876b/avatar.png",
         "amount": 50,
         "date": "2026-01-26T19:15:15.260Z",
-        "source": "opencollective"
-    },
-    {
-        "id": "gm9bnk80-437xqrnx-7oe6vzeo-ljdayw5r",
-        "name": "Frontend Masters",
-        "url": "https://FrontendMasters.com",
-        "image": "https://images.opencollective.com/frontendmasters/0b9cda4/logo.png",
-        "amount": 277,
-        "date": "2026-01-26T17:48:27.079Z",
-        "source": "opencollective"
-    },
-    {
-        "id": "8rzownxl-9e50pxro-vowpymvb-dgk7j43a",
-        "name": "Chrome's Web Framework & Tools Performance Fund",
-        "url": "https://google.com/chrome",
-        "image": "https://images.opencollective.com/chrome/8f4901f/logo.png",
-        "amount": 10000,
-        "date": "2026-01-22T06:06:00.439Z",
         "source": "opencollective"
     }
 ]

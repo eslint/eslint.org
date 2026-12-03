@@ -1,8 +1,8 @@
 {
     "totals": {
-        "annualDonations": 102900,
-        "monthlyDonations": 8575,
-        "sponsorCount": 103
+        "annualDonations": 103008,
+        "monthlyDonations": 8584,
+        "sponsorCount": 104
     },
     "diamond": [],
     "platinum": [],
@@ -12,7 +12,7 @@
             "url": null,
             "image": "https://images.opencollective.com/vite-ecosystem-fund/logo.png",
             "monthlyDonation": 1000,
-            "totalDonations": 1000,
+            "totalDonations": 2000,
             "source": "opencollective",
             "tier": "gold-sponsor"
         },
@@ -293,6 +293,15 @@
             "tier": "backer"
         },
         {
+            "name": "ScriptVault Tech",
+            "url": "https://scriptvault.tech",
+            "image": "https://images.opencollective.com/scriptvault-tech/a1d5711/logo.png",
+            "monthlyDonation": 5,
+            "totalDonations": 5,
+            "source": "opencollective",
+            "tier": "backer"
+        },
+        {
             "name": "The Puppy Protocol team",
             "url": "https://pawspurrfection.com/products/handheld-bark-deterrent/",
             "image": "https://images.opencollective.com/paw-pampering/8005cc0/logo.png",
@@ -334,6 +343,15 @@
             "image": "https://images.opencollective.com/mymoneycomparison/93c0e0e/avatar.png",
             "monthlyDonation": 5,
             "totalDonations": 65,
+            "source": "opencollective",
+            "tier": "backer"
+        },
+        {
+            "name": "PodobneStrony.pl",
+            "url": "https://podobnestrony.pl",
+            "image": "https://images.opencollective.com/podobnestrony/d86d3dc/logo.png",
+            "monthlyDonation": 5,
+            "totalDonations": 90,
             "source": "opencollective",
             "tier": "backer"
         },
@@ -776,15 +794,6 @@
             "url": "https://danoc.me/",
             "monthlyDonation": 2,
             "source": "github",
-            "tier": "backer"
-        },
-        {
-            "name": "buonanotte immagini",
-            "url": "https://buonanotteimmagini.org/",
-            "image": "https://images.opencollective.com/buonanotte-immagini/5de82aa/logo.png",
-            "monthlyDonation": 1,
-            "totalDonations": 1,
-            "source": "opencollective",
             "tier": "backer"
         },
         {
