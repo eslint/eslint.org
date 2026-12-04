@@ -54,7 +54,9 @@ const translations = Object.entries(sites)
 export default defineConfig({
 	site: `https://${site.hostname}`,
 	output: "static",
-	adapter: netlify(),
+	adapter: netlify({
+		imageCDN: false
+	}),
 
 	// every page is published as a directory, so its URL ends with a slash
 	trailingSlash: "always",
