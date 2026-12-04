@@ -61,6 +61,7 @@
   },
   "devDependencies": {
     "@astrojs/mdx": "^8.1.6",
+    "@astrojs/netlify": "^8.2.14",
     "@astrojs/react": "^7.1.9",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.6",
@@ -112,6 +113,7 @@
     "@codemirror/view": "^6.44.0",
     "@typescript-eslint/parser": "^8.74.0",
     "@uiw/react-codemirror": "^4.25.13",
+    "@vercel/og": "^0.6.5",
     "algoliasearch": "^4.27.0",
     "crelt": "^1.0.7",
     "react": "^19.3.1",
