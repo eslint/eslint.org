@@ -1,8 +1,8 @@
 {
     "totals": {
-        "annualDonations": 103008,
-        "monthlyDonations": 8584,
-        "sponsorCount": 104
+        "annualDonations": 103140,
+        "monthlyDonations": 8595,
+        "sponsorCount": 106
     },
     "diamond": [],
     "platinum": [],
@@ -190,6 +190,15 @@
             "image": "https://images.opencollective.com/agendrix/32bd295/logo.png",
             "monthlyDonation": 20,
             "totalDonations": 1155,
+            "source": "opencollective",
+            "tier": "backer"
+        },
+        {
+            "name": "Say Yup",
+            "url": "https://www.sayyup.nl/",
+            "image": "https://images.opencollective.com/sayyup/1451ed5/avatar.png",
+            "monthlyDonation": 10,
+            "totalDonations": 465,
             "source": "opencollective",
             "tier": "backer"
         },
@@ -850,6 +859,14 @@
             "name": "Zwyx",
             "image": "https://avatars.githubusercontent.com/u/29386932",
             "url": "https://zwyx.dev",
+            "monthlyDonation": 1,
+            "source": "github",
+            "tier": "backer"
+        },
+        {
+            "name": "YKK",
+            "image": "https://avatars.githubusercontent.com/u/44870505",
+            "url": "https://github.com/ysknsid25",
             "monthlyDonation": 1,
             "source": "github",
             "tier": "backer"
