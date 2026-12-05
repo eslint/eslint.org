@@ -47,7 +47,7 @@ function htmlForFeed(html: string, base: string): string {
 				try {
 					$(element).attr(attribute, new URL(value, base).href);
 				} catch {
-					return;
+					continue;
 				}
 			}
 		}
