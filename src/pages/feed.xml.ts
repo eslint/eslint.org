@@ -29,6 +29,7 @@ function htmlForFeed(html: string, base: string): string {
 
 	// Remove copy buttons and wrappers.
 	$(".copy-btn, .line-numbers-wrapper").remove();
+	$("pre").removeClass("line-numbers-mode");
 
 	// Flatten code blocks.
 	$(".code-wrapper, pre span").each((_, element) => {
