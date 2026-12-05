@@ -43,7 +43,11 @@ function htmlForFeed(html: string, base: string): string {
 			const value = $element.attr(attribute);
 
 			if (value) {
-				$(element).attr(attribute, new URL(value, base).href);
+				try {
+					$(element).attr(attribute, new URL(value, base).href);
+				} catch {
+					return;
+				}
 			}
 		}
 	});
