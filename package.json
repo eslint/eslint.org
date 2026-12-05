@@ -56,6 +56,15 @@
     ],
     "**/*.svg": "npx svgo -r --multipass"
   },
+  "allowScripts": {
+    "@parcel/watcher": false,
+    "core-js": false,
+    "fsevents": true,
+    "gifsicle": true,
+    "jpegtran-bin": true,
+    "optipng-bin": true,
+    "yorkie": true
+  },
   "gitHooks": {
     "pre-commit": "lint-staged"
   },
