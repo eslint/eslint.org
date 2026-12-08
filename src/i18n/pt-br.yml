@@ -57,6 +57,25 @@ shared:
   skip_to_content: Pular ao conteúdo principal
 
 #------------------------------------------------------------------------------
+# Donation Banner
+#------------------------------------------------------------------------------
+
+donation_banner:
+  label: "Campanha de arrecadação"
+  status: "<strong>CURRENT</strong> da nossa meta mensal de GOAL"
+  cta: "Doar"
+  dismiss: "Ocultar este aviso por uma semana"
+  facts:
+    - "O ESLint é baixado WEEKLY_DOWNLOADS de vezes por semana."
+    - "Mais de PROJECT_DEPENDENTS de projetos no GitHub dependem do ESLint."
+    - "O ESLint é mantido há YEARS anos, e as doações fazem com que continue assim."
+    - "As doações pagam os mantenedores do ESLint para corrigir bugs, revisar pull requests e lançar novos recursos."
+    - "DEPENDENCIES_PERCENTAGE% das doações apoiam os projetos de código aberto dos quais o ESLint depende."
+    - "COMMUNITY_PERCENTAGE% das doações financiam plugins, parsers e outros projetos da comunidade."
+    - "Cada dólar que o ESLint recebe e gasta é público no Open Collective."
+    - "Alguns dólares por mês de cada pessoa fazem diferença. Não há doação mínima."
+
+#------------------------------------------------------------------------------
 # Navigation
 #------------------------------------------------------------------------------
 

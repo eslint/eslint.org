@@ -1,0 +1,194 @@
+---
+/**
+ * @fileoverview The fundraising banner shown at the top of every page. It
+ * shows how close the monthly donations are to the goal in
+ * `src/data/campaign.json` along with a rotating set of facts about ESLint.
+ *
+ * Visitors can hide the banner. It stays hidden for `dismissDays` days, or
+ * until the campaign `id` changes.
+ */
+import { budget, campaign, getSponsors, getStats } from "../lib/data";
+import { formatStatsNumber } from "../lib/format";
+import { fill, getSite, localizeUrl } from "../lib/site";
+
+const FIRST_RELEASE_YEAR = 2013;
+
+const site = await getSite(Astro.currentLocale);
+const text = site.donation_banner;
+const { totals } = await getSponsors();
+const stats = await getStats();
+
+const money = new Intl.NumberFormat(site.locale, {
+	style: "currency",
+	currency: "USD",
+	maximumFractionDigits: 0,
+});
+const current = totals.monthlyDonations;
+const goal = campaign.monthlyGoal;
+const percent = Math.min(100, Math.floor((current / goal) * 100));
+
+const values = {
+	CURRENT: money.format(current),
+	GOAL: money.format(goal),
+	WEEKLY_DOWNLOADS: formatStatsNumber(stats.weeklyDownloads, site.locale)
+		.full,
+	PROJECT_DEPENDENTS: formatStatsNumber(stats.projectDependents, site.locale)
+		.full,
+	YEARS: new Date().getFullYear() - FIRST_RELEASE_YEAR,
+	DEPENDENCIES_PERCENTAGE: budget.dependenciesPercentage,
+	COMMUNITY_PERCENTAGE: budget.communityPercentage,
+};
+
+const facts: string[] = text.facts.map((fact: string) => fill(fact, values));
+const donateUrl = localizeUrl("/donate/#ways-to-donate", Astro.currentLocale);
+const settings = { id: campaign.id, days: campaign.dismissDays };
+---
+
+{campaign.enabled && (
+	<>
+		{/* hide the banner before it is drawn if the visitor dismissed it */}
+		<script is:inline define:vars={{ settings }}>
+			try {
+				var saved = JSON.parse(
+					localStorage.getItem("donation-banner") || "null",
+				);
+				if (
+					saved &&
+					saved.id === settings.id &&
+					Date.now() - saved.time < settings.days * 864e5
+				) {
+					document.documentElement.classList.add(
+						"donation-banner-dismissed",
+					);
+				}
+			} catch (error) {
+				// storage isn't available, so always show the banner
+			}
+		</script>
+		<aside
+			class="donation-banner"
+			id="donation-banner"
+			aria-label={text.label}
+			data-campaign={campaign.id}
+		>
+			<div class="content-container donation-banner__inner">
+				<div class="donation-banner__progress">
+					<p
+						class="donation-banner__status"
+						set:html={fill(text.status, values)}
+					/>
+					<div class="donation-banner__meter" aria-hidden="true">
+						<span
+							class="donation-banner__meter-fill"
+							style={`width: ${percent}%`}
+						/>
+					</div>
+				</div>
+
+				<ul class="donation-banner__facts">
+					{facts.map((fact, index) => <li
+						class="donation-banner__fact"
+						hidden={index > 0 ? true : undefined}
+					>
+						{fact}
+					</li>)}
+				</ul>
+
+				<div class="donation-banner__actions">
+					<a
+						class="c-btn c-btn--primary donation-banner__cta"
+						href={donateUrl}
+					>
+						{text.cta}
+					</a>
+					<button
+						type="button"
+						class="donation-banner__dismiss"
+						aria-label={text.dismiss}
+						title={text.dismiss}
+						hidden
+					>
+						<svg
+							width="16"
+							height="16"
+							viewBox="0 0 16 16"
+							aria-hidden="true"
+							focusable="false"
+						>
+							<path
+								d="M4 4l8 8M12 4l-8 8"
+								stroke="currentColor"
+								stroke-width="1.75"
+								stroke-linecap="round"
+							/>
+						</svg>
+					</button>
+				</div>
+			</div>
+		</aside>
+		<script is:inline define:vars={{ settings }}>
+			(function () {
+				var banner = document.getElementById("donation-banner");
+				var dismiss = banner.querySelector(".donation-banner__dismiss");
+				var facts = banner.querySelectorAll(".donation-banner__fact");
+				var current = 0;
+				var paused = false;
+				var reduceMotion = window.matchMedia(
+					"(prefers-reduced-motion: reduce)",
+				).matches;
+
+				// dismissing needs JavaScript, so only show the button now
+				dismiss.hidden = false;
+				dismiss.addEventListener("click", function () {
+					document.documentElement.classList.add(
+						"donation-banner-dismissed",
+					);
+					try {
+						localStorage.setItem(
+							"donation-banner",
+							JSON.stringify({
+								id: settings.id,
+								time: Date.now(),
+							}),
+						);
+					} catch (error) {
+						// storage isn't available, so only hide it for now
+					}
+				});
+
+				if (facts.length < 2 || reduceMotion) {
+					return;
+				}
+
+				// start on a random fact so returning visitors see something new
+				function show(index) {
+					facts[current].hidden = true;
+					current = index;
+					facts[current].hidden = false;
+				}
+
+				show(Math.floor(Math.random() * facts.length));
+
+				// pause while the visitor is reading or using the banner
+				banner.addEventListener("mouseenter", function () {
+					paused = true;
+				});
+				banner.addEventListener("mouseleave", function () {
+					paused = false;
+				});
+				banner.addEventListener("focusin", function () {
+					paused = true;
+				});
+				banner.addEventListener("focusout", function () {
+					paused = false;
+				});
+
+				setInterval(function () {
+					if (!paused && !document.hidden) {
+						show((current + 1) % facts.length);
+					}
+				}, 7000);
+			})();
+		</script>
+	</>
+)}

@@ -4,6 +4,7 @@
  */
 import "../assets/scss/styles.scss";
 import Analytics from "../components/Analytics.astro";
+import DonationBanner from "../components/DonationBanner.astro";
 import { getLanguages, getSite, localizeUrl, unlocalizeUrl } from "../lib/site";
 
 interface Props {
@@ -247,6 +248,8 @@ const alternates = multilingual
 		<a href="#main" class="c-btn c-btn--primary" id="skip-link"
 			>{site.shared.skip_to_content}</a
 		>
+		{/* the playground fills the window, so it has no room for the banner */}
+		{!isPlayground && <DonationBanner />}
 		<slot />
 
 		<script is:inline src="/assets/js/css-vars-ponyfill@2.js"></script>
