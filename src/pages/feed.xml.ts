@@ -4,6 +4,7 @@
 
 import rss from "@astrojs/rss";
 import type { APIRoute } from "astro";
+import { load } from "cheerio";
 import { getPosts, getPostUrl } from "../lib/blog";
 
 //-----------------------------------------------------------------------------
@@ -23,22 +24,36 @@ const MAX_ENTRIES = 10;
 // Helpers
 //-----------------------------------------------------------------------------
 
-/**
- * Feed readers show posts outside of the site, so URLs in posts must be absolute.
- */
-function htmlToAbsoluteUrls(html: string, base: string): string {
-	return html.replace(
-		/\b(href|src)=(?:"([^"]*)"|'([^']*)')/gu,
-		(match, attribute, doubleQuoted, singleQuoted) => {
-			try {
-				const url = new URL(doubleQuoted ?? singleQuoted, base).href;
+function htmlForFeed(html: string, base: string): string {
+	const $ = load(html, {}, false);
 
-				return `${attribute}="${url}"`;
-			} catch {
-				return match;
+	// Remove copy buttons and wrappers.
+	$(".copy-btn, .line-numbers-wrapper").remove();
+	$("pre").removeClass("line-numbers-mode");
+
+	// Flatten code blocks.
+	$(".code-wrapper, pre span").each((_, element) => {
+		$(element).replaceWith($(element).contents());
+	});
+
+	// Convert relative URLs to absolute URLs.
+	$("[href], [src]").each((_, element) => {
+		const $element = $(element);
+
+		for (const attribute of ["href", "src"]) {
+			const value = $element.attr(attribute);
+
+			if (value) {
+				try {
+					$(element).attr(attribute, new URL(value, base).href);
+				} catch {
+					continue;
+				}
 			}
-		},
-	);
+		}
+	});
+
+	return $.root().html() ?? "";
 }
 
 //-----------------------------------------------------------------------------
@@ -61,7 +76,7 @@ export const GET: APIRoute = async () => {
 				title: post.data.title,
 				link: url,
 				pubDate: post.data.date,
-				content: htmlToAbsoluteUrls(post.rendered?.html ?? "", url),
+				content: htmlForFeed(post.rendered?.html ?? "", url),
 			};
 		}),
 	});
