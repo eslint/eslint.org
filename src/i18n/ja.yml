@@ -63,7 +63,7 @@ shared:
 donation_banner:
   label: "募金キャンペーン"
   status: "月間目標GOALのうち<strong>CURRENT</strong>を達成"
-  cta: "寄付する"
+  cta: "今すぐ寄付する"
   dismiss: "このバナーを1週間非表示にする"
   facts:
     - "ESLintは毎週WEEKLY_DOWNLOADS回ダウンロードされています。"

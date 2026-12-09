@@ -65,7 +65,7 @@ shared:
 donation_banner:
   label: "Spendenkampagne"
   status: "<strong>CURRENT</strong> von unserem monatlichen Ziel von GOAL"
-  cta: "Spenden"
+  cta: "Jetzt spenden"
   dismiss: "Dieses Banner eine Woche lang ausblenden"
   facts:
     - "ESLint wird jede Woche WEEKLY_DOWNLOADS Mal heruntergeladen."

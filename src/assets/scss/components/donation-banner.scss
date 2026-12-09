@@ -33,6 +33,14 @@
 html:not(.donation-banner-dismissed) .donation-banner ~ .site-header {
 	border-top: 0;
 	border-block-start: 0;
+
+	/*
+	 * the banner has its own donate button, so hide the header's while the
+	 * banner is shown, keeping its space so the navigation doesn't move
+	 */
+	.donate-link {
+		visibility: hidden;
+	}
 }
 
 .donation-banner__inner {

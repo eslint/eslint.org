@@ -73,7 +73,7 @@ shared:
 donation_banner:
   label: Fundraising campaign
   status: "<strong>CURRENT</strong> of our GOAL monthly goal"
-  cta: Donate
+  cta: Donate Now
   dismiss: Hide this banner for a week
   facts:
     - ESLint is downloaded WEEKLY_DOWNLOADS times every week.

@@ -62,7 +62,7 @@ shared:
 donation_banner:
   label: "धन संग्रह अभियान"
   status: "GOAL के मासिक लक्ष्य में से <strong>CURRENT</strong>"
-  cta: "दान करें"
+  cta: "अभी दान करें"
   dismiss: "इस बैनर को एक सप्ताह के लिए छिपाएं"
   facts:
     - "ESLint हर सप्ताह WEEKLY_DOWNLOADS बार डाउनलोड किया जाता है।"

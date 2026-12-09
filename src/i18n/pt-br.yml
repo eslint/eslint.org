@@ -63,7 +63,7 @@ shared:
 donation_banner:
   label: "Campanha de arrecadação"
   status: "<strong>CURRENT</strong> da nossa meta mensal de GOAL"
-  cta: "Doar"
+  cta: "Doe agora"
   dismiss: "Ocultar este aviso por uma semana"
   facts:
     - "O ESLint é baixado WEEKLY_DOWNLOADS de vezes por semana."

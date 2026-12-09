@@ -9,7 +9,7 @@
  */
 import { budget, campaign, getSponsors, getStats } from "../lib/data";
 import { formatStatsNumber } from "../lib/format";
-import { fill, getSite, localizeUrl } from "../lib/site";
+import { fill, getSite, links } from "../lib/site";
 
 const FIRST_RELEASE_YEAR = 2013;
 
@@ -40,7 +40,6 @@ const values = {
 };
 
 const facts: string[] = text.facts.map((fact: string) => fill(fact, values));
-const donateUrl = localizeUrl("/donate/#ways-to-donate", Astro.currentLocale);
 const settings = { id: campaign.id, days: campaign.dismissDays };
 ---
 
@@ -97,7 +96,7 @@ const settings = { id: campaign.id, days: campaign.dismissDays };
 				<div class="donation-banner__actions">
 					<a
 						class="c-btn c-btn--primary donation-banner__cta"
-						href={donateUrl}
+						href={links.openCollective}
 					>
 						{text.cta}
 					</a>

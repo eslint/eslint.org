@@ -62,7 +62,7 @@ shared:
 donation_banner:
   label: "筹款活动"
   status: "每月目标 GOAL，已筹得 <strong>CURRENT</strong>"
-  cta: "捐赠"
+  cta: "立即捐款"
   dismiss: "一周内隐藏此横幅"
   facts:
     - "ESLint 每周被下载 WEEKLY_DOWNLOADS 次。"
