@@ -1,8 +1,8 @@
 {
     "totals": {
-        "annualDonations": 103140,
-        "monthlyDonations": 8595,
-        "sponsorCount": 106
+        "annualDonations": 103154.73832152,
+        "monthlyDonations": 8596.22819346,
+        "sponsorCount": 108
     },
     "diamond": [],
     "platinum": [],
@@ -864,7 +864,7 @@
             "tier": "backer"
         },
         {
-            "name": "YKK",
+            "name": "Kanon",
             "image": "https://avatars.githubusercontent.com/u/44870505",
             "url": "https://github.com/ysknsid25",
             "monthlyDonation": 1,
@@ -893,6 +893,24 @@
             "url": "https://github.com/pacocartones",
             "monthlyDonation": 1,
             "source": "github",
+            "tier": "backer"
+        },
+        {
+            "name": "Adam Haglund",
+            "url": "https://yuna.moe",
+            "image": "https://github.com/beeequeue.png",
+            "monthlyDonation": 0.99043041,
+            "totalDonations": "00.975791150.845425870.770900350.384908350.704400081.246786321.074608000.940594600.994645520.99043041",
+            "source": "thanks.dev",
+            "tier": "backer"
+        },
+        {
+            "name": "changesets",
+            "url": "https://changesets.dev/",
+            "image": "https://github.com/changesets.png",
+            "monthlyDonation": 0.23776305,
+            "totalDonations": "00.223895780.520059050.397113020.223165370.217747800.239940200.23776305",
+            "source": "thanks.dev",
             "tier": "backer"
         },
         {
