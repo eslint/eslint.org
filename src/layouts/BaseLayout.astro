@@ -253,33 +253,5 @@ const alternates = multilingual
 		<script is:inline src="/assets/js/focus-visible.js"></script>
 		<script is:inline src="/assets/js/main.js"></script>
 		<Analytics />
-
-		{site.homepage.animation.enabled && hook === "homepage" && (
-			<>
-				<script
-					is:inline
-					src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
-				/>
-				<script
-					is:inline
-					src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Flip.min.js"
-				/>
-				<script is:inline src="/assets/js/animation.js" /></>
-		)}
-
-		{(hook === "homepage" || hook === "component_library") && (
-			<>
-				<script is:inline src="/assets/js/hammer.min.js" />
-				<script is:inline src="/assets/js/slider.js" /></>
-		)}
-
-		{(hook === "donate_page" || hook === "component_library") && (
-			<script is:inline src="/assets/js/accordion.js" />
-		)}
-		{hook === "component_library" && (
-			<>
-				<script is:inline src="/assets/js/tabs.js" />
-				<script is:inline src="/assets/js/components-index.js" /></>
-		)}
 	</body>
 </html>
