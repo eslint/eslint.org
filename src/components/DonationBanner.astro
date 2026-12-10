@@ -9,7 +9,7 @@
  */
 import { budget, campaign, getSponsors, getStats } from "../lib/data";
 import { formatStatsNumber } from "../lib/format";
-import { fill, getSite, links } from "../lib/site";
+import { fill, getSite, links, localizeUrl } from "../lib/site";
 
 const FIRST_RELEASE_YEAR = 2013;
 
@@ -40,6 +40,7 @@ const values = {
 };
 
 const facts: string[] = text.facts.map((fact: string) => fill(fact, values));
+const learnMoreUrl = localizeUrl(links.donate, Astro.currentLocale);
 const settings = { id: campaign.id, days: campaign.dismissDays };
 ---
 
@@ -89,7 +90,12 @@ const settings = { id: campaign.id, days: campaign.dismissDays };
 						class="donation-banner__fact"
 						hidden={index > 0 ? true : undefined}
 					>
-						{fact}
+						{fact}{" "}
+						<a
+							class="donation-banner__learn-more"
+							href={learnMoreUrl}
+							>{text.learn_more}</a
+						>
 					</li>)}
 				</ul>
 

@@ -65,15 +65,16 @@ donation_banner:
   status: "月間目標GOALのうち<strong>CURRENT</strong>を達成"
   cta: "今すぐ寄付する"
   dismiss: "このバナーを1週間非表示にする"
+  learn_more: "詳しく見る"
   facts:
-    - "ESLintは毎週WEEKLY_DOWNLOADS回ダウンロードされています。"
-    - "GitHub上のPROJECT_DEPENDENTS以上のプロジェクトがESLintに依存しています。"
-    - "ESLintはYEARS年にわたってメンテナンスされてきました。寄付がその継続を支えています。"
-    - "寄付は、バグ修正、プルリクエストのレビュー、新機能の開発を行うESLintメンテナーへの報酬になります。"
-    - "寄付のDEPENDENCIES_PERCENTAGE%は、ESLintが依存しているオープンソースプロジェクトの支援に使われます。"
-    - "寄付のCOMMUNITY_PERCENTAGE%は、プラグインやパーサーなどのコミュニティプロジェクトに使われます。"
-    - "ESLintが受け取り、支出したすべての金額はOpen Collectiveで公開されています。"
-    - "個人からの毎月数ドルの寄付も大きな力になります。最低金額はありません。"
+    - "毎週WEEKLY_DOWNLOADS回ダウンロード。"
+    - "GitHub上のPROJECT_DEPENDENTSのプロジェクトが利用。"
+    - "YEARS年間メンテナンスを継続。"
+    - "寄付はメンテナーへの報酬になります。"
+    - "寄付のDEPENDENCIES_PERCENTAGE%は依存プロジェクトへ。"
+    - "寄付のCOMMUNITY_PERCENTAGE%はコミュニティへ。"
+    - "収支はすべて公開されています。"
+    - "最低金額なし。少額でも力になります。"
 
 #------------------------------------------------------------------------------
 # Navigation

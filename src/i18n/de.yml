@@ -67,15 +67,16 @@ donation_banner:
   status: "<strong>CURRENT</strong> von unserem monatlichen Ziel von GOAL"
   cta: "Jetzt spenden"
   dismiss: "Dieses Banner eine Woche lang ausblenden"
+  learn_more: "Mehr erfahren"
   facts:
-    - "ESLint wird jede Woche WEEKLY_DOWNLOADS Mal heruntergeladen."
-    - "Mehr als PROJECT_DEPENDENTS Projekte auf GitHub hängen von ESLint ab."
-    - "ESLint wird seit YEARS Jahren gepflegt, und Spenden sorgen dafür, dass es so bleibt."
-    - "Spenden bezahlen die ESLint-Maintainer dafür, Fehler zu beheben, Pull-Requests zu prüfen und neue Funktionen zu liefern."
-    - "DEPENDENCIES_PERCENTAGE % der Spenden unterstützen Open-Source-Projekte, von denen ESLint abhängt."
-    - "COMMUNITY_PERCENTAGE % der Spenden finanzieren Plugins, Parser und andere Community-Projekte."
-    - "Jeder Dollar, den ESLint erhält und ausgibt, ist auf Open Collective öffentlich einsehbar."
-    - "Ein paar Dollar im Monat von Einzelpersonen summieren sich. Es gibt keinen Mindestbetrag."
+    - "Wöchentlich WEEKLY_DOWNLOADS Downloads."
+    - "PROJECT_DEPENDENTS GitHub-Projekte nutzen ESLint."
+    - "Seit YEARS Jahren gepflegt, dank Spenden."
+    - "Spenden bezahlen die Maintainer von ESLint."
+    - "DEPENDENCIES_PERCENTAGE % der Spenden gehen an Abhängigkeiten."
+    - "COMMUNITY_PERCENTAGE % der Spenden fördern Community-Projekte."
+    - "Jeder Dollar ist öffentlich einsehbar."
+    - "Kein Mindestbetrag: Jeder Dollar zählt."
 
 #------------------------------------------------------------------------------
 # Navigation

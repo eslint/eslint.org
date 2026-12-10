@@ -66,15 +66,16 @@ donation_banner:
   status: "<strong>CURRENT</strong> sur notre objectif mensuel de GOAL"
   cta: "Faire un don"
   dismiss: "Masquer cette bannière pendant une semaine"
+  learn_more: "En savoir plus"
   facts:
-    - "ESLint est téléchargé WEEKLY_DOWNLOADS de fois chaque semaine."
-    - "Plus de PROJECT_DEPENDENTS de projets sur GitHub dépendent d'ESLint."
-    - "ESLint est maintenu depuis YEARS ans, et les dons lui permettent de continuer."
-    - "Les dons rémunèrent les mainteneurs d'ESLint pour corriger des bugs, relire des pull requests et livrer de nouvelles fonctionnalités."
-    - "DEPENDENCIES_PERCENTAGE % des dons soutiennent les projets open source dont ESLint dépend."
-    - "COMMUNITY_PERCENTAGE % des dons financent des plugins, des parseurs et d'autres projets de la communauté."
-    - "Chaque dollar reçu et dépensé par ESLint est visible publiquement sur Open Collective."
-    - "Quelques dollars par mois de la part de particuliers, ça compte. Il n'y a pas de don minimum."
+    - "WEEKLY_DOWNLOADS de téléchargements par semaine."
+    - "PROJECT_DEPENDENTS de projets utilisent ESLint."
+    - "YEARS ans de maintenance continue."
+    - "Les dons rémunèrent les mainteneurs."
+    - "DEPENDENCIES_PERCENTAGE % des dons vont aux dépendances d'ESLint."
+    - "COMMUNITY_PERCENTAGE % des dons financent la communauté."
+    - "Chaque dollar reçu et dépensé est public."
+    - "Aucun minimum : chaque dollar compte."
 
 #------------------------------------------------------------------------------
 # Navigation
