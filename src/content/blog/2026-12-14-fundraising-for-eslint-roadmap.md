@@ -17,6 +17,14 @@ Earlier this month, we published the [ESLint Modernization Plan](https://github.
 
 There's just one problem: time. ESLint is maintained by a small team of people working part time, mostly in their spare time. To give the team the time it needs to deliver this plan, we're asking for your help. **Our goal is to raise ESLint's monthly donations from around $8,600/month today to $20,000/month.**
 
+## ESLint today
+
+ESLint has been around for 13 years. Over that time, its code has been tested in real-world scenarios at the largest companies in the world, in projects of every size and shape. As of this writing, ESLint is downloaded more than 224 million times a week from npm and is used by more than 27 million repositories on GitHub. It's one of the most widely used developer tools in the world.
+
+ESLint started as a JavaScript linter, but it has grown well beyond that. Thanks to language plugins, ESLint can now lint [HTML](https://html-eslint.org), [CSS](https://github.com/eslint/css), [Markdown](https://github.com/eslint/markdown), [JSON](https://github.com/eslint/json), [shell scripts](https://github.com/eslint/shell), and more. ESLint is becoming a single tool for verifying almost every type of file in your project.
+
+That matters more now than ever. AI tools are generating a growing share of the code that gets written today, and that code needs to be checked. Deterministic tools like ESLint give you a consistent, repeatable way to verify that code follows your team's rules and avoids known problems, no matter whether a person or a model wrote it. The work outlined in our roadmap, such as project-level rules and import following, will make ESLint even better at catching the kinds of mistakes that slip through when large amounts of code are produced quickly.
+
 ## What we're planning
 
 The Modernization Plan is designed to make ESLint faster, smarter about your project, and better at the things people have been asking for. Here's a quick overview of what's included:
@@ -35,11 +43,11 @@ Taken together, these changes represent a fundamental evolution in how ESLint wo
 
 ## Why we need more funding
 
-AI has changed what a small team can accomplish, and it's part of why we believe this plan is achievable at all. But AI doesn't design APIs, write RFCs, review pull requests, weigh backwards compatibility, or make the hundreds of judgment calls that go into changing the core of a tool used by millions of developers. That work still requires people, and it requires sustained, focused time.
+AI has changed what a small team can accomplish, and it's part of why we believe this plan is achievable at all. But AI can't decide what ESLint should become. Someone still has to choose which tradeoffs are acceptable, decide when a breaking change is worth the disruption it causes, weigh feedback from the community, and take responsibility for what ships to millions of developers. Those decisions require human judgment, and making them well requires sustained, focused time.
 
 Right now, our team members are paid hourly for the time they spend on ESLint, and each person can bill a maximum of 40 hours per month. Much of that time goes to the day-to-day work of keeping ESLint running: triaging issues, reviewing pull requests, fixing bugs, cutting releases every two weeks, maintaining our language plugins, and answering questions. That maintenance work isn't optional, and it doesn't leave much room for large, multi-month projects.
 
-Our current income doesn't even cover the maintenance we're already doing. As we shared in our [2025 year in review](/blog/2026/01/eslint-2025-year-review/), we spent about $58,000 more than we brought in last year, and about $60,000 more than we brought in the year before. We've been able to do this because of reserves built up in earlier years, but those reserves won't last forever. Without additional funding, we'll eventually need to reduce the time the team spends on ESLint rather than increase it.
+Our current income doesn't cover the maintenance we're already doing. As we shared in our [2025 year in review](/blog/2026/01/eslint-2025-year-review/), we spent about $58,000 more than we brought in last year, and about $60,000 more than we brought in the year before. We've been able to do this because of reserves built up in earlier years, but those reserves won't last forever. Without additional funding, we'll eventually need to reduce what we pay the team or stop paying people altogether. ESLint takes a lot of work to maintain and we believe the team deserves to be paid for their time.
 
 Here's what reaching $20,000/month would allow us to do:
 
