@@ -101,7 +101,7 @@ const settings = { id: campaign.id, days: campaign.dismissDays };
 
 				<div class="donation-banner__actions">
 					<a
-						class="c-btn c-btn--primary donation-banner__cta"
+						class="c-btn c-btn--primary donate-link donation-banner__cta"
 						href={links.openCollective}
 					>
 						{text.cta}
@@ -137,7 +137,8 @@ const settings = { id: campaign.id, days: campaign.dismissDays };
 				var dismiss = banner.querySelector(".donation-banner__dismiss");
 				var facts = banner.querySelectorAll(".donation-banner__fact");
 				var current = 0;
-				var paused = false;
+				var hovered = false;
+				var focused = false;
 				var reduceMotion = window.matchMedia(
 					"(prefers-reduced-motion: reduce)",
 				).matches;
@@ -174,22 +175,25 @@ const settings = { id: campaign.id, days: campaign.dismissDays };
 
 				show(Math.floor(Math.random() * facts.length));
 
-				// pause while the visitor is reading or using the banner
+				/*
+				 * pause while the visitor is reading or using the banner, which
+				 * lasts while either the pointer or keyboard focus is inside it
+				 */
 				banner.addEventListener("mouseenter", function () {
-					paused = true;
+					hovered = true;
 				});
 				banner.addEventListener("mouseleave", function () {
-					paused = false;
+					hovered = false;
 				});
 				banner.addEventListener("focusin", function () {
-					paused = true;
+					focused = true;
 				});
-				banner.addEventListener("focusout", function () {
-					paused = false;
+				banner.addEventListener("focusout", function (event) {
+					focused = banner.contains(event.relatedTarget);
 				});
 
 				setInterval(function () {
-					if (!paused && !document.hidden) {
+					if (!hovered && !focused && !document.hidden) {
 						show((current + 1) % facts.length);
 					}
 				}, 7000);
