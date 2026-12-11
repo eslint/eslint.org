@@ -1,13 +1,13 @@
 {
-    "latestVersion": "v10.16.0",
-    "latestVersionDate": "2026-11-27T16:20:20Z",
-    "currentVersion": "v10.16.0",
-    "currentVersionDate": "2026-11-27T16:20:20Z",
+    "latestVersion": "v10.17.0",
+    "latestVersionDate": "2026-12-11T19:36:35Z",
+    "currentVersion": "v10.17.0",
+    "currentVersionDate": "2026-12-11T19:36:35Z",
     "currentVersionIsPrerelease": false,
-    "stars": 27714,
-    "lastCommitDate": "2026-12-10T22:19:14Z",
-    "projectDependents": 27713715,
-    "weeklyDownloads": 224010492,
-    "nextVersion": "v10.17.0",
-    "nextVersionDate": "2026-12-11"
+    "stars": 27716,
+    "lastCommitDate": "2026-12-11T19:36:32Z",
+    "projectDependents": 27714392,
+    "weeklyDownloads": 224247539,
+    "nextVersion": "v10.18.0",
+    "nextVersionDate": "2026-12-25"
 }
