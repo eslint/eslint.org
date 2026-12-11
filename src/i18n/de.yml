@@ -59,6 +59,26 @@ shared:
   skip_to_content: Gehe zum Hauptinhalt
 
 #------------------------------------------------------------------------------
+# Donation Banner
+#------------------------------------------------------------------------------
+
+donation_banner:
+  label: "Spendenkampagne"
+  status: "<strong>CURRENT</strong> von unserem monatlichen Ziel von GOAL"
+  cta: "Jetzt spenden"
+  dismiss: "Dieses Banner eine Woche lang ausblenden"
+  learn_more: "Mehr erfahren"
+  facts:
+    - "Wöchentlich WEEKLY_DOWNLOADS Downloads."
+    - "PROJECT_DEPENDENTS GitHub-Projekte nutzen ESLint."
+    - "Seit YEARS Jahren gepflegt, dank Spenden."
+    - "Spenden bezahlen die Maintainer von ESLint."
+    - "DEPENDENCIES_PERCENTAGE % der Spenden gehen an Abhängigkeiten."
+    - "COMMUNITY_PERCENTAGE % der Spenden fördern Community-Projekte."
+    - "Jeder Dollar ist öffentlich einsehbar."
+    - "Kein Mindestbetrag: Jeder Dollar zählt."
+
+#------------------------------------------------------------------------------
 # Navigation
 #------------------------------------------------------------------------------
 

@@ -64,6 +64,29 @@ shared:
   skip_to_content: Skip to main content
 
 #------------------------------------------------------------------------------
+# Donation Banner
+# Shown at the top of every page while the campaign in `src/data/campaign.json`
+# is enabled. Placeholders: CURRENT, GOAL, WEEKLY_DOWNLOADS,
+# PROJECT_DEPENDENTS, YEARS, DEPENDENCIES_PERCENTAGE, COMMUNITY_PERCENTAGE
+#------------------------------------------------------------------------------
+
+donation_banner:
+  label: Fundraising campaign
+  status: "<strong>CURRENT</strong> of our GOAL monthly goal"
+  cta: Donate Now
+  dismiss: Hide this banner for a week
+  learn_more: Learn More
+  facts:
+    - ESLint is downloaded WEEKLY_DOWNLOADS times a week.
+    - PROJECT_DEPENDENTS GitHub projects depend on ESLint.
+    - YEARS years of releases, fixes, and security updates.
+    - Donations pay the maintainers who keep ESLint going.
+    - "DEPENDENCIES_PERCENTAGE% of donations support ESLint's dependencies."
+    - COMMUNITY_PERCENTAGE% of donations fund community plugins and parsers.
+    - Every dollar we receive and spend is public.
+    - "No minimum: a few dollars a month adds up."
+
+#------------------------------------------------------------------------------
 # Navigation
 #------------------------------------------------------------------------------
 
