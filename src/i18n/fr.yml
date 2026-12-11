@@ -58,6 +58,26 @@ shared:
   skip_to_content: Aller directement au contenu
 
 #------------------------------------------------------------------------------
+# Donation Banner
+#------------------------------------------------------------------------------
+
+donation_banner:
+  label: "Campagne de financement"
+  status: "<strong>CURRENT</strong> sur notre objectif mensuel de GOAL"
+  cta: "Faire un don"
+  dismiss: "Masquer cette bannière pendant une semaine"
+  learn_more: "En savoir plus"
+  facts:
+    - "WEEKLY_DOWNLOADS de téléchargements par semaine."
+    - "PROJECT_DEPENDENTS de projets utilisent ESLint."
+    - "YEARS ans de maintenance continue."
+    - "Les dons rémunèrent les mainteneurs."
+    - "DEPENDENCIES_PERCENTAGE % des dons vont aux dépendances d'ESLint."
+    - "COMMUNITY_PERCENTAGE % des dons financent la communauté."
+    - "Chaque dollar reçu et dépensé est public."
+    - "Aucun minimum : chaque dollar compte."
+
+#------------------------------------------------------------------------------
 # Navigation
 #------------------------------------------------------------------------------
 
