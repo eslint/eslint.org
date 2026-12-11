@@ -15,6 +15,7 @@
 
 import { getCollection, getEntry, type CollectionEntry } from "astro:content";
 import budget from "../data/budget.json";
+import campaign from "../data/campaign.json";
 import palette from "../data/palette.json";
 import techsponsors from "../data/techsponsors.json";
 
@@ -31,7 +32,7 @@ export type Sponsor = CollectionEntry<"sponsors">["data"]["items"][number];
 //-----------------------------------------------------------------------------
 
 // hand-maintained data
-export { budget, palette, techsponsors };
+export { budget, campaign, palette, techsponsors };
 
 /**
  * Project statistics from `src/data/stats.json`.
