@@ -25,7 +25,7 @@ const upcomingVersionPrereleaseType = null;
  *     are automatically ignored so that we don't need to update the stats manually.
  * @type {null|string}
  */
-const nextVersionDateOverride = "2026-01-09";
+const nextVersionDateOverride = "2027-01-08";
 
 module.exports = {
 	upcomingVersionPrereleaseType,
