@@ -13,10 +13,11 @@ import AlertsActionBar from "./components/alerts-action-bar";
 import LanguageSwitcher from "./components/language-switcher";
 import "./scss/split-pane.scss";
 import * as typeScriptESLintParser from "@typescript-eslint/parser";
-import rulesMeta from "./build/rules_meta.json";
-import cssRulesMeta from "./build/css_rules_meta.json";
-import jsonRulesMeta from "./build/json_rules_meta.json";
-import markdownRulesMeta from "./build/markdown_rules_meta.json";
+import rulesMeta, {
+	cssRulesMeta,
+	jsonRulesMeta,
+	markdownRulesMeta,
+} from "virtual:eslint-rules-meta";
 import css from "@eslint/css";
 import markdown from "@eslint/markdown";
 import json from "@eslint/json";
