@@ -1,4 +1,16 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: ["github>eslint/workflows//.github/renovate/eslint-app.json5"],
+  packageRules: [
+    {
+      description: "Disable automerge for all updates in this repo.",
+      matchPackageNames: ["*"],
+      automerge: false,
+    },
+    {
+      description: "Hold oxc-transform-react within the peer range supported by @astrojs/react (>=0.145.0 <0.157.0). Remove once @astrojs/react supports newer versions.",
+      matchPackageNames: ["oxc-transform-react"],
+      allowedVersions: "<0.157.0",
+    },
+  ],
 }

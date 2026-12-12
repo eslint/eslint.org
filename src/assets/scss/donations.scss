@@ -278,3 +278,52 @@ ul.donation-plan__features,
 		margin-block-start: 1rem;
 	}
 }
+
+// trust links and individual donor note on donate page
+
+ul.donate-trust-links {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	margin: 2rem 0 0;
+	margin-block-start: 2rem;
+	padding: 0;
+	list-style: none;
+
+	@media all and (min-width: 768px) {
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 1rem;
+	}
+}
+
+.donate-trust-links__link {
+	width: 100%;
+	gap: 0.5rem;
+	background-color: var(--ghost-button-background-color);
+
+	@media all and (min-width: 768px) {
+		width: auto;
+	}
+
+	&:hover .donate-trust-links__arrow,
+	&:focus-visible .donate-trust-links__arrow {
+		transform: translateX(3px);
+	}
+}
+
+.donate-trust-links__arrow {
+	color: var(--link-color);
+	transition: transform 0.2s ease;
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
+}
+
+.donate-individuals {
+	max-width: 48rem;
+	margin: 2.5rem auto 0;
+	margin-block-start: 2.5rem;
+}
