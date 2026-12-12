@@ -67,10 +67,14 @@ export default function CodeEditor({
 		}
 	}, [selectedLanguage, eslintOptions]);
 
-	const lintSource =
-		selectedLanguage === "javascript" || selectedLanguage === "typescript"
-			? esLint(eslintInstance, eslintOptions)
-			: eslintSource(eslintInstance, eslintOptions);
+	const lintSource = useMemo(
+		() =>
+			selectedLanguage === "javascript" ||
+			selectedLanguage === "typescript"
+				? esLint(eslintInstance, eslintOptions)
+				: eslintSource(eslintInstance, eslintOptions),
+		[selectedLanguage, eslintInstance, eslintOptions],
+	);
 
 	const extensions = useMemo(
 		() => [
@@ -80,7 +84,7 @@ export default function CodeEditor({
 			ESLintPlaygroundTheme,
 			ESLintPlaygroundHighlightStyle,
 		],
-		[eslintOptions, eslintInstance, languageExtension, lintSource],
+		[languageExtension, lintSource],
 	);
 
 	useImperativeHandle(ref, () => ({
