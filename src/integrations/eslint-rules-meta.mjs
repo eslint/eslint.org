@@ -11,6 +11,15 @@
 const MODULE_ID = "virtual:eslint-rules-meta";
 const RESOLVED_MODULE_ID = `\0${MODULE_ID}`;
 
+function createMeta(plugin) {
+	const rules = plugin.rules ?? {};
+	const rulesMeta = Object.fromEntries(
+		Object.entries(rules).map(([key, { meta }]) => [key, meta]),
+	);
+
+	return rulesMeta;
+}
+
 //-----------------------------------------------------------------------------
 // Exports
 //-----------------------------------------------------------------------------
@@ -34,7 +43,20 @@ export default function eslintRulesMeta() {
 				Array.from(builtinRules, ([key, { meta }]) => [key, meta]),
 			);
 
-			return `export default ${JSON.stringify(rulesMeta)};`;
+			const { default: css } = await import("@eslint/css");
+			const { default: json } = await import("@eslint/json");
+			const { default: markdown } = await import("@eslint/markdown");
+
+			const cssRulesMeta = createMeta(css);
+			const jsonRulesMeta = createMeta(json);
+			const markdownRulesMeta = createMeta(markdown);
+
+			return `
+			export default ${JSON.stringify(rulesMeta)};
+			export const cssRulesMeta = ${JSON.stringify(cssRulesMeta)};
+			export const jsonRulesMeta = ${JSON.stringify(jsonRulesMeta)};
+			export const markdownRulesMeta = ${JSON.stringify(markdownRulesMeta)};
+			`;
 		},
 	};
 }
