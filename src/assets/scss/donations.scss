@@ -622,3 +622,12 @@ ul.donate-trust-links {
 	margin: 0;
 	font-size: 0.875rem;
 }
+
+.donate-one-time {
+	margin: 1.5rem 0 0;
+	margin-block-start: 1.5rem;
+
+	.c-btn {
+		gap: 0.5rem;
+	}
+}

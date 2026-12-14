@@ -489,11 +489,6 @@ donate_page:
   donation_tiers:
     title: 寄付のティアシステム
     subtitle: 寄付の規模は問いませんが、レベルごとに異なる報酬を設定するティアシステムを導入しています。
-    cta:
-      open_collective_text: >
-        <span class="visually-hidden">Open Collective</span>で寄付をします
-      github_sponsors_text: >
-        <span class="visually-hidden">GitHub</span>で寄付をします
     items:
       - name: ダイヤモンドスポンサー
         amount: $5000+

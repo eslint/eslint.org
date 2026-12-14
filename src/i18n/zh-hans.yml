@@ -474,11 +474,6 @@ donate_page:
   donation_tiers:
     title: 捐赠等级
     subtitle: 我们接受任意金额的捐赠，但确实有等级系统，每个等级都有不同的奖励。
-    cta:
-      open_collective_text: >
-        <span class="visually-hidden">通过 Open Collective </span>捐赠
-      github_sponsors_text: >
-        <span class="visually-hidden">通过 GitHub </span>捐赠
     items:
       - name: 钻石赞助商
         amount: $5000+

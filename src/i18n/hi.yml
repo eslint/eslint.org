@@ -476,11 +476,6 @@ donate_page:
   donation_tiers:
     title: दान स्तरीय प्रणाली
     subtitle: हालाँकि हम किसी भी आकार का दान स्वीकार करते हैं, हमारे पास प्रत्येक स्तर पर अलग-अलग पुरस्कारों के साथ एक स्तरीय प्रणाली है।
-    cta:
-      open_collective_text: >
-        <span class="visually-hidden">Open Collective</span> पर दान करें
-      github_sponsors_text: >
-        <span class="visually-hidden">GitHub</span> पर दान करें
     items:
       - name: डायमंड प्रायोजक
         amount: $5000+

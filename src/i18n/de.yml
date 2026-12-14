@@ -541,11 +541,6 @@ donate_page:
   donation_tiers:
     title: Spendenstufen
     subtitle: Wir nehmen Spenden in jeder Höhe an, haben aber ein Stufensystem mit unterschiedlichen Belohnungen für jede Stufe.
-    cta:
-      open_collective_text: >
-        Spende <span class="visually-hidden">mittels Open Collective</span>
-      github_sponsors_text: >
-        Spende <span class="visually-hidden">mittels GitHub</span>
     items:
       - name: Diamant Sponsor
         amount: $5000+

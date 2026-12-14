@@ -4,6 +4,7 @@ import Hero from "@/components/Hero.astro";
 import Stat from "@/components/Stat.astro";
 import MainLayout from "@/layouts/MainLayout.astro";
 import { getPostUrl, getPublishedPosts } from "@/lib/blog";
+import donationTiers from "@/data/donation-tiers.json";
 import { budget, getSponsors, getStats } from "@/lib/data";
 import { dollars } from "@/lib/format";
 import { fill, getSite, links, localizeUrl, getLocalePaths } from "@/lib/site";
@@ -28,6 +29,18 @@ const supportingText = fill(text.description, {
 	MONTHLY_DONATIONS: dollars(sponsors.totals.monthlyDonations),
 	TRANSACTIONS_URL: links.openCollectiveTransactions,
 });
+
+/**
+ * Creates a link to the /donate-now page with some of its options chosen.
+ * @param options The options to choose, keyed by form field name.
+ */
+function getDonateNowUrl(options: Record<string, string> = {}): string {
+	const query = new URLSearchParams(options).toString();
+	return localizeUrl(
+		`${links.donateNow}${query ? `?${query}` : ""}`,
+		Astro.currentLocale,
+	);
+}
 
 /**
  * Inserts the numbers from `src/data/budget.json` into translated text.
@@ -219,8 +232,9 @@ function getBudgetText(description: string): string {
 					</ul>
 					<footer class="donation-plan__footer">
 						<a
-							href={links.openCollective}
-							target="_blank"
+							href={getDonateNowUrl({
+								platform: "open-collective",
+							})}
 							class="c-btn c-btn--primary c-btn--block"
 						>
 							<svg
@@ -288,8 +302,9 @@ function getBudgetText(description: string): string {
 					</ul>
 					<footer class="donation-plan__footer">
 						<a
-							href={links.githubSponsors}
-							target="_blank"
+							href={getDonateNowUrl({
+								platform: "github-sponsors",
+							})}
 							class="c-btn c-btn--primary c-btn--block"
 						>
 							<svg
@@ -312,6 +327,13 @@ function getBudgetText(description: string): string {
 				class="donate-individuals section-supporting-text center-text"
 				set:html={text.individuals}
 			/>
+			<p class="donate-one-time center-text">
+				<a
+					class="c-btn c-btn--secondary"
+					href={getDonateNowUrl({ frequency: "one-time" })}
+					>{text.one_time_cta}<span aria-hidden="true">→</span></a
+				>
+			</p>
 		</div>
 	</section>
 
@@ -371,10 +393,13 @@ function getBudgetText(description: string): string {
 				aria-labelledby="donation-tiers-label"
 				role="list"
 			>
-				{site.donate_page.donation_tiers.items.map(item => (
+				{site.donate_page.donation_tiers.items.map((item, index) => (
 					<>
 						<li class="donation-tiers__item">
-							<h3 class="donation-tiers__title">
+							<h3
+								class="donation-tiers__title"
+								id={`donation-tier-${donationTiers[index].id}`}
+							>
 								<span> {item.name} </span>
 								<span class="donation-tiers__title__value"
 									>{item.amount}</span
@@ -388,46 +413,14 @@ function getBudgetText(description: string): string {
 							</div>
 							<div>
 								<a
-									href={links.openCollective}
-									target="_blank"
+									href={getDonateNowUrl({
+										frequency: "monthly",
+										tier: donationTiers[index].id,
+									})}
 									class="c-btn c-btn--primary c-btn--block"
+									aria-describedby={`donation-tier-${donationTiers[index].id}`}
 								>
-									<svg
-										role="img"
-										aria-label="Open Collective"
-										width="21"
-										height="20"
-										viewBox="0 0 21 20"
-									>
-										<use xlink:href="#oc"></use>
-									</svg>
-									<Fragment
-										set:html={
-											site.donate_page.donation_tiers.cta
-												.open_collective_text
-										}
-									/>
-								</a>
-								<a
-									href={links.githubSponsors}
-									target="_blank"
-									class="c-btn c-btn--primary c-btn--block"
-								>
-									<svg
-										role="img"
-										aria-label="GitHub"
-										width="21"
-										height="20"
-										viewBox="0 0 21 20"
-									>
-										<use xlink:href="#gh"></use>
-									</svg>
-									<Fragment
-										set:html={
-											site.donate_page.donation_tiers.cta
-												.github_sponsors_text
-										}
-									/>
+									{text.hero.donate_cta}
 								</a>
 							</div>
 						</li>

@@ -515,11 +515,6 @@ donate_page:
   donation_tiers:
     title: Paliers de dons
     subtitle: Nous acceptons les dons de n'importe quel montant, mais nous proposons également un système de paliers avec des récompenses différentes à chaque niveau.
-    cta:
-      open_collective_text: >
-        Faire un don <span class="visually-hidden">sur Open Collective</span>
-      github_sponsors_text: >
-        Faire un don <span class="visually-hidden">sur GitHub</span>
     items:
       - name: Sponsor Diamant
         amount: 5000$+

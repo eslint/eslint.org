@@ -486,6 +486,7 @@ donate_page:
         - text: Show a “sponsor” badge on your GitHub profile
         - text: Use your existing GitHub login
   individuals: "<strong>Donating as an individual?</strong> There’s no minimum. A one-time gift or a few dollars a month adds up and helps keep ESLint maintained."
+  one_time_cta: Make a one-time donation
   budget:
     title: How the money is used
     subtitle: >
@@ -522,11 +523,6 @@ donate_page:
   donation_tiers:
     title: Donation tiers
     subtitle: While we accept donations of any size, we do have a tier system with different rewards at each level.
-    cta:
-      open_collective_text: >
-        Donate <span class="visually-hidden">on Open Collective</span>
-      github_sponsors_text: >
-        Donate <span class="visually-hidden">on GitHub</span>
     items:
       - name: Diamond Sponsor
         amount: $5000+

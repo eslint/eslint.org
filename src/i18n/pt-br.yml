@@ -506,11 +506,6 @@ donate_page:
   donation_tiers:
     title: Níveis de doação
     subtitle: Enquanto aceitamos doações de qualquer quantia, nós temos um sistema de diferentes benefícios a cada nível.
-    cta:
-      open_collective_text: >
-        Doar <span class="visually-hidden">no Open Collective</span>
-      github_sponsors_text: >
-        Doar <span class="visually-hidden">no GitHub</span>
     items:
       - name: Patrocinador Diamante
         amount: $5000+
