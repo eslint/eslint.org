@@ -457,6 +457,7 @@ donate_page:
         - text: GitHub プロフィールに "sponsor" バッジを表示する
         - text: 既存のGitHubログインを使用可能
   individuals: "<strong>個人として寄付をお考えですか？</strong>最低金額はありません。一度きりの寄付でも、毎月数ドルの寄付でも、積み重なってESLintの維持に役立ちます。"
+  one_time_cta: 一回だけ寄付する
   budget:
     title: 資金の用途
     subtitle: >
@@ -599,6 +600,40 @@ donate_page:
         a:
           Open Collectiveを利用することが一時的な寄付をする最も簡単な方法です。任意の金額を寄付することができます。
           GitHubの一時的な寄付は、金額に制限がある場合があります。
+
+#------------------------------------------------------------------------------
+# Donate Now Page
+#------------------------------------------------------------------------------
+
+donate_now_page:
+  title: 今すぐ寄付する
+  description: >
+    ESLintへの支援方法を選ぶと、寄付を完了するためのページへ直接ご案内します。<a href="DONATE_URL">寄付金の使い道について詳しく見る</a>。
+  form_label: 寄付のオプション
+  frequency:
+    legend: 寄付の頻度を選んでください
+    monthly: 毎月
+    one_time: 一回のみ
+  tier:
+    legend: スポンサーティアまたは金額を選んでください
+    custom: 金額を指定
+    custom_description: どんな金額でも助かります。寄付はいつでも変更・解約できます。
+  amount:
+    legend: 金額を選んでください
+    other: その他の金額
+    input_label: 金額（米ドル）
+    invalid: 1ドル以上の整数の金額を入力してください。
+    qualifies: この金額でTIER_NAMEになります。
+  platform:
+    legend: 寄付に使うサービスを選んでください
+  summary:
+    monthly: PLATFORMで毎月AMOUNTを寄付します。
+    monthly_tier: PLATFORMでTIER_NAMEとして毎月AMOUNTを寄付します。
+    one_time: PLATFORMでAMOUNTを一回寄付します。
+  continue: 続ける
+  continue_note: 寄付を完了するためにPLATFORMへ移動します。
+  noscript: >
+    寄付リンクを作成するにはJavaScriptが必要です。<a href="OPEN_COLLECTIVE_URL">Open Collective</a>または<a href="GITHUB_SPONSORS_URL">GitHub Sponsors</a>から直接寄付することもできます。
 
 #------------------------------------------------------------------------------
 # Languages Page

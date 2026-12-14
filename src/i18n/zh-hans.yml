@@ -448,6 +448,7 @@ donate_page:
         - text: 你的 GitHub 档案将显示“Sponsors”徽章
         - text: 使用已有的 GitHub 登录
   individuals: "<strong>以个人身份捐款？</strong>没有最低金额。一次性捐款或每月几美元都能积少成多，帮助维护 ESLint。"
+  one_time_cta: 一次性捐款
   budget:
     title: 钱用到了哪
     subtitle: >
@@ -570,6 +571,40 @@ donate_page:
     - q: 可以仅捐赠一次吗？
       a: 是的。一次性捐赠最简单的方式是通过 Open Collective，它允许任何金额。
         而 GitHub 的一次性捐赠则可能对捐赠数额有所限制。
+
+#------------------------------------------------------------------------------
+# Donate Now Page
+#------------------------------------------------------------------------------
+
+donate_now_page:
+  title: 立即捐款
+  description: >
+    选择你希望支持 ESLint 的方式，我们会将你直接带到完成捐款的页面。<a href="DONATE_URL">了解捐款的用途</a>。
+  form_label: 捐款选项
+  frequency:
+    legend: 你希望多久捐款一次？
+    monthly: 每月
+    one_time: 一次性
+  tier:
+    legend: 选择赞助等级或金额
+    custom: 自定义金额
+    custom_description: 任何金额都有帮助。你可以随时更改或取消捐款。
+  amount:
+    legend: 选择金额
+    other: 其他金额
+    input_label: 金额（美元）
+    invalid: 请输入至少 1 美元的整数金额。
+    qualifies: 此金额可让你成为TIER_NAME。
+  platform:
+    legend: 你希望通过哪个平台捐款？
+  summary:
+    monthly: 你将每月通过 PLATFORM 捐款 AMOUNT。
+    monthly_tier: 你将以TIER_NAME身份每月通过 PLATFORM 捐款 AMOUNT。
+    one_time: 你将通过 PLATFORM 一次性捐款 AMOUNT。
+  continue: 继续
+  continue_note: 你将前往 PLATFORM 完成捐款。
+  noscript: >
+    此页面需要 JavaScript 来生成捐款链接。你也可以直接通过 <a href="OPEN_COLLECTIVE_URL">Open Collective</a> 或 <a href="GITHUB_SPONSORS_URL">GitHub Sponsors</a> 捐款。
 
 #------------------------------------------------------------------------------
 # Languages Page

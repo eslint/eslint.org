@@ -467,6 +467,7 @@ donate_page:
         - text: Muestre una insignia de "patrocinador" en su perfil de GitHub
         - text: Use su inicio de sesión de GitHub existente
   individuals: "<strong>¿Donas como particular?</strong> No hay un mínimo. Una donación única o unos pocos dólares al mes suman y ayudan a mantener ESLint."
+  one_time_cta: Hacer una donación única
   budget:
     title: Cómo se usa el dinero
     subtitle: >
@@ -620,6 +621,44 @@ donate_page:
       a: Si. La forma más fácil de hacer una donación única es a través de Open Collective,
          que permite cualquier cantidad. Las donaciones únicas de GitHub pueden tener un límite en la cantidad
          puedes donar
+
+#------------------------------------------------------------------------------
+# Donate Now Page
+#------------------------------------------------------------------------------
+
+donate_now_page:
+  title: Donar ahora
+  description: >
+    Elige cómo quieres apoyar a ESLint y te llevaremos directamente al lugar
+    indicado para completar tu donación. <a href="DONATE_URL">Más información
+    sobre cómo se usan las donaciones</a>.
+  form_label: Opciones de donación
+  frequency:
+    legend: ¿Con qué frecuencia quieres donar?
+    monthly: Mensual
+    one_time: Única
+  tier:
+    legend: Elige un nivel de patrocinio o un monto
+    custom: Monto personalizado
+    custom_description: Cualquier monto ayuda. Puedes cambiar o cancelar tu donación en cualquier momento.
+  amount:
+    legend: Elige un monto
+    other: Otro monto
+    input_label: Monto en dólares estadounidenses
+    invalid: Ingresa un monto en dólares enteros de al menos $1.
+    qualifies: Con este monto te conviertes en TIER_NAME.
+  platform:
+    legend: ¿Dónde quieres donar?
+  summary:
+    monthly: Donarás AMOUNT cada mes en PLATFORM.
+    monthly_tier: Donarás AMOUNT cada mes en PLATFORM como TIER_NAME.
+    one_time: Harás una donación única de AMOUNT en PLATFORM.
+  continue: Continuar
+  continue_note: Te llevaremos a PLATFORM para completar tu donación.
+  noscript: >
+    Esta página necesita JavaScript para crear tu enlace de donación. También
+    puedes donar directamente en <a href="OPEN_COLLECTIVE_URL">Open Collective</a>
+    o en <a href="GITHUB_SPONSORS_URL">GitHub Sponsors</a>.
 
 #------------------------------------------------------------------------------
 # Languages Page
