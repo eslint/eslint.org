@@ -12,42 +12,18 @@ categories:
   - Announcements
 ---
 
-Most projects have at least one Dockerfile, and it rarely gets the same
-scrutiny as the code it packages. It's written once, copied between
-repositories, and tweaked only when something breaks. Yet that small file
-decides what ends up in your production images and, more and more often, what
-environment your AI coding agents are allowed to work in. Today, we're
-bringing ESLint's linting to Dockerfiles with the official `@eslint/docker`
-plugin, the latest addition to a lineup of language plugins that already
-includes JSON, Markdown, CSS, and
-[shell scripts](/blog/2026/11/eslint-shell-plugin-announcement/).
+If you open any random project you are more likely than not to come across a Dockerfile describing the environment in which the project runs. These files rarely get as much scrutiny as source code, and yet, they have just as high a likelihood of causing serious problems. What gets into your Dockerfile gets into production, and with AI agents modifying files at a dizzying pace, you need to be certain nothing intentionally or accidentally dangerous lands. That's why we're excited to announce linting support for `Dockerfile` in ESLint.
 
 ## Why lint your Dockerfiles?
 
-Dockerfiles have long defined how applications are built and deployed to
-production, so mistakes in them can lead to bloated images, unpredictable
-builds, and security vulnerabilities. Today, Dockerfiles have taken on another
-important role: they often define the sandbox that AI coding agents run in.
-Many teams now give agents a container where they can install dependencies,
-run commands, and execute code without touching the host machine. That
-container is only as safe and predictable as the Dockerfile that defines it.
+My personal belief is that any file that can be linted in your project should be linted, and often the only thing standing in the way is a lack of a configurable linter for that language. I was recently reviewing a Dockerfile in my project and found all kinds of errors that existed in the file from its creation. (It had, naturally, been copied verbatim from somewhere else.)
 
-An unpinned base image means the agent's environment can change from one run
-to the next without anyone noticing. Running as root or using `sudo` gives an
-agent more privileges than it needs. Fetching remote files with `ADD` pulls
-unreviewed content into the environment. These are the same problems that
-affect production images, but in an agent sandbox they can affect what an
-autonomous tool is able to do on your behalf. Linting your Dockerfiles helps
-ensure that both your production setup and your AI sandboxes are built on a
-solid, consistent foundation.
+While Dockerfiles have been the way we define our applications, a newer use makes reviewing them even more important: AI agent sandboxes. A misconfiguration here or there can let your agent out of its sandbox or let it run unsafe commands inside. You can only trust the sandbox as far as you trust the Dockerfile defining it.
 
 ## Dockerfile linting with `@eslint/docker`
 
-The [`@eslint/docker`](https://npmjs.com/package/@eslint/docker) plugin is an
-officially supported language plugin for ESLint. It provides parsing for
-Dockerfiles, a set of rules inspired by [hadolint](https://github.com/hadolint/hadolint)
-and the [Dockerfile best practices](https://docs.docker.com/build/building/best-practices/),
-and a recommended configuration. To use it, install it from npm:
+The [ESLint Docker plugin](https://npmjs.com/package/@eslint/docker) has rules for common problems such as running as root (or using `sudo`), using an unpinned image, and fetching remote files, along with other rules inspired by [hadolint](https://github.com/hadolint/hadolint)
+and [Dockerfile best practices](https://docs.docker.com/build/building/best-practices/). To use it, install it from npm:
 
 ```shell
 npm install @eslint/docker -D
@@ -74,10 +50,7 @@ export default defineConfig([
 ]);
 ```
 
-The recommended configuration enables rules that catch common problems, such as
-base images without a pinned tag, use of `sudo` or `apt-get upgrade` in `RUN`
-instructions, relative `WORKDIR` paths, and multiple `CMD` or `ENTRYPOINT`
-instructions in the same stage. You can also configure the plugin manually and
+You can also configure the plugin manually and
 choose just the rules you want:
 
 ```js
@@ -97,11 +70,10 @@ export default defineConfig([
 ]);
 ```
 
-Several rules can automatically fix problems. For example, `docker/no-maintainer`
+As with other language plugins, some rules can automatically fix problems that they find. For example, the `docker/no-maintainer` rule
 converts the deprecated `MAINTAINER` instruction into a `LABEL`, and
-`docker/prefer-exec-form` rewrites `CMD` and `ENTRYPOINT` into exec (JSON array)
-form when it's safe to do so. Others, like `docker/prefer-copy-over-add` and
-`docker/no-cd-in-run`, offer editor suggestions instead. For the complete list
+the `docker/prefer-exec-form` rule rewrites `CMD` and `ENTRYPOINT` into exec (JSON array)
+form when it's safe to do so. For the complete list
 of rules and configuration options, see the
 [README](https://npmjs.com/package/@eslint/docker).
 
@@ -109,10 +81,7 @@ Have an idea for a rule? [Open an issue](https://github.com/eslint/docker/issues
 
 ## Configuration comments
 
-ESLint configuration comments work inside Dockerfiles, too. Because Dockerfile
-comments must start at the beginning of a line (a trailing `#` is treated as
-part of the instruction's arguments), use `eslint-disable-next-line` rather than
-`eslint-disable-line`:
+ESLint configuration comments also work inside Dockerfiles. You can use `eslint-disable-next-line` along with `eslint-disable` and `eslint-enable` to fine-tune reporting in your Dockerfile:
 
 ```dockerfile
 # eslint-disable-next-line docker/no-maintainer
@@ -125,27 +94,12 @@ FROM node
 
 ## Creating custom rules
 
-The `@eslint/docker` plugin parses Dockerfiles into an ESTree-style syntax
-tree, which ESLint rules can traverse just as they do for JavaScript. This
-means you can write custom rules to enforce the conventions that matter to
-your project, such as requiring images from an approved registry. The parser
-is built on [`dockerfile-ast`](https://www.npmjs.com/package/dockerfile-ast),
-the parser behind Docker's official language server, and is error-tolerant, so
-even malformed Dockerfiles produce a syntax tree. You can explore the
-Dockerfile syntax tree in the [ESLint Code Explorer](https://explorer.eslint.org).
+As with other language plugins, the parser creates an ESTree-style syntax tree that allows you to easily create your own custom Dockerfile rules. The parser is built on [`dockerfile-ast`](https://www.npmjs.com/package/dockerfile-ast), the parser behind Docker's official language server. You can explore the Dockerfile syntax tree in [ESLint Code Explorer](https://explorer.eslint.org).
 
 ## Conclusion
 
-Dockerfiles define how many applications are built and deployed, and
-increasingly, the environments where AI agents do their work. Mistakes in them
-can lead to bloated images, unpredictable builds, and security issues. With `@eslint/docker`, you can lint Dockerfiles alongside the rest of your code
-using ESLint's configuration system and familiar rule APIs.
+Dockerfiles are just as important as other files in your project and deserve the same level of scrutiny from static analysis tools. Especially in the age of AI where you may not be generating or editing Dockerfiles yourself, having a trusted, deterministic way to validate their contents is important. 
 
-With the addition of Dockerfile support, ESLint continues to grow into a
-versatile tool capable of linting many kinds of source files. We hope this
-plugin helps you catch problems in your container builds and makes it easier to
-maintain consistent quality across your projects.
+The goal of ESLint is to allow you to lint as many of your project's files as possible to avoid problems early in the software development lifecycle. Dockerfiles now join the growing list of languages ESLint can work with, including JavaScript/TypeScript, [CSS](https://github.com/eslint/css), [JSON](https://github.com/eslint/json), [Markdown](https://github.com/eslint/markdown), [HTML](https://html-eslint.org/), and [shell scripts](https://github.com/eslint/shell).
 
-As a reminder, ESLint is an independent open source project maintained by a
-group of volunteers in their spare time. If you enjoy using ESLint, please
-talk to your company about [sponsoring the project](/donate).
+As a reminder, ESLint is an independent open source project maintained by a group of volunteers in their spare time. If you enjoy using ESLint, please talk to your company about [sponsoring the project](/donate).
