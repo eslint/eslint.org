@@ -559,7 +559,8 @@ const settings = {
 						field.checked = true;
 					}
 				} else if (field.type === "text") {
-					field.value = value.slice(0, 10);
+					// restore the whole value: shortening it could change a valid amount
+					field.value = value;
 				}
 			}
 		}
