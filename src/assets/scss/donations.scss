@@ -337,6 +337,11 @@ ul.donate-trust-links {
 	margin-inline: auto;
 }
 
+// the form needs JavaScript; visitors without it see the direct links instead
+.no-js .donate-now {
+	display: none;
+}
+
 .donate-now__noscript {
 	max-width: 960px;
 	margin-inline: auto;

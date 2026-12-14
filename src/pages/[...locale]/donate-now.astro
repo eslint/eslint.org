@@ -336,8 +336,13 @@ const settings = {
 		);
 	}
 
+	/**
+	 * Reads a whole-dollar amount. Separators are rejected rather than
+	 * removed because "10,00" means ten in some languages and one
+	 * thousand in others.
+	 */
 	function parseAmount(value) {
-		const trimmed = value.trim().replace(/^\$/u, "").replaceAll(",", "");
+		const trimmed = value.trim().replace(/^\$\s*/u, "");
 		return /^\d+$/u.test(trimmed) ? Number(trimmed) : NaN;
 	}
 
@@ -500,13 +505,22 @@ const settings = {
 		});
 	}
 
-	// typing an amount selects the option that the amount belongs to
+	/*
+	 * Clicking or typing in an amount box selects the option the box belongs
+	 * to. Only focusing it (such as by tabbing through the page) doesn't, so
+	 * keyboard users don't lose the tier or amount they already chose.
+	 */
 	for (const input of [monthlyInput, oneTimeInput]) {
-		input.addEventListener("focus", () => {
-			const radio = input
-				.closest("label")
-				.querySelector('input[type="radio"]');
+		const radio = input
+			.closest("label")
+			.querySelector('input[type="radio"]');
 
+		// runs before the form's own "input" listener, which updates the page
+		input.addEventListener("input", () => {
+			radio.checked = true;
+		});
+
+		input.addEventListener("pointerdown", () => {
 			if (!radio.checked) {
 				radio.checked = true;
 				handleChange();
