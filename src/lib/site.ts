@@ -51,6 +51,7 @@ const TRANSLATED_PAGES = new Set([
 	"/",
 	"/branding",
 	"/donate",
+	"/donate-now",
 	"/languages",
 	"/sponsors",
 	"/team",

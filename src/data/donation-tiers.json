@@ -1,0 +1,32 @@
+[
+    {
+        "id": "diamond",
+        "amount": 5000,
+        "openCollectiveTier": "diamond-sponsor-79801",
+        "githubSponsorsTier": 430834
+    },
+    {
+        "id": "platinum",
+        "amount": 2000,
+        "openCollectiveTier": "platinum-sponsor-13163",
+        "githubSponsorsTier": 16950
+    },
+    {
+        "id": "gold",
+        "amount": 1000,
+        "openCollectiveTier": "gold-sponsor-7963",
+        "githubSponsorsTier": 8460
+    },
+    {
+        "id": "silver",
+        "amount": 500,
+        "openCollectiveTier": "silver-sponsor-7964",
+        "githubSponsorsTier": 8459
+    },
+    {
+        "id": "bronze",
+        "amount": 200,
+        "openCollectiveTier": "bronze-sponsor-7897",
+        "githubSponsorsTier": 8458
+    }
+]

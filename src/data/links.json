@@ -19,6 +19,7 @@
     "fixProblems": "/docs/latest/use/command-line-interface#fix-problems",
 
     "donate": "/donate/",
+    "donateNow": "/donate-now/",
     "openCollective": "https://opencollective.com/eslint",
     "githubSponsors": "https://github.com/sponsors/eslint",
     "openCollectiveTransactions": "https://opencollective.com/eslint/transactions"

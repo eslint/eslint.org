@@ -94,7 +94,7 @@ function getBudgetText(description: string): string {
 		supportingText={supportingText}
 		primaryButton={{
 			text: text.hero.donate_cta,
-			url: links.openCollective,
+			url: localizeUrl(links.donateNow, Astro.currentLocale),
 		}}
 		secondaryButton={{
 			text: text.hero.cta.text,

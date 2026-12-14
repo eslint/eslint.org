@@ -1,0 +1,589 @@
+---
+/**
+ * @fileoverview A configurator that sends donors to the right Open
+ * Collective or GitHub Sponsors page for the donation they want to make.
+ */
+import Hero from "@/components/Hero.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import donationTiers from "@/data/donation-tiers.json";
+import { fill, getSite, links, localizeUrl, getLocalePaths } from "@/lib/site";
+
+export const getStaticPaths = getLocalePaths;
+
+const site = await getSite(Astro.currentLocale);
+const text = site.donate_now_page;
+const donateText = site.donate_page;
+
+/** Amounts offered for one-time donations, in US dollars. */
+const ONE_TIME_AMOUNTS = [10, 25, 50, 100, 250, 500];
+const DEFAULT_ONE_TIME_AMOUNT = 50;
+const DEFAULT_MONTHLY_AMOUNT = 10;
+
+/*
+ * The tiers in `src/data/donation-tiers.json` are in the same order as the
+ * translated tiers in `donate_page.donation_tiers.items`.
+ */
+const tiers = donationTiers.map((tier, index) => {
+	const item = donateText.donation_tiers.items[index];
+
+	return {
+		...tier,
+		name: item.name,
+		range: item.amount,
+		frequency: item.frequency,
+		description: item.text,
+	};
+});
+
+const platforms = [
+	{
+		id: "open-collective",
+		name: donateText.donation_options.open_collective.title,
+		description: donateText.donation_options.open_collective.subtitle,
+		image: "/assets/images/icons/opencollective-img.svg",
+	},
+	{
+		id: "github-sponsors",
+		name: donateText.donation_options.github_sponsors.title,
+		description: donateText.donation_options.github_sponsors.subtitle,
+		image: "/assets/images/icons/github-img.svg",
+	},
+];
+
+const amountFormatter = new Intl.NumberFormat(site.language.code, {
+	style: "currency",
+	currency: "USD",
+	maximumFractionDigits: 0,
+});
+
+const supportingText = fill(text.description, {
+	DONATE_URL: localizeUrl(links.donate, Astro.currentLocale),
+});
+
+const settings = {
+	locale: site.language.code,
+	openCollective: links.openCollective,
+	githubSponsors: links.githubSponsors,
+	tiers: tiers.map(
+		({ id, name, amount, openCollectiveTier, githubSponsorsTier }) => ({
+			id,
+			name,
+			amount,
+			openCollectiveTier,
+			githubSponsorsTier,
+		}),
+	),
+	platforms: Object.fromEntries(platforms.map(({ id, name }) => [id, name])),
+	text: {
+		summary: text.summary,
+		qualifies: text.amount.qualifies,
+		continueNote: text.continue_note,
+	},
+};
+---
+
+<MainLayout hook="donate_now_page" multilingual>
+	<Hero title={text.title} supportingText={supportingText} />
+
+	<section class="section">
+		<div class="content-container">
+			<noscript>
+				<p
+					class="donate-now__noscript"
+					set:html={fill(text.noscript, {
+						OPEN_COLLECTIVE_URL: links.openCollective,
+						GITHUB_SPONSORS_URL: links.githubSponsors,
+					})}
+				/>
+			</noscript>
+
+			<form
+				class="donate-now"
+				id="donate-now-form"
+				aria-label={text.form_label}
+				novalidate
+			>
+				<fieldset class="donate-now__step">
+					<legend class="donate-now__legend">
+						<span class="donate-now__step-number" aria-hidden="true"
+							>1</span
+						>
+						{text.frequency.legend}
+					</legend>
+					<div class="donate-now__toggle">
+						<label class="donate-now__toggle-option">
+							<input
+								type="radio"
+								name="frequency"
+								value="monthly"
+								checked
+							/>
+							<span>{text.frequency.monthly}</span>
+						</label>
+						<label class="donate-now__toggle-option">
+							<input
+								type="radio"
+								name="frequency"
+								value="one-time"
+							/>
+							<span>{text.frequency.one_time}</span>
+						</label>
+					</div>
+				</fieldset>
+
+				<fieldset class="donate-now__step" data-frequency="monthly">
+					<legend class="donate-now__legend">
+						<span class="donate-now__step-number" aria-hidden="true"
+							>2</span
+						>
+						{text.tier.legend}
+					</legend>
+					<div class="donate-now__options donate-now__options--tiers">
+						{tiers.map(tier => <label class="donate-now__option">
+							<input type="radio" name="tier" value={tier.id} />
+							<span class="donate-now__option-title">
+								{tier.name}
+							</span>
+							<span class="donate-now__option-amount">
+								{tier.range}
+								<span class="donate-now__option-freq">
+									{tier.frequency}
+								</span>
+							</span>
+							<span class="donate-now__option-description">
+								{tier.description}
+							</span>
+						</label>)}
+						<label
+							class="donate-now__option donate-now__option--custom"
+						>
+							<input
+								type="radio"
+								name="tier"
+								value="custom"
+								checked
+							/>
+							<span class="donate-now__option-title">
+								{text.tier.custom}
+							</span>
+							<span class="donate-now__amount-input">
+								<span aria-hidden="true">$</span>
+								<input
+									type="text"
+									inputmode="numeric"
+									pattern="[0-9]*"
+									name="monthly-amount"
+									id="donate-now-monthly-amount"
+									value={DEFAULT_MONTHLY_AMOUNT}
+									aria-label={text.amount.input_label}
+									aria-describedby="donate-now-monthly-message"
+									autocomplete="off"
+								/>
+							</span>
+							<span
+								class="donate-now__option-description"
+								id="donate-now-monthly-message"
+								aria-live="polite"
+								data-default={text.tier.custom_description}
+								data-invalid={text.amount.invalid}
+								>{text.tier.custom_description}</span
+							>
+						</label>
+					</div>
+				</fieldset>
+
+				<fieldset
+					class="donate-now__step"
+					data-frequency="one-time"
+					hidden
+				>
+					<legend class="donate-now__legend">
+						<span class="donate-now__step-number" aria-hidden="true"
+							>2</span
+						>
+						{text.amount.legend}
+					</legend>
+					<div
+						class="donate-now__options donate-now__options--amounts"
+					>
+						{ONE_TIME_AMOUNTS.map(amount => <label
+							class="donate-now__option donate-now__option--amount"
+						>
+							<input
+								type="radio"
+								name="one-time-preset"
+								value={amount}
+								checked={amount === DEFAULT_ONE_TIME_AMOUNT}
+							/>
+							<span class="donate-now__option-amount">
+								{amountFormatter.format(amount)}
+							</span>
+						</label>)}
+						<label
+							class="donate-now__option donate-now__option--custom donate-now__option--other"
+						>
+							<input
+								type="radio"
+								name="one-time-preset"
+								value="other"
+							/>
+							<span class="donate-now__option-title">
+								{text.amount.other}
+							</span>
+							<span class="donate-now__amount-input">
+								<span aria-hidden="true">$</span>
+								<input
+									type="text"
+									inputmode="numeric"
+									pattern="[0-9]*"
+									name="one-time-amount"
+									id="donate-now-one-time-amount"
+									aria-label={text.amount.input_label}
+									aria-describedby="donate-now-one-time-message"
+									autocomplete="off"
+								/>
+							</span>
+							<span
+								class="donate-now__option-description"
+								id="donate-now-one-time-message"
+								aria-live="polite"
+								data-default=""
+								data-invalid={text.amount.invalid}
+							></span>
+						</label>
+					</div>
+				</fieldset>
+
+				<fieldset class="donate-now__step">
+					<legend class="donate-now__legend">
+						<span class="donate-now__step-number" aria-hidden="true"
+							>3</span
+						>
+						{text.platform.legend}
+					</legend>
+					<div
+						class="donate-now__options donate-now__options--platforms"
+					>
+						{platforms.map((platform, index) => <label
+							class="donate-now__option donate-now__option--platform"
+						>
+							<input
+								type="radio"
+								name="platform"
+								value={platform.id}
+								checked={index === 0}
+							/>
+							<img
+								src={platform.image}
+								width="40"
+								height="40"
+								alt=""
+								loading="lazy"
+							/>
+							<span>
+								<span class="donate-now__option-title">
+									{platform.name}
+								</span>
+								<span class="donate-now__option-description">
+									{platform.description}
+								</span>
+							</span>
+						</label>)}
+					</div>
+				</fieldset>
+
+				<footer class="donate-now__footer">
+					<p
+						class="donate-now__summary"
+						id="donate-now-summary"
+						aria-live="polite"
+					></p>
+					<button
+						type="submit"
+						class="c-btn c-btn--primary donate-now__continue"
+						aria-describedby="donate-now-continue-note"
+					>
+						{text.continue}
+						<span aria-hidden="true">→</span>
+					</button>
+					<p
+						class="donate-now__note"
+						id="donate-now-continue-note"
+					></p>
+				</footer>
+			</form>
+		</div>
+	</section>
+</MainLayout>
+
+<script is:inline define:vars={{ settings }}>
+	const form = document.getElementById("donate-now-form");
+	const summary = document.getElementById("donate-now-summary");
+	const note = document.getElementById("donate-now-continue-note");
+	const monthlyInput = document.getElementById("donate-now-monthly-amount");
+	const oneTimeInput = document.getElementById("donate-now-one-time-amount");
+	const formatter = new Intl.NumberFormat(settings.locale, {
+		style: "currency",
+		currency: "USD",
+		maximumFractionDigits: 0,
+	});
+
+	function fill(text, values) {
+		return Object.entries(values).reduce(
+			(result, [placeholder, value]) =>
+				result.replaceAll(placeholder, String(value)),
+			text,
+		);
+	}
+
+	function parseAmount(value) {
+		const trimmed = value.trim().replace(/^\$/u, "").replaceAll(",", "");
+		return /^\d+$/u.test(trimmed) ? Number(trimmed) : NaN;
+	}
+
+	/**
+	 * Finds the highest tier that a monthly amount qualifies for.
+	 */
+	function findTierForAmount(amount) {
+		return settings.tiers.find(tier => amount >= tier.amount);
+	}
+
+	/**
+	 * Reads the choices from the form.
+	 */
+	function getDonation() {
+		const data = new FormData(form);
+		const frequency = data.get("frequency");
+		const platform = data.get("platform");
+
+		if (frequency === "monthly") {
+			const tierId = data.get("tier");
+
+			if (tierId !== "custom") {
+				const tier = settings.tiers.find(({ id }) => id === tierId);
+				return { frequency, platform, tier, amount: tier.amount };
+			}
+
+			const amount = parseAmount(monthlyInput.value);
+			return {
+				frequency,
+				platform,
+				amount,
+				tier: findTierForAmount(amount),
+				custom: true,
+				input: monthlyInput,
+			};
+		}
+
+		const preset = data.get("one-time-preset");
+		const isOther = preset === "other";
+
+		return {
+			frequency,
+			platform,
+			amount: isOther ? parseAmount(oneTimeInput.value) : Number(preset),
+			custom: isOther,
+			input: isOther ? oneTimeInput : null,
+		};
+	}
+
+	function isValid(donation) {
+		return Number.isInteger(donation.amount) && donation.amount >= 1;
+	}
+
+	/**
+	 * Creates the URL of the page where the donation is completed.
+	 */
+	function getDonationUrl(donation) {
+		const { frequency, platform, amount, tier, custom } = donation;
+
+		if (platform === "github-sponsors") {
+			const url = new URL(`${settings.githubSponsors}/sponsorships`);
+
+			if (tier && !custom) {
+				url.searchParams.set("tier_id", tier.githubSponsorsTier);
+			} else {
+				url.searchParams.set(
+					"frequency",
+					frequency === "monthly" ? "recurring" : "one-time",
+				);
+				url.searchParams.set("amount", amount);
+			}
+
+			// charge the full amount now instead of a partial first month
+			url.searchParams.set("pay_prorated", "false");
+
+			return url.href;
+		}
+
+		if (frequency === "monthly" && tier) {
+			const url = new URL(
+				`${settings.openCollective}/contribute/${tier.openCollectiveTier}/checkout`,
+			);
+
+			if (custom) {
+				url.searchParams.set("amount", amount);
+			}
+
+			return url.href;
+		}
+
+		const url = new URL(`${settings.openCollective}/donate`);
+		url.searchParams.set(
+			"interval",
+			frequency === "monthly" ? "month" : "oneTime",
+		);
+		url.searchParams.set("amount", amount);
+		return url.href;
+	}
+
+	function showInputMessage(input, invalid, tier) {
+		const message = document.getElementById(
+			input.getAttribute("aria-describedby"),
+		);
+
+		if (invalid) {
+			input.setAttribute("aria-invalid", "true");
+			message.textContent = message.dataset.invalid;
+		} else {
+			input.removeAttribute("aria-invalid");
+			message.textContent = tier
+				? fill(settings.text.qualifies, { TIER_NAME: tier.name })
+				: message.dataset.default;
+		}
+	}
+
+	function update() {
+		const donation = getDonation();
+
+		for (const step of form.querySelectorAll("[data-frequency]")) {
+			step.hidden = step.dataset.frequency !== donation.frequency;
+		}
+
+		// only show problems with the amount once someone has typed one
+		for (const input of [monthlyInput, oneTimeInput]) {
+			const active = input === donation.input;
+			const typed = input.value.trim() !== "";
+			showInputMessage(
+				input,
+				active && typed && !isValid(donation),
+				active && donation.frequency === "monthly" && isValid(donation)
+					? donation.tier
+					: null,
+			);
+		}
+
+		const platformName = settings.platforms[donation.platform];
+		note.textContent = fill(settings.text.continueNote, {
+			PLATFORM: platformName,
+		});
+
+		if (!isValid(donation)) {
+			summary.textContent = "";
+			return;
+		}
+
+		let template = settings.text.summary.one_time;
+
+		if (donation.frequency === "monthly") {
+			template = donation.tier
+				? settings.text.summary.monthly_tier
+				: settings.text.summary.monthly;
+		}
+
+		const amount = formatter.format(donation.amount);
+
+		summary.textContent = fill(template, {
+			AMOUNT: donation.custom || !donation.tier ? amount : `${amount}+`,
+			PLATFORM: platformName,
+			TIER_NAME: donation.tier ? donation.tier.name : "",
+		});
+	}
+
+	// typing an amount selects the option that the amount belongs to
+	for (const input of [monthlyInput, oneTimeInput]) {
+		input.addEventListener("focus", () => {
+			const radio = input
+				.closest("label")
+				.querySelector('input[type="radio"]');
+
+			if (!radio.checked) {
+				radio.checked = true;
+				handleChange();
+			}
+		});
+	}
+
+	/**
+	 * Stores the choices in the page URL so they come back when someone
+	 * returns to this page with the Back button or shares the link.
+	 */
+	function saveChoices() {
+		const params = new URLSearchParams(
+			[...new FormData(form)].filter(([, value]) => value !== ""),
+		);
+		const url = new URL(window.location.href);
+		url.search = params.toString();
+		history.replaceState(history.state, "", url);
+	}
+
+	/**
+	 * Applies choices stored in the page URL to the form, ignoring any
+	 * value that isn't one of the form's options.
+	 */
+	function restoreChoices() {
+		const params = new URLSearchParams(window.location.search);
+
+		for (const [name, value] of params) {
+			const fields = [...form.elements].filter(
+				field => field.name === name,
+			);
+
+			for (const field of fields) {
+				if (field.type === "radio") {
+					if (field.value === value) {
+						field.checked = true;
+					}
+				} else if (field.type === "text") {
+					field.value = value.slice(0, 10);
+				}
+			}
+		}
+	}
+
+	function handleChange() {
+		update();
+		saveChoices();
+	}
+
+	form.addEventListener("input", handleChange);
+	form.addEventListener("change", handleChange);
+
+	// pages restored from the back/forward cache keep their state but
+	// still need the dependent text brought up to date
+	window.addEventListener("pageshow", event => {
+		if (event.persisted) {
+			update();
+		}
+	});
+
+	form.addEventListener("submit", event => {
+		event.preventDefault();
+
+		const donation = getDonation();
+
+		if (!isValid(donation)) {
+			if (donation.input) {
+				showInputMessage(donation.input, true);
+				donation.input.focus();
+			}
+			return;
+		}
+
+		saveChoices();
+		window.location.assign(getDonationUrl(donation));
+	});
+
+	restoreChoices();
+	update();
+</script>
