@@ -22,7 +22,7 @@ While Dockerfiles have been the way we define our applications, a newer use make
 
 ## Dockerfile linting with `@eslint/docker`
 
-The [ESLint Docker plugin](https://npmjs.com/package/@eslint/docker) has rules for common problems such as running as root (or using `sudo`), using an unpinned image, and fetching remote files, along with other rules inspired by [hadolint](https://github.com/hadolint/hadolint)
+The [ESLint Docker plugin](https://npmjs.com/package/@eslint/docker) has rules for common problems such as using `sudo`, using an unpinned image, and using `ADD` where `COPY` would do, along with other rules inspired by [hadolint](https://github.com/hadolint/hadolint)
 and [Dockerfile best practices](https://docs.docker.com/build/building/best-practices/). To use it, install it from npm:
 
 ```shell
