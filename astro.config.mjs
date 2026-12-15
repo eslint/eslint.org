@@ -8,6 +8,7 @@
 //-----------------------------------------------------------------------------
 
 import fs from "node:fs";
+import netlify from "@astrojs/netlify";
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
@@ -53,6 +54,12 @@ const translations = Object.entries(sites)
 export default defineConfig({
 	site: `https://${site.hostname}`,
 	output: "static",
+	adapter: netlify({
+		imageCDN: false,
+		devFeatures: {
+			edgeFunctions: false,
+		},
+	}),
 
 	// every page is published as a directory, so its URL ends with a slash
 	trailingSlash: "always",
