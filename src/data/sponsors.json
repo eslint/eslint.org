@@ -1,8 +1,8 @@
 {
     "totals": {
-        "annualDonations": 103158.686538,
-        "monthlyDonations": 8596.5572115,
-        "sponsorCount": 120
+        "annualDonations": 104445.78501239998,
+        "monthlyDonations": 8703.815417699998,
+        "sponsorCount": 124
     },
     "diamond": [],
     "platinum": [],
@@ -150,6 +150,15 @@
             "tier": "backer"
         },
         {
+            "name": "juju",
+            "url": null,
+            "image": "https://github.com/juju.png",
+            "monthlyDonation": 57.91965389,
+            "totalDonations": "055.8400281056.0363021539.2947255510.0275016310.0424624185.5376718999.4764601472.46666159124.55208989124.55208989103.9277956982.5811393777.1477616357.91965389",
+            "source": "thanks.dev",
+            "tier": "backer"
+        },
+        {
             "name": "Torutek",
             "url": "https://torutek.com",
             "image": "https://images.opencollective.com/torutek/logo.png",
@@ -176,6 +185,15 @@
             "tier": "backer"
         },
         {
+            "name": "charmed-kubernetes",
+            "url": null,
+            "image": "https://github.com/charmed-kubernetes.png",
+            "monthlyDonation": 31.49452997,
+            "totalDonations": "031.1306793531.336060066.9171802245.3145889553.1344685238.7696696164.8452393264.8452393254.4188382443.7551642141.2246082431.49452997",
+            "source": "thanks.dev",
+            "tier": "backer"
+        },
+        {
             "name": "WebdriverIO",
             "url": "https://webdriver.io/",
             "image": "https://images.opencollective.com/webdriverio/bbdd5c3/logo.png",
@@ -191,6 +209,15 @@
             "monthlyDonation": 20,
             "totalDonations": 1155,
             "source": "opencollective",
+            "tier": "backer"
+        },
+        {
+            "name": "Canonical",
+            "url": "https://canonical.com",
+            "image": "https://github.com/canonical.png",
+            "monthlyDonation": 11.80018178,
+            "totalDonations": "013.1523181713.0949178512.4986023910.0441172110.0737259420.0390773720.0397015120.0402284620.0397732620.0424056214.8715717018.3015744713.9110254419.5901908819.5901908817.0911417115.5288412514.4703616111.80018178",
+            "source": "thanks.dev",
             "tier": "backer"
         },
         {
@@ -290,6 +317,15 @@
             "url": "https://posthog.com",
             "monthlyDonation": 10,
             "source": "github",
+            "tier": "backer"
+        },
+        {
+            "name": "canonical-launchpad",
+            "url": null,
+            "image": null,
+            "monthlyDonation": 6.04384056,
+            "totalDonations": "07.518717617.159719009.822891199.822891197.670773776.557564266.394164016.04384056",
+            "source": "thanks.dev",
             "tier": "backer"
         },
         {
@@ -792,7 +828,7 @@
         {
             "name": "Forrest Desjardins",
             "image": "https://avatars.githubusercontent.com/u/502491",
-            "url": "https://aeralta.tech",
+            "url": "https://tillkit.io",
             "monthlyDonation": 2,
             "source": "github",
             "tier": "backer"
