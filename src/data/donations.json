@@ -1,5 +1,32 @@
 [
     {
+        "id": "SA_kwHOAFvahM4AGG-t",
+        "name": "Neo",
+        "image": "https://avatars.githubusercontent.com/u/6045824",
+        "url": "https://github.com/bubkoo",
+        "amount": 1,
+        "date": "2026-12-16T02:54:01Z",
+        "source": "github"
+    },
+    {
+        "id": "or_0TWCUnq9l049gE5zu7WAW",
+        "name": "JavaScript Fund",
+        "url": "https://funds.ecosyste.ms/funds/javascript",
+        "image": "https://images.opencollective.com/oc-javascript-fund/4e5d7a5/logo.png",
+        "amount": 50,
+        "date": "2026-12-15T12:04:08.985Z",
+        "source": "opencollective"
+    },
+    {
+        "id": "or_mZ8xiqbunEym7PmU6T19g",
+        "name": "JavaScript Fund",
+        "url": "https://funds.ecosyste.ms/funds/javascript",
+        "image": "https://images.opencollective.com/oc-javascript-fund/4e5d7a5/logo.png",
+        "amount": 50,
+        "date": "2026-12-15T12:03:41.167Z",
+        "source": "opencollective"
+    },
+    {
         "id": "SA_kwHOAFvahM4AGGf8",
         "name": "Jefferson Sanje Caragay",
         "image": "https://avatars.githubusercontent.com/u/183482488",
@@ -276,15 +303,6 @@
         "image": "https://images.opencollective.com/oc-javascript-fund/4e5d7a5/logo.png",
         "amount": 228.53,
         "date": "2026-02-15T12:01:15.893Z",
-        "source": "opencollective"
-    },
-    {
-        "id": "mlo94zn7-x08dpo04-5awpewga-3vjbrky5",
-        "name": "Jack D",
-        "url": null,
-        "image": "https://images.opencollective.com/guest-f492876b/avatar.png",
-        "amount": 50,
-        "date": "2026-01-26T19:15:15.260Z",
         "source": "opencollective"
     }
 ]

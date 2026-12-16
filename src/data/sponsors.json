@@ -1,8 +1,8 @@
 {
     "totals": {
-        "annualDonations": 104445.78501239998,
-        "monthlyDonations": 8703.815417699998,
-        "sponsorCount": 124
+        "annualDonations": 104625.78501239998,
+        "monthlyDonations": 8718.815417699998,
+        "sponsorCount": 126
     },
     "diamond": [],
     "platinum": [],
@@ -264,6 +264,14 @@
             "tier": "backer"
         },
         {
+            "name": "PLANFRED GmbH",
+            "image": "https://avatars.githubusercontent.com/u/1764420",
+            "url": "https://www.planfred.com",
+            "monthlyDonation": 10,
+            "source": "github",
+            "tier": "backer"
+        },
+        {
             "name": "Moxio",
             "image": "https://avatars.githubusercontent.com/u/4497863",
             "url": "https://moxio.com",
@@ -334,6 +342,15 @@
             "image": "https://images.opencollective.com/crawljobs-poland/fa43a17/logo.png",
             "monthlyDonation": 6,
             "totalDonations": 1798,
+            "source": "opencollective",
+            "tier": "backer"
+        },
+        {
+            "name": "Jacek Czarniecki",
+            "url": "https://jsek.work/",
+            "image": "https://images.opencollective.com/jacek-czarniecki/32d10bf/avatar.png",
+            "monthlyDonation": 5,
+            "totalDonations": 5,
             "source": "opencollective",
             "tier": "backer"
         },
