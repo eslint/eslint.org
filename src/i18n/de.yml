@@ -497,6 +497,7 @@ donate_page:
         - text: Zeige ein “Sponsor”-Badge auf deinem GitHub-Profil
         - text: Verwende deinen bestehenden GitHub-Login
   individuals: "<strong>Du spendest als Einzelperson?</strong> Es gibt keinen Mindestbetrag. Auch eine einmalige Spende oder ein paar Dollar im Monat summieren sich und helfen, ESLint zu pflegen."
+  one_time_cta: Einmalig spenden
   budget:
     title: Wie das Geld verwendet wird
     subtitle: >
@@ -541,11 +542,6 @@ donate_page:
   donation_tiers:
     title: Spendenstufen
     subtitle: Wir nehmen Spenden in jeder Höhe an, haben aber ein Stufensystem mit unterschiedlichen Belohnungen für jede Stufe.
-    cta:
-      open_collective_text: >
-        Spende <span class="visually-hidden">mittels Open Collective</span>
-      github_sponsors_text: >
-        Spende <span class="visually-hidden">mittels GitHub</span>
     items:
       - name: Diamant Sponsor
         amount: $5000+
@@ -677,6 +673,44 @@ donate_page:
         Collective; dort ist es möglich jeden beliebigen Betrag zu spenden. Bei
         Spenden über GitHub kann es sein, dass der Betrag den Du spenden kannst,
         begrenzt ist.
+
+#------------------------------------------------------------------------------
+# Donate Now Page
+#------------------------------------------------------------------------------
+
+donate_now_page:
+  title: Jetzt spenden
+  description: >
+    Wähle aus, wie du ESLint unterstützen möchtest, und wir leiten dich direkt
+    an die richtige Stelle weiter, um deine Spende abzuschließen.
+    <a href="DONATE_URL">Erfahre mehr darüber, wie Spenden verwendet werden</a>.
+  form_label: Spendenoptionen
+  frequency:
+    legend: Wie oft möchtest du spenden?
+    monthly: Monatlich
+    one_time: Einmalig
+  tier:
+    legend: Wähle eine Sponsoring-Stufe oder einen Betrag
+    custom: Eigener Betrag
+    custom_description: Jeder Betrag hilft. Du kannst deine Spende jederzeit ändern oder beenden.
+  amount:
+    legend: Wähle einen Betrag
+    other: Anderer Betrag
+    input_label: Betrag in US-Dollar
+    invalid: Bitte gib einen ganzen Dollarbetrag von mindestens 1 $ ein.
+    qualifies: Mit diesem Betrag wirst du zum TIER_NAME.
+  platform:
+    legend: Wo möchtest du spenden?
+  summary:
+    monthly: Du spendest jeden Monat AMOUNT über PLATFORM.
+    monthly_tier: Du spendest jeden Monat AMOUNT über PLATFORM als TIER_NAME.
+    one_time: Du spendest einmalig AMOUNT über PLATFORM.
+  continue: Weiter
+  continue_note: Du wirst zu PLATFORM weitergeleitet, um deine Spende abzuschließen.
+  noscript: >
+    Diese Seite benötigt JavaScript, um deinen Spendenlink zu erstellen. Du kannst
+    auch direkt über <a href="OPEN_COLLECTIVE_URL">Open Collective</a> oder
+    <a href="GITHUB_SPONSORS_URL">GitHub Sponsors</a> spenden.
 
 #------------------------------------------------------------------------------
 # Languages Page

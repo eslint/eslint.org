@@ -102,7 +102,7 @@ const settings = { id: campaign.id, days: campaign.dismissDays };
 				<div class="donation-banner__actions">
 					<a
 						class="c-btn c-btn--primary donate-link donation-banner__cta"
-						href={links.openCollective}
+						href={localizeUrl(links.donateNow, Astro.currentLocale)}
 					>
 						{text.cta}
 					</a>

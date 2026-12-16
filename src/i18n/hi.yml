@@ -444,6 +444,7 @@ donate_page:
         - text: अपने GitHub प्रोफ़ाइल पर "sponsor" बैज दिखाएं
         - text: अपने मौजूदा GitHub लॉगिन का उपयोग करें
   individuals: "<strong>व्यक्तिगत रूप से दान कर रहे हैं?</strong> कोई न्यूनतम राशि नहीं है। एकमुश्त दान या हर महीने कुछ डॉलर भी मिलकर ESLint के रखरखाव में मदद करते हैं।"
+  one_time_cta: एकमुश्त दान करें
   budget:
     title: धन का उपयोग
     subtitle: >
@@ -476,11 +477,6 @@ donate_page:
   donation_tiers:
     title: दान स्तरीय प्रणाली
     subtitle: हालाँकि हम किसी भी आकार का दान स्वीकार करते हैं, हमारे पास प्रत्येक स्तर पर अलग-अलग पुरस्कारों के साथ एक स्तरीय प्रणाली है।
-    cta:
-      open_collective_text: >
-        <span class="visually-hidden">Open Collective</span> पर दान करें
-      github_sponsors_text: >
-        <span class="visually-hidden">GitHub</span> पर दान करें
     items:
       - name: डायमंड प्रायोजक
         amount: $5000+
@@ -584,6 +580,44 @@ donate_page:
         a:
           हां। एकमुश्त दान करने का सबसे आसान तरीका ओपन Open Collective का उपयोग करना है। आप कोई भी राशि दान कर सकते हैं।
           GitHub पर अस्थायी दान की एक सीमित राशि हो सकती है।
+
+#------------------------------------------------------------------------------
+# Donate Now Page
+#------------------------------------------------------------------------------
+
+donate_now_page:
+  title: अभी दान करें
+  description: >
+    चुनें कि आप ESLint का समर्थन कैसे करना चाहते हैं, और हम आपको अपना दान पूरा
+    करने के लिए सीधे सही जगह पर ले जाएंगे। <a href="DONATE_URL">जानें कि दान का
+    उपयोग कैसे किया जाता है</a>।
+  form_label: दान के विकल्प
+  frequency:
+    legend: आप कितनी बार दान करना चाहेंगे?
+    monthly: मासिक
+    one_time: एकमुश्त
+  tier:
+    legend: कोई प्रायोजन स्तर या राशि चुनें
+    custom: अपनी राशि
+    custom_description: हर राशि मदद करती है। आप किसी भी समय अपना दान बदल या रद्द कर सकते हैं।
+  amount:
+    legend: राशि चुनें
+    other: अन्य राशि
+    input_label: अमेरिकी डॉलर में राशि
+    invalid: कृपया कम से कम $1 की पूर्ण डॉलर राशि दर्ज करें।
+    qualifies: इस राशि से आप TIER_NAME बन जाते हैं।
+  platform:
+    legend: आप कहाँ दान करना चाहेंगे?
+  summary:
+    monthly: आप PLATFORM पर हर महीने AMOUNT दान करेंगे।
+    monthly_tier: आप PLATFORM पर TIER_NAME के रूप में हर महीने AMOUNT दान करेंगे।
+    one_time: आप PLATFORM पर AMOUNT का एकमुश्त दान करेंगे।
+  continue: आगे बढ़ें
+  continue_note: अपना दान पूरा करने के लिए आपको PLATFORM पर ले जाया जाएगा।
+  noscript: >
+    अपना दान लिंक बनाने के लिए इस पेज को JavaScript की आवश्यकता है। आप सीधे
+    <a href="OPEN_COLLECTIVE_URL">Open Collective</a> या
+    <a href="GITHUB_SPONSORS_URL">GitHub Sponsors</a> पर भी दान कर सकते हैं।
 
 #------------------------------------------------------------------------------
 # Languages Page

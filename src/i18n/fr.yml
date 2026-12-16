@@ -479,6 +479,7 @@ donate_page:
         - text: Afficher un badge 'sponsor' sur votre profil GitHub
         - text: Utiliser votre identifiant GitHub actuel
   individuals: "<strong>Vous donnez à titre personnel ?</strong> Il n'y a pas de montant minimum. Un don ponctuel ou quelques dollars par mois s'additionnent et aident à maintenir ESLint."
+  one_time_cta: Faire un don ponctuel
   budget:
     title: Comment l'argent est utilisé
     subtitle: >
@@ -515,11 +516,6 @@ donate_page:
   donation_tiers:
     title: Paliers de dons
     subtitle: Nous acceptons les dons de n'importe quel montant, mais nous proposons également un système de paliers avec des récompenses différentes à chaque niveau.
-    cta:
-      open_collective_text: >
-        Faire un don <span class="visually-hidden">sur Open Collective</span>
-      github_sponsors_text: >
-        Faire un don <span class="visually-hidden">sur GitHub</span>
     items:
       - name: Sponsor Diamant
         amount: 5000$+
@@ -652,6 +648,44 @@ donate_page:
       a: Oui. Le moyen le plus simple de faire un don ponctuel est de passer par
         Open Collective qui autorise n'importe quel montant. GitHub peut imposer
         des limites sur les montants autorisés pour les dons ponctuels.
+
+#------------------------------------------------------------------------------
+# Donate Now Page
+#------------------------------------------------------------------------------
+
+donate_now_page:
+  title: Faire un don maintenant
+  description: >
+    Choisissez comment vous souhaitez soutenir ESLint et nous vous dirigerons
+    directement vers la bonne page pour finaliser votre don.
+    <a href="DONATE_URL">En savoir plus sur l'utilisation des dons</a>.
+  form_label: Options de don
+  frequency:
+    legend: À quelle fréquence souhaitez-vous donner ?
+    monthly: Mensuel
+    one_time: Ponctuel
+  tier:
+    legend: Choisissez un niveau de parrainage ou un montant
+    custom: Montant libre
+    custom_description: Chaque montant compte. Vous pouvez modifier ou annuler votre don à tout moment.
+  amount:
+    legend: Choisissez un montant
+    other: Autre montant
+    input_label: Montant en dollars américains
+    invalid: Veuillez saisir un montant entier d'au moins 1 $.
+    qualifies: Ce montant fait de vous un TIER_NAME.
+  platform:
+    legend: Où souhaitez-vous faire votre don ?
+  summary:
+    monthly: Vous donnerez AMOUNT chaque mois via PLATFORM.
+    monthly_tier: Vous donnerez AMOUNT chaque mois via PLATFORM en tant que TIER_NAME.
+    one_time: Vous ferez un don ponctuel de AMOUNT via PLATFORM.
+  continue: Continuer
+  continue_note: Vous serez redirigé vers PLATFORM pour finaliser votre don.
+  noscript: >
+    Cette page a besoin de JavaScript pour créer votre lien de don. Vous pouvez
+    aussi donner directement sur <a href="OPEN_COLLECTIVE_URL">Open Collective</a>
+    ou sur <a href="GITHUB_SPONSORS_URL">GitHub Sponsors</a>.
 
 #------------------------------------------------------------------------------
 # Languages Page

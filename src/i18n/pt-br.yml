@@ -470,6 +470,7 @@ donate_page:
         - text: Exiba um badge de patrocinador no seu perfil do GitHub.
         - text: Use seu login Github
   individuals: "<strong>Doando como pessoa física?</strong> Não há valor mínimo. Uma doação única ou alguns dólares por mês fazem diferença e ajudam a manter o ESLint."
+  one_time_cta: Fazer uma doação única
   budget:
     title: Como o dinheiro é usado
     subtitle: >
@@ -506,11 +507,6 @@ donate_page:
   donation_tiers:
     title: Níveis de doação
     subtitle: Enquanto aceitamos doações de qualquer quantia, nós temos um sistema de diferentes benefícios a cada nível.
-    cta:
-      open_collective_text: >
-        Doar <span class="visually-hidden">no Open Collective</span>
-      github_sponsors_text: >
-        Doar <span class="visually-hidden">no GitHub</span>
     items:
       - name: Patrocinador Diamante
         amount: $5000+
@@ -625,6 +621,44 @@ donate_page:
       a: Sim. A maneira mais fácil de fazer uma doação única é através do Open Collective,
         que permite qualquer quantia. No GitHub pode haver uma limitação do valor de doação
         única permitido.
+
+#------------------------------------------------------------------------------
+# Donate Now Page
+#------------------------------------------------------------------------------
+
+donate_now_page:
+  title: Doe agora
+  description: >
+    Escolha como você quer apoiar o ESLint e levaremos você direto ao lugar
+    certo para concluir sua doação. <a href="DONATE_URL">Saiba mais sobre como
+    as doações são usadas</a>.
+  form_label: Opções de doação
+  frequency:
+    legend: Com que frequência você quer doar?
+    monthly: Mensal
+    one_time: Única
+  tier:
+    legend: Escolha um nível de patrocínio ou um valor
+    custom: Valor personalizado
+    custom_description: Qualquer valor ajuda. Você pode alterar ou cancelar sua doação a qualquer momento.
+  amount:
+    legend: Escolha um valor
+    other: Outro valor
+    input_label: Valor em dólares americanos
+    invalid: Insira um valor inteiro em dólares de pelo menos US$ 1.
+    qualifies: Com este valor, você se torna TIER_NAME.
+  platform:
+    legend: Onde você quer doar?
+  summary:
+    monthly: Você vai doar AMOUNT por mês via PLATFORM.
+    monthly_tier: Você vai doar AMOUNT por mês via PLATFORM como TIER_NAME.
+    one_time: Você vai fazer uma doação única de AMOUNT via PLATFORM.
+  continue: Continuar
+  continue_note: Você será redirecionado para PLATFORM para concluir sua doação.
+  noscript: >
+    Esta página precisa de JavaScript para criar seu link de doação. Você também
+    pode doar diretamente no <a href="OPEN_COLLECTIVE_URL">Open Collective</a>
+    ou no <a href="GITHUB_SPONSORS_URL">GitHub Sponsors</a>.
 
 #------------------------------------------------------------------------------
 # Languages Page

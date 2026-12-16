@@ -486,6 +486,7 @@ donate_page:
         - text: Show a “sponsor” badge on your GitHub profile
         - text: Use your existing GitHub login
   individuals: "<strong>Donating as an individual?</strong> There’s no minimum. A one-time gift or a few dollars a month adds up and helps keep ESLint maintained."
+  one_time_cta: Make a one-time donation
   budget:
     title: How the money is used
     subtitle: >
@@ -522,11 +523,6 @@ donate_page:
   donation_tiers:
     title: Donation tiers
     subtitle: While we accept donations of any size, we do have a tier system with different rewards at each level.
-    cta:
-      open_collective_text: >
-        Donate <span class="visually-hidden">on Open Collective</span>
-      github_sponsors_text: >
-        Donate <span class="visually-hidden">on GitHub</span>
     items:
       - name: Diamond Sponsor
         amount: $5000+
@@ -645,6 +641,44 @@ donate_page:
       a: Yes. The easiest way to make a one-time donation is through Open Collective,
         which allows any amount. GitHub one-time donations may have a limit on the amount
         you can donate.
+
+#------------------------------------------------------------------------------
+# Donate Now Page
+#------------------------------------------------------------------------------
+
+donate_now_page:
+  title: Donate now
+  description: >
+    Choose how you'd like to support ESLint and we'll take you straight to
+    the right place to finish your donation. <a href="DONATE_URL">Learn more
+    about how donations are used</a>.
+  form_label: Donation options
+  frequency:
+    legend: How often would you like to donate?
+    monthly: Monthly
+    one_time: One-time
+  tier:
+    legend: Choose a sponsorship tier or an amount
+    custom: Custom amount
+    custom_description: Any amount helps. You can change or cancel your donation at any time.
+  amount:
+    legend: Choose an amount
+    other: Other amount
+    input_label: Amount in US dollars
+    invalid: Please enter a whole-dollar amount of at least $1.
+    qualifies: This amount qualifies you as a TIER_NAME.
+  platform:
+    legend: Where would you like to donate?
+  summary:
+    monthly: You'll donate AMOUNT each month on PLATFORM.
+    monthly_tier: You'll donate AMOUNT each month on PLATFORM as a TIER_NAME.
+    one_time: You'll make a one-time donation of AMOUNT on PLATFORM.
+  continue: Continue
+  continue_note: You'll be taken to PLATFORM to complete your donation.
+  noscript: >
+    This page needs JavaScript to build your donation link. You can also donate
+    directly on <a href="OPEN_COLLECTIVE_URL">Open Collective</a> or
+    <a href="GITHUB_SPONSORS_URL">GitHub Sponsors</a>.
 
 #------------------------------------------------------------------------------
 # Languages Page
