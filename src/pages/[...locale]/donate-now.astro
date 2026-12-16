@@ -275,6 +275,10 @@ const settings = {
 							/>
 							<img
 								src={platform.image}
+								class:list={[
+									platform.id === "github-sponsors" &&
+										"donation-plan__github-logo",
+								]}
 								width="40"
 								height="40"
 								alt=""
