@@ -9,7 +9,7 @@
 
 import fs from "node:fs";
 import netlify from "@astrojs/netlify";
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
 import { load as loadYaml } from "js-yaml";
@@ -70,6 +70,52 @@ export default defineConfig({
 		// sponsor logos are measured at build time so their space can be reserved
 		domains: ["images.opencollective.com", "avatars.githubusercontent.com"],
 	},
+
+	fonts: [
+		{
+			provider: fontProviders.google(),
+			name: "Inter",
+			cssVariable: "--font-inter",
+			weights: [400, 500, 700],
+			formats: ["woff", "woff2"],
+		},
+		{
+			provider: fontProviders.google(),
+			name: "Space Grotesk",
+			cssVariable: "--font-space-grotesk",
+			weights: [500],
+			formats: ["woff2", "woff"],
+		},
+		{
+			provider: fontProviders.google(),
+			name: "Space Mono",
+			cssVariable: "--font-space-mono",
+			weights: [400],
+			formats: ["woff2", "woff"],
+		},
+		{
+			provider: fontProviders.google(),
+			name: "Inconsolata",
+			cssVariable: "--font-mono-punctuators",
+			weights: [400],
+			fallbacks: [],
+			options: {
+				experimental: {
+					glyphs: ["@", "{", "}", "(", ")"],
+				},
+			},
+		},
+		{
+			provider: fontProviders.npm(),
+			name: "Twemoji",
+			cssVariable: "--font-twemoji",
+			options: {
+				package: "@sableclient/twemoji-font",
+				version: "1.1.2",
+				file: "dist/index.css",
+			},
+		},
+	],
 
 	i18n: {
 		locales: Object.keys(sites),

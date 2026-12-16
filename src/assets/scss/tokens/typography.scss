@@ -79,13 +79,14 @@
 			var(--fluid-bp)
 	);
 
-	--mono-font: "Mono Punctuators", "Space Mono", monospace;
+	--mono-font:
+		var(--font-mono-punctuators), var(--font-space-mono), monospace;
 	--text-font:
-		"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-		Helvetica, Arial, sans-serif, "Apple Color Emoji",
-		"Twemoji Country Flags", "Segoe UI Emoji", "Segoe UI Symbol";
+		var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI",
+		Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji",
+		var(--font-twemoji), "Segoe UI Emoji", "Segoe UI Symbol";
 	--display-font:
-		"Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-		Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-		"Segoe UI Symbol";
+		var(--font-space-grotesk), -apple-system, BlinkMacSystemFont,
+		"Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji",
+		"Segoe UI Emoji", "Segoe UI Symbol";
 }
