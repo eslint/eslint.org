@@ -159,7 +159,7 @@
 		const languageText = language.querySelector(".anim__language-text");
 		const start = tl.duration();
 
-		["CSS", "JSON", "Markdown", "HTML", "Bash", ""].forEach(
+		["CSS", "JSON", "Markdown", "HTML", "Bash", "Docker", ""].forEach(
 			(nextLanguage, index) => {
 				const changeTime = start + (index + 1) * 1.5;
 
