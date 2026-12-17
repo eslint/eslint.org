@@ -1,10 +1,10 @@
 /**
  * @fileoverview Script to fetch sponsor data from Open Collective and GitHub.
  * Call using:
- *     node _tools/fetch-sponsors.js
+ *     node tools/fetch-sponsors.js
  *
  * To output debug data, set the DEBUG environment variable to a truthy value:
- *    DEBUG=1 node _tools/fetch-sponsors.js
+ *    DEBUG=1 node tools/fetch-sponsors.js
  *
  * @author Nicholas C. Zakas
  */
