@@ -1,8 +1,8 @@
 {
     "totals": {
-        "annualDonations": 104625.78501239998,
-        "monthlyDonations": 8718.815417699998,
-        "sponsorCount": 126
+        "annualDonations": 105337.95001403999,
+        "monthlyDonations": 8778.162501169998,
+        "sponsorCount": 129
     },
     "diamond": [],
     "platinum": [],
@@ -147,6 +147,15 @@
             "monthlyDonation": 60,
             "totalDonations": 2100,
             "source": "opencollective",
+            "tier": "backer"
+        },
+        {
+            "name": "Sentry",
+            "url": "https://sentry.io",
+            "image": "https://github.com/getsentry.png",
+            "monthlyDonation": 58.89355609,
+            "totalDonations": "0445.40816326460.93340067460.91105300456.5440021861.4703811116.12558911426.30697155198.7050523186.16143728302.21612313220.0139270980.2617104271.2284701967.26918957285.48772580209.60328591209.70414805211.72971887211.72971887143.25614914142.19107370211.7116023568.5504542167.0642759775.1777536475.1777536475.1777536475.1777536475.1777536457.5451379658.89355609",
+            "source": "thanks.dev",
             "tier": "backer"
         },
         {
@@ -364,18 +373,18 @@
             "tier": "backer"
         },
         {
-            "name": "The Puppy Protocol team",
-            "url": "https://pawspurrfection.com/products/handheld-bark-deterrent/",
-            "image": "https://images.opencollective.com/paw-pampering/8005cc0/logo.png",
+            "name": "Child Support Reduction Guide",
+            "url": "https://childsupportreductionguide.com/",
+            "image": "https://images.opencollective.com/paw-pampering/c94af00/logo.png",
             "monthlyDonation": 5,
             "totalDonations": 6,
             "source": "opencollective",
             "tier": "backer"
         },
         {
-            "name": "Love My Puppy",
-            "url": "https://pawspurrfection.com/",
-            "image": "https://images.opencollective.com/lovemypuppy/avatar.png",
+            "name": "Child Support Reduction Guide",
+            "url": "https://childsupportreductionguide.com/",
+            "image": "https://images.opencollective.com/lovemypuppy/60745d5/avatar.png",
             "monthlyDonation": 5,
             "totalDonations": 6,
             "source": "opencollective",
@@ -958,6 +967,15 @@
             "tier": "backer"
         },
         {
+            "name": "Jos de Jong",
+            "url": "https://josdejong.com",
+            "image": "https://github.com/josdejong.png",
+            "monthlyDonation": 0.40810433,
+            "totalDonations": "00.205514810.162804730.781636100.620541660.719292870.681864050.438591590.438591590.408373970.359062590.358202530.011151730.011153570.015433870.005107600.005370460.005376970.005220070.005628550.339412470.327833490.324853960.647595740.562550820.498355930.456198540.456198540.442330050.419844640.40810433",
+            "source": "thanks.dev",
+            "tier": "backer"
+        },
+        {
             "name": "changesets",
             "url": "https://changesets.dev/",
             "image": "https://github.com/changesets.png",
@@ -990,6 +1008,15 @@
             "image": "https://github.com/jshttp.png",
             "monthlyDonation": 0.06169097,
             "totalDonations": "00.122468210.103472600.103535120.096432590.096432590.096235930.098517180.097905920.098580590.098580590.108947270.102074360.130439630.141743530.132381980.220841450.149404430.088044220.088044220.088044220.087070140.085129260.06169097",
+            "source": "thanks.dev",
+            "tier": "backer"
+        },
+        {
+            "name": "Jasara Technology Inc.",
+            "url": "https://jasaratech.com",
+            "image": "https://github.com/jasara.png",
+            "monthlyDonation": 0.04542305,
+            "totalDonations": "00.002268010.002268951.019500890.872472890.712082540.704064930.628425510.628425510.600942440.602028720.609868690.006322380.006322830.006666400.618682480.621348240.593919230.646743060.057340100.045417730.045417730.044711740.044968760.04542305",
             "source": "thanks.dev",
             "tier": "backer"
         },
