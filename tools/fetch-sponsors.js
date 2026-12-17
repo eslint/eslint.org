@@ -527,7 +527,8 @@ async function fetchThanksDevData() {
 				image: avatar,
 				monthlyDonation: Number(amount),
 				totalDonations: payments.reduce(
-					(total, payment) => total + payment.amount,
+					(total, payment) =>
+						Number((total + Number(payment.amount)).toFixed(8)),
 					0,
 				),
 				source: "thanks.dev",
@@ -646,8 +647,12 @@ async function fetchThanksDevData() {
 	for (const sponsor of sponsors) {
 		// calculate totals
 		sponsorCount++;
-		annualDonations += sponsor.monthlyDonation * 12;
-		monthlyDonations += sponsor.monthlyDonation;
+		annualDonations = Number(
+			(annualDonations + sponsor.monthlyDonation * 12).toFixed(8),
+		);
+		monthlyDonations = Number(
+			(monthlyDonations + sponsor.monthlyDonation).toFixed(8),
+		);
 
 		switch (sponsor.tier) {
 			case "diamond-sponsor":
