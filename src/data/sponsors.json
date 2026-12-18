@@ -1,8 +1,8 @@
 {
     "totals": {
-        "annualDonations": 105337.95001403999,
-        "monthlyDonations": 8778.162501169998,
-        "sponsorCount": 129
+        "annualDonations": 105457.95001403999,
+        "monthlyDonations": 8788.162501169998,
+        "sponsorCount": 130
     },
     "diamond": [],
     "platinum": [],
@@ -332,6 +332,14 @@
             "name": "PostHog",
             "image": "https://avatars.githubusercontent.com/u/60330232",
             "url": "https://posthog.com",
+            "monthlyDonation": 10,
+            "source": "github",
+            "tier": "backer"
+        },
+        {
+            "name": "ESLintPay",
+            "image": "https://avatars.githubusercontent.com/u/370403228",
+            "url": "https://github.com/ESLintPay",
             "monthlyDonation": 10,
             "source": "github",
             "tier": "backer"
