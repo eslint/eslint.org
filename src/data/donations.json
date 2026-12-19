@@ -1,14 +1,5 @@
 [
     {
-        "id": "or_yKZ94pEQcpz1lxSDlYxZq",
-        "name": "ESLint Pay from UpStream",
-        "url": null,
-        "image": "https://images.opencollective.com/eslint-pay-from-upstream/f7a0b3c/avatar.png",
-        "amount": 20,
-        "date": "2026-12-18T06:30:01.302Z",
-        "source": "opencollective"
-    },
-    {
         "id": "or_Wk2nh1kJyS5bUNf8bqxHY",
         "name": "ESLint Pay from UpStream",
         "url": null,
@@ -25,15 +16,6 @@
         "amount": 5,
         "date": "2026-12-17T22:08:31Z",
         "source": "github"
-    },
-    {
-        "id": "or_CGGqhATJmit8uRXKpVIwW",
-        "name": "Donate.gg",
-        "url": null,
-        "image": "https://images.opencollective.com/donate-gg/0e524eb/avatar.png",
-        "amount": 1481.54,
-        "date": "2026-12-17T20:21:48.227Z",
-        "source": "opencollective"
     },
     {
         "id": "SA_kwHOAFvahM4AGHMO",
@@ -141,15 +123,6 @@
         "url": "http://www.mecenato.holdings",
         "amount": 5,
         "date": "2026-11-23T18:41:48Z",
-        "source": "github"
-    },
-    {
-        "id": "SA_kwHOAFvahM4AGD4v",
-        "name": "Gabriel Rozendo",
-        "image": "https://avatars.githubusercontent.com/u/79455923",
-        "url": "https://rozendev.netlify.app/",
-        "amount": 3,
-        "date": "2026-11-19T13:35:55Z",
         "source": "github"
     },
     {
@@ -339,6 +312,15 @@
         "image": "https://images.opencollective.com/oc-javascript-fund/4e5d7a5/logo.png",
         "amount": 50,
         "date": "2026-02-15T12:01:19.840Z",
+        "source": "opencollective"
+    },
+    {
+        "id": "3kzxy4v0-7wlr6mko-r47qmj9n-o8agdbe5",
+        "name": "JavaScript Fund",
+        "url": "https://funds.ecosyste.ms/funds/javascript",
+        "image": "https://images.opencollective.com/oc-javascript-fund/4e5d7a5/logo.png",
+        "amount": 228.53,
+        "date": "2026-02-15T12:01:15.893Z",
         "source": "opencollective"
     }
 ]

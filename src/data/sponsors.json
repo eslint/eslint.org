@@ -1,8 +1,8 @@
 {
     "totals": {
-        "annualDonations": 105457.95001403999,
-        "monthlyDonations": 8788.162501169998,
-        "sponsorCount": 130
+        "annualDonations": 105459.04225763999,
+        "monthlyDonations": 8788.253521469998,
+        "sponsorCount": 131
     },
     "diamond": [],
     "platinum": [],
@@ -989,6 +989,15 @@
             "image": "https://github.com/changesets.png",
             "monthlyDonation": 0.23776305,
             "totalDonations": "00.223895780.520059050.397113020.223165370.217747800.239940200.23776305",
+            "source": "thanks.dev",
+            "tier": "backer"
+        },
+        {
+            "name": "Aliaksei Yaletski",
+            "url": "https://tiendil.org",
+            "image": "https://github.com/tiendil.png",
+            "monthlyDonation": 0.0910203,
+            "totalDonations": "00.154469060.153432820.153776360.145902710.173218460.168980290.163344920.163344920.102572410.092657200.09102030",
             "source": "thanks.dev",
             "tier": "backer"
         },
