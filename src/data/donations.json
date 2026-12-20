@@ -1,5 +1,14 @@
 [
     {
+        "id": "SA_kwHOAFvahM4AGHc1",
+        "name": "Andy Rugero",
+        "image": "https://avatars.githubusercontent.com/u/188248123",
+        "url": "https://github.com/AndyRugero",
+        "amount": 1,
+        "date": "2026-12-20T00:33:38Z",
+        "source": "github"
+    },
+    {
         "id": "or_Wk2nh1kJyS5bUNf8bqxHY",
         "name": "ESLint Pay from UpStream",
         "url": null,
