@@ -36,6 +36,7 @@ export default function Configuration({
 	defaultOptionsByLanguage,
 	selectedRules,
 	setSelectedRules,
+	currentUrl,
 }) {
 	const [showVersion, setShowVersions] = useState(false);
 	const [showRules, setShowRules] = useState(true);
@@ -118,12 +119,7 @@ export default function Configuration({
 
 	// filter rules which are already added to the configuration
 	const ruleNamesOptions = ruleNames
-		.filter(
-			ruleName =>
-				options.rules &&
-				!options.rules[ruleName] &&
-				getRuleNameOnly(ruleName) !== "use-baseline",
-		)
+		.filter(ruleName => options.rules && !options.rules[ruleName])
 		.map(ruleName => ({
 			value: ruleName,
 			label: rulesMeta[getRuleNameOnly(ruleName)].deprecated
@@ -218,6 +214,12 @@ export default function Configuration({
 		tsParser: "___TS_PARSER_PLACEHOLDER___",
 	};
 
+	const fileNamesForPlugins = {
+		css: "**/*.css",
+		markdown: "**/*.md",
+		json: "**/*.json",
+	};
+
 	const normalizeParser = config => {
 		if (config.languageOptions && config.languageOptions.parser) {
 			const parser = config.languageOptions.parser;
@@ -231,6 +233,10 @@ export default function Configuration({
 
 		if (languagePlugin) {
 			config.plugins = { [languagePlugin]: placeholders[languagePlugin] };
+		}
+
+		if (languagePlugin) {
+			config.files = [fileNamesForPlugins[languagePlugin]];
 		}
 
 		return config;
@@ -321,6 +327,7 @@ export default function Configuration({
 					errors={errors}
 					config={configFileContent}
 					selectedLanguage={selectedLanguage}
+					currentUrl={currentUrl}
 				/>
 			</div>
 			<div className="playground__config-options__section">
@@ -793,7 +800,10 @@ export default function Configuration({
 									: "Enable all rules"}
 							</button>
 						</div>
-						<ul className="config__added-rules" key={ruleInputsKey}>
+						<ul
+							className="config__added-rules"
+							key={`${selectedLanguage}-${ruleInputsKey}`}
+						>
 							{options.rules &&
 								Object.keys(options.rules)
 									.sort()

@@ -106,7 +106,7 @@ const getUrlState = () => {
 			Unicode.decodeFromBase64(window.location.hash.replace(/^#/u, "")),
 		);
 		let text = urlState.text;
-		let options = urlState.options;
+		let options = urlState.options ?? {};
 		let language = urlState.language;
 
 		if (typeof language === "undefined") {
@@ -128,7 +128,7 @@ const getUrlState = () => {
 			}
 		}
 
-		if (typeof text[language] === "undefined") {
+		if (!text || !language || typeof text[language] === "undefined") {
 			return null;
 		}
 
@@ -144,17 +144,32 @@ const getLocalStorageState = () => {
 			window.localStorage.getItem("linterDemoState") || "{}",
 		);
 
-		if (
-			typeof localStorageState.text[localStorageState.language] ===
-			"undefined"
-		) {
+		let text = localStorageState.text;
+		let options = localStorageState.options ?? {};
+		let language = localStorageState.language;
+
+		if (typeof language === "undefined") {
+			if (
+				options.languageOptions?.parser === "@typescript-eslint/parser"
+			) {
+				language = "typescript";
+				text = { typescript: text };
+				options = { typescript: options };
+			} else {
+				language = "javascript";
+				text = { javascript: text };
+				options = { javascript: options };
+			}
+		}
+
+		if (!text || !language || typeof text[language] === "undefined") {
 			return null;
 		}
 
 		return {
-			text: localStorageState.text,
-			options: localStorageState.options,
-			language: localStorageState.language,
+			text,
+			options,
+			language,
 		};
 	} catch {
 		return null;
@@ -232,7 +247,12 @@ const App = () => {
 
 	if (initialState) {
 		initialText = initialState.text;
-		initialOptions = initialState.options;
+		initialOptions = Object.fromEntries(
+			Object.entries(initialState.options).map(([language, options]) => [
+				language,
+				fillOptionsDefaults(convertLegacyOptionsToFlatConfig(options)),
+			]),
+		);
 		initialLanguage = initialState.language || "javascript";
 	} else {
 		initialText = { javascript: DEFAULT_TEXTS.javascript };
@@ -262,14 +282,14 @@ const App = () => {
 		selectedLanguage === "javascript" || selectedLanguage === "typescript"
 	);
 
-	const ruleNames = Object.keys(ruleMetaData);
+	const ruleNames = Object.keys(ruleMetaData).filter(
+		ruleName => ruleName !== "use-baseline",
+	);
 	const ruleNamesWithPluginName = ruleNames.map(ruleName =>
 		enabledPlugins ? `${selectedLanguage}/${ruleName}` : ruleName,
 	);
 
-	const options = convertLegacyOptionsToFlatConfig(
-		initialOptionsByLanguage[selectedLanguage],
-	);
+	const options = initialOptionsByLanguage[selectedLanguage];
 
 	// In some cases, Linter modifies `languageOptions`, so we'll deep-clone them
 	const optionsForLinter = {
@@ -457,6 +477,11 @@ const App = () => {
 		setSelectedRules([]);
 	};
 
+	const currentUrl = useMemo(
+		() => window.location.href,
+		[texts, initialOptionsByLanguage, selectedLanguage],
+	);
+
 	return (
 		<div className="playground-wrapper">
 			<div className="playground__config-and-footer">
@@ -533,6 +558,7 @@ const App = () => {
 							defaultOptionsByLanguage={defaultOptionsByLanguage}
 							selectedRules={selectedRules}
 							setSelectedRules={setSelectedRules}
+							currentUrl={currentUrl}
 						/>
 						<Footer />
 					</div>

@@ -1,7 +1,9 @@
 function eslintSource(eslint, config) {
 	return view => {
 		const { state } = view;
-		const messages = eslint.verify(state.doc.toString(), config);
+		const editorText = state.doc.toString();
+		const bomOffset = editorText.startsWith("\uFEFF") ? 1 : 0;
+		const messages = eslint.verify(editorText, config);
 
 		return messages.map(message => {
 			const startLine = state.doc.line(message.line);
@@ -30,11 +32,12 @@ function eslintSource(eslint, config) {
 				diagnostic.actions = [
 					{
 						name: "fix",
-						apply(editorView) {
+						apply(editorView, currentFrom = from) {
+							const shift = currentFrom - from;
 							editorView.dispatch({
 								changes: {
-									from: range[0],
-									to: range[1],
+									from: range[0] + bomOffset + shift,
+									to: range[1] + bomOffset + shift,
 									insert: text,
 								},
 								scrollIntoView: true,

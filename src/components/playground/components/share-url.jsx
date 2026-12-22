@@ -32,29 +32,45 @@ const buildGitHubIssueDescription = (code, config, language) => {
 	return parts.join("\n");
 };
 
-const getUrlForCurrentLanguageState = selectedLanguage => {
-	const urlObj = window.location;
+const getUrlForCurrentLanguageState = (url, selectedLanguage) => {
+	const urlObj = new URL(url);
 	const baseURL = urlObj.origin + urlObj.pathname;
-	const hash = urlObj.hash.slice(1);
-	const urlState = JSON.parse(Unicode.decodeFromBase64(hash));
 
-	const currentState = {
-		text: urlState?.text[selectedLanguage],
-		options: urlState?.options[selectedLanguage],
-		language: urlState?.language,
-	};
+	try {
+		const urlState = JSON.parse(
+			Unicode.decodeFromBase64(urlObj.hash.replace(/^#/u, "")),
+		);
+		const urlHasMultiLanguage = typeof urlState?.text === "object";
 
-	return `${baseURL}#${Unicode.encodeToBase64(JSON.stringify(currentState))}`;
+		const currentState = {
+			text: urlHasMultiLanguage
+				? urlState.text?.[selectedLanguage]
+				: urlState?.text,
+			options: urlHasMultiLanguage
+				? urlState.options?.[selectedLanguage]
+				: urlState?.options,
+			language: urlState?.language,
+		};
+
+		return `${baseURL}#${Unicode.encodeToBase64(JSON.stringify(currentState))}`;
+	} catch {
+		return baseURL;
+	}
 };
 
-export default function ShareURL({ errors, config, selectedLanguage }) {
+export default function ShareURL({
+	errors,
+	config,
+	selectedLanguage,
+	currentUrl,
+}) {
 	const [isDataCopied, setIsDataCopied] = useState(false);
 	const [showShareURL, setShowShareURL] = useState(false);
 
 	const currentLanguageStateUrl =
 		window.location.hash === ""
-			? window.location
-			: getUrlForCurrentLanguageState(selectedLanguage);
+			? window.location.href
+			: getUrlForCurrentLanguageState(currentUrl, selectedLanguage);
 
 	// Extract code from editor or URL hash
 	const getEditorCode = () => {
@@ -100,7 +116,8 @@ export default function ShareURL({ errors, config, selectedLanguage }) {
 
 	const handleReportIssue = () => {
 		const reportUrl = new URL(getGitHubIssueUrl(selectedLanguage));
-		const currentUrl = currentLanguageStateUrl || window.location.href;
+		const currentUrlForIssues =
+			currentLanguageStateUrl || window.location.href;
 		const code = getEditorCode();
 		const errorOutput = formatErrors(errors);
 		const errorOutputInDescription = errorOutput
@@ -118,7 +135,7 @@ export default function ShareURL({ errors, config, selectedLanguage }) {
 		const params = {
 			labels: "bug,repro:yes",
 			template: "bug-report.yml",
-			"repro-url": currentUrl,
+			"repro-url": currentUrlForIssues,
 			environment: "ESLint Playground",
 			title: `Bug: [<rule name here>] <short description of the issue>`,
 		};
@@ -143,7 +160,7 @@ export default function ShareURL({ errors, config, selectedLanguage }) {
 
 		// Handle large content with clipboard fallback
 		if (reportUrl.search.length > MAX_URL_LENGTH) {
-			description += `${errorOutputInDescription}\n### Link to Minimal Reproducible Example\n[Repro URL](${currentUrl})`;
+			description += `${errorOutputInDescription}\n### Link to Minimal Reproducible Example\n[Repro URL](${currentUrlForIssues})`;
 
 			reportUrl.searchParams.set(
 				"description",
