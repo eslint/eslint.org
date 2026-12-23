@@ -1,8 +1,8 @@
 {
     "totals": {
-        "annualDonations": 105575.54317404,
-        "monthlyDonations": 8797.961931169997,
-        "sponsorCount": 134
+        "annualDonations": 108011.54317404,
+        "monthlyDonations": 9000.961931169997,
+        "sponsorCount": 136
     },
     "diamond": [],
     "platinum": [],
@@ -125,6 +125,14 @@
             "name": "TestMu AI Open Source Office (Formerly LambdaTest)",
             "image": "https://avatars.githubusercontent.com/u/171592363",
             "url": "https://www.testmuai.com",
+            "monthlyDonation": 200,
+            "source": "github",
+            "tier": "bronze-sponsor"
+        },
+        {
+            "name": "Photon",
+            "image": "https://avatars.githubusercontent.com/u/230767697",
+            "url": "https://photon.codes",
             "monthlyDonation": 200,
             "source": "github",
             "tier": "bronze-sponsor"
@@ -831,6 +839,14 @@
             "image": "https://avatars.githubusercontent.com/u/140319444",
             "url": "https://jupli.com",
             "monthlyDonation": 5,
+            "source": "github",
+            "tier": "backer"
+        },
+        {
+            "name": "Denis Zaitsev",
+            "image": "https://avatars.githubusercontent.com/u/16611383",
+            "url": "https://miskamyasa.me",
+            "monthlyDonation": 3,
             "source": "github",
             "tier": "backer"
         },
