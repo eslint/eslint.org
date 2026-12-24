@@ -1,5 +1,14 @@
 [
     {
+        "id": "or_9zI3vLg3u11suelQ3RBdV",
+        "name": "Guest",
+        "url": null,
+        "image": "https://images.opencollective.com/guest-aa70232f/avatar.png",
+        "amount": 10,
+        "date": "2026-12-23T07:47:01.773Z",
+        "source": "opencollective"
+    },
+    {
         "id": "or_X0gCGAj6b7jQ5Ud3BxVJ3",
         "name": "Guest",
         "url": null,
@@ -123,15 +132,6 @@
         "url": "https://AYMS.ch",
         "amount": 1,
         "date": "2026-11-30T00:05:06Z",
-        "source": "github"
-    },
-    {
-        "id": "SA_kwHOAFvahM4AGEd5",
-        "name": "Sajitha Liyanage",
-        "image": "https://avatars.githubusercontent.com/u/12485208",
-        "url": "https://sajithaliyanage.github.io",
-        "amount": 1,
-        "date": "2026-11-24T17:48:17Z",
         "source": "github"
     },
     {
