@@ -1,8 +1,8 @@
 {
     "totals": {
-        "annualDonations": 108011.54317404,
-        "monthlyDonations": 9000.961931169997,
-        "sponsorCount": 136
+        "annualDonations": 108028.80292008,
+        "monthlyDonations": 9002.400243339996,
+        "sponsorCount": 137
     },
     "diamond": [],
     "platinum": [],
@@ -898,6 +898,15 @@
             "url": "https://danoc.me/",
             "monthlyDonation": 2,
             "source": "github",
+            "tier": "backer"
+        },
+        {
+            "name": "CyleWaitForIt",
+            "url": null,
+            "image": "https://github.com/cylewaitforit.png",
+            "monthlyDonation": 1.43831217,
+            "totalDonations": "00.049901880.577580860.827197610.406989510.809057531.185944591.504313711.519241201.577490021.424329991.792061561.845633881.478682771.446777741.437047391.447367001.43831217",
+            "source": "thanks.dev",
             "tier": "backer"
         },
         {
