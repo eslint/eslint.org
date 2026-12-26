@@ -2,8 +2,12 @@
 !*/
 !*.js
 !*.mjs
+!*.cjs
 !*.jsx
 !*.ts
+!*.mts
+!*.cts
+!*.tsx
 !*.astro
 !*.json
 !*.scss

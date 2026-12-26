@@ -1,21 +1,19 @@
 /**
  * @fileoverview Script to fetch team data from GitHub. Call using:
- *     node _tools/fetch-team-data.js
+ *     node tools/fetch-team-data.js
  * @author Nicholas C. Zakas
  */
 
 /* eslint camelcase: [error, { properties: never }] -- API response */
 
-"use strict";
-
 //-----------------------------------------------------------------------------
-// Requirements
+// Imports
 //-----------------------------------------------------------------------------
 
-const fs = require("node:fs/promises");
-const matter = require("gray-matter");
-const { Octokit } = require("@octokit/rest");
-const path = require("node:path");
+import fs from "node:fs/promises";
+import path from "node:path";
+import matter from "gray-matter";
+import { Octokit } from "@octokit/rest";
 
 //-----------------------------------------------------------------------------
 // Data
@@ -190,7 +188,7 @@ async function fetchBlogAuthors() {
 // Main
 //-----------------------------------------------------------------------------
 
-(async () => {
+async function main() {
 	const [team, authors] = await Promise.all([
 		fetchTeamMembers(),
 		fetchBlogAuthors(),
@@ -214,4 +212,6 @@ async function fetchBlogAuthors() {
 	);
 
 	console.log("Fetch Team Data: Success");
-})();
+}
+
+await main();
