@@ -3,8 +3,6 @@
  * @author Milos Djermanovic
  */
 
-"use strict";
-
 /**
  * - Set to `null` if the upcoming version is _not_ a prerelease,
  *   regardless of the current version. The upcoming version can be
@@ -13,7 +11,7 @@
  *   an alpha/beta/rc prerelease, regardless of the current version.
  * @type {null|string}
  */
-const upcomingVersionPrereleaseType = null;
+export const upcomingVersionPrereleaseType = null;
 
 /**
  * - Set to `null` if the next release date is per the regular schedule.
@@ -25,9 +23,4 @@ const upcomingVersionPrereleaseType = null;
  *     are automatically ignored so that we don't need to update the stats manually.
  * @type {null|string}
  */
-const nextVersionDateOverride = "2027-01-08";
-
-module.exports = {
-	upcomingVersionPrereleaseType,
-	nextVersionDateOverride,
-};
+export const nextVersionDateOverride = "2027-01-08";

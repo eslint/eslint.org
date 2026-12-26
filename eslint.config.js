@@ -1,19 +1,15 @@
-"use strict";
-
-const { defineConfig, globalIgnores } = require("eslint/config");
-const eslintConfigESLint = require("eslint-config-eslint");
-const eslintConfigESLintBase = require("eslint-config-eslint/base");
-const eslintConfigESLintCJS = require("eslint-config-eslint/cjs");
-const globals = require("globals");
-const reactPlugin = require("eslint-plugin-react");
-const jsxA11yPlugin = require("eslint-plugin-jsx-a11y");
-const reactHooksPlugin = require("eslint-plugin-react-hooks");
-const { version: reactVersion } = require("react/package.json");
+import { defineConfig, globalIgnores } from "eslint/config";
+import eslintConfigESLint from "eslint-config-eslint";
+import eslintConfigESLintBase from "eslint-config-eslint/base";
+import globals from "globals";
+import reactPlugin from "eslint-plugin-react";
+import jsxA11yPlugin from "eslint-plugin-jsx-a11y";
+import reactHooksPlugin from "eslint-plugin-react-hooks";
+import reactPackage from "react/package.json" with { type: "json" };
 
 const playgroundFiles = "src/components/playground/**/*.{js,jsx}";
-const esmFiles = "**/*.mjs";
 
-module.exports = defineConfig([
+export default defineConfig([
 	globalIgnores([
 		"dist/**",
 		".astro/**",
@@ -23,8 +19,11 @@ module.exports = defineConfig([
 	]),
 
 	{
-		ignores: [playgroundFiles, esmFiles],
-		extends: [eslintConfigESLintCJS],
+		ignores: [playgroundFiles],
+		extends: [eslintConfigESLint],
+		languageOptions: {
+			globals: globals.nodeBuiltin,
+		},
 	},
 
 	{
@@ -32,15 +31,6 @@ module.exports = defineConfig([
 		rules: {
 			"no-console": "off",
 			"n/no-process-exit": "off",
-		},
-	},
-
-	// Astro configuration and integrations
-	{
-		files: [esmFiles],
-		extends: [eslintConfigESLint],
-		languageOptions: {
-			globals: globals.node,
 		},
 	},
 
@@ -57,7 +47,7 @@ module.exports = defineConfig([
 		settings: {
 			react: {
 				// "detect" uses an API that was removed in ESLint v10
-				version: reactVersion,
+				version: reactPackage.version,
 			},
 		},
 		languageOptions: {

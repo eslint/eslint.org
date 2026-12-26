@@ -1,6 +1,7 @@
 {
   "name": "eslint.org",
   "private": true,
+  "type": "module",
   "version": "1.0.0",
   "description": "The codebase for the ESLint website (eslint.org)",
   "main": "index.js",
@@ -39,11 +40,11 @@
     "start": "astro dev"
   },
   "lint-staged": {
-    "**/*.{js,jsx}": [
+    "**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}": [
       "eslint --fix",
       "prettier --write"
     ],
-    "**/*.{ts,astro}": "prettier --write",
+    "**/*.astro": "prettier --write",
     "*.scss": [
       "stylelint \"**/*.scss\" --fix",
       "prettier --write"
