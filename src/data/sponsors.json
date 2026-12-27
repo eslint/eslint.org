@@ -1,8 +1,8 @@
 {
     "totals": {
-        "annualDonations": 108030.79654008,
-        "monthlyDonations": 9002.56637834,
-        "sponsorCount": 139
+        "annualDonations": 108034.57535616,
+        "monthlyDonations": 9002.88127968,
+        "sponsorCount": 140
     },
     "diamond": [],
     "platinum": [],
@@ -1014,6 +1014,15 @@
             "image": "https://github.com/josdejong.png",
             "monthlyDonation": 0.40810433,
             "totalDonations": 10.12219782,
+            "source": "thanks.dev",
+            "tier": "backer"
+        },
+        {
+            "name": "Sharp Hall",
+            "url": "http://sharphall.org",
+            "image": "https://github.com/sharph.png",
+            "monthlyDonation": 0.31490134,
+            "totalDonations": 6.25968904,
             "source": "thanks.dev",
             "tier": "backer"
         },
