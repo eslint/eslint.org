@@ -21,6 +21,8 @@ import { blogLoader } from "./lib/blog-loader";
 // Helpers
 //-----------------------------------------------------------------------------
 
+/* eslint-disable camelcase -- Match the generated social profile fields. */
+
 const person = z.looseObject({
 	username: z.string(),
 	name: z.string().nullish(),
@@ -34,6 +36,8 @@ const person = z.looseObject({
 	bluesky_url: z.url().nullish(),
 	location: z.string().nullish(),
 });
+
+/* eslint-enable camelcase -- End of the social profile fields. */
 
 const sponsor = z.looseObject({
 	name: z.string().nullish(),
