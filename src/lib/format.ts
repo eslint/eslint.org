@@ -156,8 +156,8 @@ export function readingTime(html: string, speed = 300): string {
 		return "0 minutes";
 	}
 
-	const content = html.replace(/(<([^>]+)>)/giu, "");
-	const matches = content.match(/[Ѐ-ӿ]+|\S+\s*/gu);
+	const content = html.replace(/(<([^>]+)>)/gu, "");
+	const matches = content.match(/[\u0400-\u04ff]+|\S+\s*/gu);
 	const count = matches !== null ? matches.length : 0;
 
 	return `${Math.ceil(count / speed)} min`;

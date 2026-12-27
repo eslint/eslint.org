@@ -1,6 +1,7 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import eslintConfigESLint from "eslint-config-eslint";
 import eslintConfigESLintBase from "eslint-config-eslint/base";
+import tsParser from "@typescript-eslint/parser";
 import globals from "globals";
 import reactPlugin from "eslint-plugin-react";
 import jsxA11yPlugin from "eslint-plugin-jsx-a11y";
@@ -18,6 +19,13 @@ export default defineConfig([
 		"src/scripts/**",
 		"src/data/**",
 	]),
+
+	{
+		files: ["**/*.{ts,mts,cts,tsx}"],
+		languageOptions: {
+			parser: tsParser,
+		},
+	},
 
 	{
 		ignores: [playgroundFiles],
@@ -87,6 +95,19 @@ export default defineConfig([
 					ignore: ["__PURE__"],
 				},
 			],
+		},
+	},
+	{
+		files: ["**/*.{ts,mts,cts,tsx}"],
+		rules: {
+			"func-style": [
+				"error",
+				"declaration",
+				{ allowArrowFunctions: true },
+			],
+			"no-undefined": "off",
+			"jsdoc/require-param": "off",
+			"jsdoc/require-returns-type": "off",
 		},
 	},
 ]);

@@ -1,4 +1,4 @@
-import { OgImage } from "@/lib/og-image";
+import { OgImage as renderOgImage } from "@/lib/og-image";
 import { getSite } from "@/lib/site";
 import { ImageResponse } from "@vercel/og";
 import type { APIRoute } from "astro";
@@ -15,7 +15,7 @@ const bold = await fetch(
 
 const site = await getSite();
 
-export const GET = (async ({ params, request }) => {
+export const GET = (async ({ request }) => {
 	const { searchParams } = new URL(request.url);
 
 	const title = searchParams.get("title") || "ESLint";
@@ -24,7 +24,7 @@ export const GET = (async ({ params, request }) => {
 		searchParams.get("features")?.split(",").filter(Boolean) || [];
 
 	// http://eslint.org/og/?title=eqeqeq&summary=Require%20the%20use%20of%20===%20and%20!==&features=fixable,suggestions
-	return new ImageResponse(OgImage({ title, summary, features }), {
+	return new ImageResponse(renderOgImage({ title, summary, features }), {
 		fonts: [
 			{
 				name: "Inter",

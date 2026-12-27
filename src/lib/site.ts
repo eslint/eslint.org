@@ -162,7 +162,7 @@ export function localizeUrl(
 		return url;
 	}
 
-	const [, path, suffix] = /^([^#?]*)(.*)$/u.exec(url)!;
+	const [, path, suffix] = /^([^#?]*)((?:[#?].*)?)$/u.exec(url)!;
 	const page = path.length > 1 ? path.replace(/\/$/u, "") : path;
 
 	if (!TRANSLATED_PAGES.has(page)) {
