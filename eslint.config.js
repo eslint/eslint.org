@@ -13,6 +13,7 @@ export default defineConfig([
 	globalIgnores([
 		"dist/**",
 		".astro/**",
+		".netlify/**",
 		"public/assets/js/**",
 		"src/scripts/**",
 		"src/data/**",

@@ -11,7 +11,7 @@ import { getCollection, type CollectionEntry } from "astro:content";
 import blogDates from "../data/blog-dates.json";
 import type { Author } from "./data";
 import { blogPermalinkDate, categorySlug } from "./format";
-import { snippetMarkdown } from "./markdown.mjs";
+import { snippetMarkdown } from "./markdown.js";
 
 //-----------------------------------------------------------------------------
 // Types

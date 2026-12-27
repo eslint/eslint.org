@@ -26,7 +26,7 @@ import links from "../data/links.json";
 /**
  * The locale that is published at the root of the site. Its site file is
  * also where the settings for the whole site come from.
- * This must match `i18n.defaultLocale` in `astro.config.mjs`.
+ * This must match `i18n.defaultLocale` in `astro.config.js`.
  */
 export const DEFAULT_LOCALE = "en";
 
