@@ -11,15 +11,13 @@
 
 /* eslint camelcase: [error, { properties: never }] -- API response */
 
-"use strict";
-
 //-----------------------------------------------------------------------------
-// Requirements
+// Imports
 //-----------------------------------------------------------------------------
 
-const fs = require("node:fs/promises");
-const { request } = require("undici");
-const { graphql: githubGraphQL } = require("@octokit/graphql");
+import fs from "node:fs/promises";
+import { request } from "undici";
+import { graphql as githubGraphQL } from "@octokit/graphql";
 
 //-----------------------------------------------------------------------------
 // Data
@@ -545,7 +543,7 @@ async function fetchThanksDevData() {
 // Main
 //-----------------------------------------------------------------------------
 
-(async () => {
+async function main() {
 	const [existingSponsorsData, existingDonationsData, blockedSponsors] =
 		await Promise.all([
 			fs
@@ -711,4 +709,6 @@ async function fetchThanksDevData() {
 			`Sponsor data fetch completed with source failures: ${failedSourcesText}.`,
 		);
 	}
-})();
+}
+
+await main();

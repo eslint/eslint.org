@@ -26,7 +26,7 @@ const NOT_SECTIONS = /^(?:_|assets$)/u;
  * The site used to publish resized WebP and JPEG copies of these images
  * directly in /assets/images, named like `cover-600w.webp`. Pages now use
  * images optimized by Astro instead, so the old URLs redirect to the
- * original images, which `static-images.mjs` publishes.
+ * original images, which `static-images.js` publishes.
  */
 const IMAGES_DIR = "src/assets/images/";
 const RESIZED_IMAGES = [

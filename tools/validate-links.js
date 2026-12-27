@@ -1,9 +1,7 @@
-"use strict";
-
-const path = require("node:path");
-const TapRender = require("@munter/tap-render");
-const spot = require("tap-spot");
-const hyperlink = require("hyperlink");
+import path from "node:path";
+import TapRender from "@munter/tap-render";
+import spot from "tap-spot";
+import hyperlink from "hyperlink";
 
 const tapRenderInstance = new TapRender();
 
@@ -22,12 +20,12 @@ function skipFilter(report) {
 	);
 }
 
-(async () => {
+async function main() {
 	try {
 		await hyperlink(
 			{
 				inputUrls: ["../dist/index.html"],
-				root: path.resolve(__dirname, "../dist"),
+				root: path.resolve(import.meta.dirname, "../dist"),
 				canonicalRoot: "https://eslint.org/",
 				recursive: true,
 				internalOnly: true,
@@ -44,4 +42,6 @@ function skipFilter(report) {
 	const results = tapRenderInstance.close();
 
 	process.exit(results.fail ? 1 : 0);
-})();
+}
+
+await main();

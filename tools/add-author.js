@@ -6,15 +6,13 @@
 
 /* eslint camelcase: [error, { properties: never }] -- API response */
 
-"use strict";
-
 //-----------------------------------------------------------------------------
-// Requirements
+// Imports
 //-----------------------------------------------------------------------------
 
-const fs = require("node:fs/promises");
-const { Octokit } = require("@octokit/rest");
-const path = require("node:path");
+import fs from "node:fs/promises";
+import path from "node:path";
+import { Octokit } from "@octokit/rest";
 
 //-----------------------------------------------------------------------------
 // Data
@@ -59,7 +57,7 @@ async function fetchUserProfile() {
 // Main
 //-----------------------------------------------------------------------------
 
-(async () => {
+async function main() {
 	// fetch author info from GitHub
 	const authors = JSON.parse(await fs.readFile(authorsFilename, "utf8"));
 	const profile = await fetchUserProfile();
@@ -83,4 +81,6 @@ async function fetchUserProfile() {
 	}
 
 	console.log(`Please update ${bioFilePath} to include your information.`);
-})();
+}
+
+await main();

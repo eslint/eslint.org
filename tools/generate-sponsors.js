@@ -11,26 +11,31 @@
  *
  * Author: Amaresh S M
  */
-"use strict";
 
 //-----------------------------------------------------------------------------
-// Requirements
+// Imports
 //-----------------------------------------------------------------------------
 
-const fs = require("node:fs").promises;
-const path = require("node:path");
-const { stripIndents } = require("common-tags");
+import fs from "node:fs/promises";
+import path from "node:path";
+import { stripIndents } from "common-tags";
 
 //-----------------------------------------------------------------------------
 // Data
 //-----------------------------------------------------------------------------
 
-const SPONSORS_FILE_PATH = path.resolve(__dirname, "../src/data/sponsors.json");
+const SPONSORS_FILE_PATH = path.resolve(
+	import.meta.dirname,
+	"../src/data/sponsors.json",
+);
 const TECH_SPONSORS_FILE_PATH = path.resolve(
-	__dirname,
+	import.meta.dirname,
 	"../src/data/techsponsors.json",
 );
-const NEW_FILE_PATH = path.resolve(__dirname, "../includes/sponsors.md");
+const NEW_FILE_PATH = path.resolve(
+	import.meta.dirname,
+	"../includes/sponsors.md",
+);
 
 const TECH_SPONSORS_IMAGE_PATH =
 	"https://raw.githubusercontent.com/eslint/eslint.org/main/src";
@@ -49,7 +54,7 @@ The following companies, organizations, and individuals support ESLint's ongoing
 to get your logo on our READMEs and [website](https://eslint.org/sponsors).
 `;
 
-const README_FILE_PATH = path.resolve(__dirname, "../README.md");
+const README_FILE_PATH = path.resolve(import.meta.dirname, "../README.md");
 
 //-----------------------------------------------------------------------------
 // Helpers
@@ -140,10 +145,6 @@ function formatTechSponsors(sponsors) {
 				.join(" ")}</p>`;
 }
 
-//-----------------------------------------------------------------------------
-// Main
-//-----------------------------------------------------------------------------
-
 /**
  * Writes data to a specified file.
  * @param {string} filePath The path to the file where data should be written.
@@ -173,10 +174,14 @@ async function updateReadme(sponsorsInfo) {
 
 	// replace multiple consecutive blank lines with just one blank line
 	newReadme = newReadme.replace(/(?<=^|\n)\n{2,}/gu, "\n");
-	writeData(README_FILE_PATH, newReadme);
+	await writeData(README_FILE_PATH, newReadme);
 }
 
-(async () => {
+//-----------------------------------------------------------------------------
+// Main
+//-----------------------------------------------------------------------------
+
+async function main() {
 	const [sponsors, techSponsors] = await Promise.all([
 		fetchSponsorsData(),
 		fetchTechSponsors(),
@@ -191,5 +196,7 @@ async function updateReadme(sponsorsInfo) {
 	await writeData(NEW_FILE_PATH, allSponsors);
 	console.log(`Sponsors information has been written to ${NEW_FILE_PATH}`);
 
-	updateReadme(allSponsors);
-})();
+	await updateReadme(allSponsors);
+}
+
+await main();

@@ -16,7 +16,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Loader, LoaderContext } from "astro/loaders";
 import matter from "gray-matter";
-import { blogMarkdown } from "./markdown.mjs";
+import { blogMarkdown } from "./markdown.js";
 import { readingTime } from "./format";
 
 //-----------------------------------------------------------------------------

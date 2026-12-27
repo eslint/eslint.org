@@ -5,14 +5,15 @@
  * and initialize the dates file.
  */
 
-"use strict";
+import fs from "node:fs/promises";
+import path from "node:path";
+import { execSync } from "node:child_process";
 
-const fs = require("node:fs/promises");
-const path = require("node:path");
-const { execSync } = require("node:child_process");
-
-const BLOG_DIR = path.resolve(__dirname, "../src/content/blog");
-const DATES_FILE = path.resolve(__dirname, "../src/data/blog-dates.json");
+const BLOG_DIR = path.resolve(import.meta.dirname, "../src/content/blog");
+const DATES_FILE = path.resolve(
+	import.meta.dirname,
+	"../src/data/blog-dates.json",
+);
 
 /**
  * Checks if a file exists at the given path.
@@ -87,7 +88,7 @@ function getGitLastUpdated(filePath) {
 	}
 }
 
-(async () => {
+async function main() {
 	try {
 		const isInitialization = process.argv.includes("--init");
 
@@ -126,4 +127,6 @@ function getGitLastUpdated(filePath) {
 		console.error(error);
 		process.exit(1);
 	}
-})();
+}
+
+await main();

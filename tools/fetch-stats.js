@@ -3,24 +3,22 @@
  * @author Nicholas C. Zakas
  */
 
-"use strict";
-
 //-----------------------------------------------------------------------------
-// Requirements
+// Imports
 //-----------------------------------------------------------------------------
 
-const semver = require("semver");
-const cheerio = require("cheerio");
-const { request } = require("undici");
-const { graphql } = require("@octokit/graphql");
-const fs = require("node:fs/promises");
-const { DateTime } = require("luxon");
-const util = require("node:util");
-const downloadStats = require("download-stats");
-const {
+import semver from "semver";
+import * as cheerio from "cheerio";
+import { request } from "undici";
+import { graphql } from "@octokit/graphql";
+import fs from "node:fs/promises";
+import { DateTime } from "luxon";
+import util from "node:util";
+import downloadStats from "download-stats";
+import {
 	upcomingVersionPrereleaseType,
 	nextVersionDateOverride,
-} = require("./release-data");
+} from "./release-data.js";
 
 //-----------------------------------------------------------------------------
 // Data
@@ -145,7 +143,7 @@ async function fetchGitHubNetworkStats() {
 // Main
 //-----------------------------------------------------------------------------
 
-(async () => {
+async function main() {
 	const [repoStats, dependencyStats, { downloads: weeklyDownloads }] =
 		await Promise.all([
 			fetchStatsFromGitHubAPI(),
@@ -234,4 +232,6 @@ async function fetchGitHubNetworkStats() {
 	});
 
 	console.log("Fetch Homepage Stats: Success");
-})();
+}
+
+await main();
