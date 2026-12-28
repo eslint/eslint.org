@@ -1,0 +1,115 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+  "version": "v1.1.1",
+  "entity": {
+    "type": "group",
+    "role": "maintainer",
+    "name": "ESLint",
+    "email": "eslint@googlegroups.com",
+    "description": "ESLint is an independent open source project, hosted by the OpenJS Foundation, that has been maintained since 2013 by a dedicated team of maintainers and contributors. Donations are received by the Open Source Collective, a 501(c)(6) non-profit organization that acts as the project's fiscal host.",
+    "webpageUrl": {
+      "url": "https://eslint.org/team"
+    }
+  },
+  "projects": [
+    {
+      "guid": "eslint",
+      "name": "ESLint",
+      "description": "ESLint statically analyzes code to quickly find and fix problems. It is one of the most widely used tools in the JavaScript ecosystem, and is built into most text editors and run as part of continuous integration pipelines. Through language plugins, ESLint also lints languages such as CSS, HTML, JSON, and Markdown.",
+      "webpageUrl": {
+        "url": "https://eslint.org"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/eslint/eslint",
+        "wellKnown": "https://github.com/eslint/eslint/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:MIT"],
+      "tags": [
+        "developer-tools",
+        "javascript",
+        "linter",
+        "static-analysis",
+        "code-quality",
+        "web-development"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "open-collective",
+        "type": "payment-provider",
+        "address": "https://opencollective.com/eslint",
+        "description": "One-time and recurring donations by credit card, bank transfer, or PayPal."
+      },
+      {
+        "guid": "github-sponsors",
+        "type": "payment-provider",
+        "address": "https://github.com/sponsors/eslint",
+        "description": "One-time and recurring donations through GitHub billing, including invoicing."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "monthly-goal",
+        "status": "active",
+        "name": "Monthly funding goal",
+        "description": "Our overall goal for combined monthly donations. This pays team members for ongoing maintenance and for work on the ESLint modernization plan. See https://eslint.org/blog/2026/12/fundraising-for-eslint-roadmap/ for details.",
+        "amount": 20000,
+        "currency": "USD",
+        "frequency": "monthly",
+        "channels": ["open-collective", "github-sponsors"]
+      },
+      {
+        "guid": "monthly-sponsorship",
+        "status": "active",
+        "name": "Monthly sponsorship",
+        "description": "A recurring donation of any amount toward the monthly goal. Sponsorship tiers and their benefits are listed at https://eslint.org/donate.",
+        "amount": 0,
+        "currency": "USD",
+        "frequency": "monthly",
+        "channels": ["open-collective", "github-sponsors"]
+      },
+      {
+        "guid": "one-time-donation",
+        "status": "active",
+        "name": "One-time donation",
+        "description": "A one-time donation of any amount. GitHub Sponsors may limit the amount of one-time donations.",
+        "amount": 0,
+        "currency": "USD",
+        "frequency": "one-time",
+        "channels": ["open-collective", "github-sponsors"]
+      }
+    ],
+    "history": [
+      {
+        "year": 2022,
+        "income": 211656.13,
+        "expenses": 157270.48,
+        "currency": "USD",
+        "description": "https://eslint.org/blog/2023/01/eslint-2022-year-review/"
+      },
+      {
+        "year": 2023,
+        "income": 180646.53,
+        "expenses": 185646.98,
+        "currency": "USD",
+        "description": "https://eslint.org/blog/2024/02/eslint-2023-year-review/"
+      },
+      {
+        "year": 2024,
+        "income": 187964.3,
+        "expenses": 247669.54,
+        "currency": "USD",
+        "description": "https://eslint.org/blog/2025/01/eslint-2024-year-review/"
+      },
+      {
+        "year": 2025,
+        "income": 204451.97,
+        "expenses": 262150.09,
+        "currency": "USD",
+        "description": "https://eslint.org/blog/2026/01/eslint-2025-year-review/"
+      }
+    ]
+  }
+}
