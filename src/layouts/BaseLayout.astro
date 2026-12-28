@@ -120,9 +120,9 @@ const alternates = multilingual
 
 		<link
 			rel="preload"
-			href="/assets/fonts/Consolas.woff"
+			href="/assets/fonts/Inconsolata-subset.woff2"
 			as="font"
-			type="font/woff"
+			type="font/woff2"
 			crossorigin
 		/>
 		<link
@@ -174,7 +174,11 @@ const alternates = multilingual
 			/* Overrides for funky punctuators */
 			@font-face {
 				font-family: "Mono Punctuators";
-				src: url("/assets/fonts/Consolas.woff") format("woff");
+				src:
+					url("/assets/fonts/Inconsolata-subset.woff2")
+						format("woff2"),
+					url("/assets/fonts/Inconsolata-subset.zopfli.woff")
+						format("woff");
 				font-weight: 400;
 				unicode-range: U+40, U+7B, U+7D, U+28, U+29;
 				font-display: swap;
