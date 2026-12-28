@@ -1,8 +1,8 @@
 {
     "totals": {
-        "annualDonations": 108034.57535616,
-        "monthlyDonations": 9002.88127968,
-        "sponsorCount": 140
+        "annualDonations": 108441.16551636,
+        "monthlyDonations": 9036.76379303,
+        "sponsorCount": 142
     },
     "diamond": [],
     "platinum": [],
@@ -199,6 +199,15 @@
             "monthlyDonation": 35,
             "totalDonations": 1965,
             "source": "opencollective",
+            "tier": "backer"
+        },
+        {
+            "name": "Frontend Masters",
+            "url": "https://FrontendMasters.com",
+            "image": "https://github.com/frontendmasters.png",
+            "monthlyDonation": 33.79174044,
+            "totalDonations": 1132.76710787,
+            "source": "thanks.dev",
             "tier": "backer"
         },
         {
@@ -1068,6 +1077,15 @@
             "image": "https://github.com/tiendil.png",
             "monthlyDonation": 0.0910203,
             "totalDonations": 1.56271945,
+            "source": "thanks.dev",
+            "tier": "backer"
+        },
+        {
+            "name": "ProjectENIUS",
+            "url": null,
+            "image": "https://github.com/projectenius.png",
+            "monthlyDonation": 0.09077291,
+            "totalDonations": 0.09077291,
             "source": "thanks.dev",
             "tier": "backer"
         },
