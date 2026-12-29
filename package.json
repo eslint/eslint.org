@@ -21,6 +21,7 @@
     "build:minify-svg": "svgo -r -f ./",
     "build:sponsors": "node tools/generate-sponsors.js",
     "build:website": "astro build",
+    "test:types": "astro sync && tsc --noEmit",
     "fetch": "npm-run-all --parallel fetch:*",
     "fetch:stats": "node tools/fetch-stats.js",
     "fetch:sponsors": "node tools/fetch-sponsors.js",
@@ -112,7 +113,7 @@
     "stylelint": "^14.16.1",
     "stylelint-config-standard-scss": "^5.0.0",
     "tap-spot": "^1.1.2",
-    "typescript": "^5.9.3",
+    "typescript": "^6.0.3",
     "undici": "^6.29.2",
     "yorkie": "^2.0.0"
   },

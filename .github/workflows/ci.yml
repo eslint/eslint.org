@@ -27,6 +27,8 @@ jobs:
         run: npm run lint
       - name: Check Formatting
         run: npm run fmt:check
+      - name: Check Types
+        run: npm run test:types
       - name: Run build
         run: npm run build
       - name: Validate Internal Links
