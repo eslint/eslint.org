@@ -1,8 +1,8 @@
 {
     "totals": {
-        "annualDonations": 108441.16551636,
-        "monthlyDonations": 9036.76379303,
-        "sponsorCount": 142
+        "annualDonations": 108321.16551636,
+        "monthlyDonations": 9026.76379303,
+        "sponsorCount": 141
     },
     "diamond": [],
     "platinum": [],
@@ -322,14 +322,6 @@
             "tier": "backer"
         },
         {
-            "name": "Simon Lammes",
-            "image": "https://avatars.githubusercontent.com/u/46446421",
-            "url": "https://github.com/simon-lammes",
-            "monthlyDonation": 10,
-            "source": "github",
-            "tier": "backer"
-        },
-        {
             "name": "Buttondown",
             "image": "https://avatars.githubusercontent.com/u/48390753",
             "url": "https://buttondown.com",
@@ -447,7 +439,7 @@
             "url": "https://www.mymoneycomparison.com",
             "image": "https://images.opencollective.com/mymoneycomparison/93c0e0e/avatar.png",
             "monthlyDonation": 5,
-            "totalDonations": 65,
+            "totalDonations": 70,
             "source": "opencollective",
             "tier": "backer"
         },
