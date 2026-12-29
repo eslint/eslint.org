@@ -5,7 +5,7 @@ import MainLayout from "@/layouts/MainLayout.astro";
 import { getDonations, getSponsors, techsponsors } from "@/lib/data";
 import { capitalize, dollars, readableDateFromISO } from "@/lib/format";
 import { getRemoteImageWidth } from "@/lib/images";
-import { fill, getSite, localizeUrl, getLocalePaths } from "@/lib/site";
+import { fill, getSite, links, localizeUrl, getLocalePaths } from "@/lib/site";
 
 export const getStaticPaths = getLocalePaths;
 
@@ -17,6 +17,10 @@ const donations = (await getDonations()).slice(0, 50);
 const supportingText = fill(text.description, {
 	BACKER_COUNT: sponsors.totals.sponsorCount,
 	MONTHLY_DONATIONS: dollars(sponsors.totals.monthlyDonations),
+});
+
+const usageStat = fill(site.shared.usage_stat, {
+	STATE_OF_JS_URL: links.stateOfJSUsage,
 });
 
 // the height that the stylesheet shows the logos of each tier at
@@ -54,7 +58,7 @@ const fallbackImage = "/assets/images/people/_placeholder-avatar.svg";
 <MainLayout hook="sponsors_page" multilingual>
 	<Hero
 		title={text.title}
-		supportingText={supportingText}
+		supportingText={`${supportingText} ${usageStat}`}
 		primaryButton={{
 			text: text.hero.cta.text,
 			url: localizeUrl(text.hero.cta.url, Astro.currentLocale),

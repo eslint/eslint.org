@@ -54,6 +54,8 @@ shared:
     Un correcteur extensible et configurable pour identifier et signaler
     certains patterns en JavaScript. Entretenez facilement la qualité de votre
     code.
+  usage_stat: >
+    ESLint est utilisé régulièrement par 82 % des personnes ayant répondu à l'enquête <a href="STATE_OF_JS_URL">State of JavaScript 2026</a>.
   title_format: PAGE_TITLE - ESLint - Correcteur JavaScript Extensible
   skip_to_content: Aller directement au contenu
 

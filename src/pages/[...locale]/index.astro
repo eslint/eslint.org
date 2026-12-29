@@ -77,6 +77,9 @@ const stats_desc = fill(site.homepage.stats.description, {
 		Astro.currentLocale,
 	).full,
 });
+const usageStat = fill(site.shared.usage_stat, {
+	STATE_OF_JS_URL: links.stateOfJSUsage,
+});
 const sponsors_desc = fill(site.homepage.sponsors.description, {
 	ANNUAL_DONATIONS: dollars(sponsors.totals.annualDonations),
 	SPONSOR_COUNT: sponsors.totals.sponsorCount,
@@ -433,7 +436,8 @@ const techSponsors = techsponsors.map(sponsor => ({
 			<header class="section-head center-text">
 				<h2 class="section-title h3">{site.homepage.stats.title}</h2>
 				<p class="section-supporting-text fs-step-0">
-					{stats_desc}
+					{stats_desc}{" "}
+					<Fragment set:html={usageStat} />
 				</p>
 			</header>
 			<div class="metrics center-text">

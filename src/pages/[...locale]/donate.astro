@@ -30,6 +30,10 @@ const supportingText = fill(text.description, {
 	TRANSACTIONS_URL: links.openCollectiveTransactions,
 });
 
+const usageStat = fill(site.shared.usage_stat, {
+	STATE_OF_JS_URL: links.stateOfJSUsage,
+});
+
 /**
  * Creates a link to the /donate-now page with some of its options chosen.
  * @param options The options to choose, keyed by form field name.
@@ -120,7 +124,8 @@ function getBudgetText(description: string): string {
 			<header class="section-head center-text">
 				<h2 class="section-title h3">{text.why.title}</h2>
 				<p class="section-supporting-text fs-step-0">
-					{text.why.description}
+					{text.why.description}{" "}
+					<Fragment set:html={usageStat} />
 				</p>
 			</header>
 			<div class="metrics center-text">

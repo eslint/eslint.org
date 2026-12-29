@@ -52,6 +52,8 @@ shared:
   eslint_logo_alt: ESLint 图标
   description: >
     插件化、可配置的 JavaScript 代码检查工具，让你轻松地提高代码质量。
+  usage_stat: >
+    在 <a href="STATE_OF_JS_URL">State of JavaScript 2026</a> 调查中，82% 的受访者经常使用 ESLint。
   title_format: PAGE_TITLE - ESLint - 插件化的 JavaScript 代码检查工具
   skip_to_content: 跳转到正文
 

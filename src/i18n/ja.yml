@@ -53,6 +53,8 @@ shared:
   description: >
     JavaScriptのパターンを識別し報告するための、プラグイン可能で設定可能なリンターツールです。
     コードの品質を簡単に維持することができます。
+  usage_stat: >
+    <a href="STATE_OF_JS_URL">State of JavaScript 2026</a>の調査では、回答者の82%がESLintを日常的に使用しています。
   title_format: PAGE_TITLE - ESLint - プラグイン可能なJavaScriptリンターツール
   skip_to_content: 本文へスキップ
 

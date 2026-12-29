@@ -55,6 +55,8 @@ shared:
     Ein erweiterbares und konfigurierbares Lint-Werkzeug, um Muster
     in JavaScript zu erkennen und zu melden. Es ist ein Leichtes,
     deine Code-Qualität hoch zu halten.
+  usage_stat: >
+    ESLint wird laut der Umfrage <a href="STATE_OF_JS_URL">State of JavaScript 2026</a> von 82 % der Befragten regelmäßig verwendet.
   title_format: PAGE_TITLE - ESLint - Erweiterbarer JavaScript Linter
   skip_to_content: Gehe zum Hauptinhalt
 

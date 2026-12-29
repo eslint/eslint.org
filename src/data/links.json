@@ -22,5 +22,6 @@
     "donateNow": "/donate-now/",
     "openCollective": "https://opencollective.com/eslint",
     "githubSponsors": "https://github.com/sponsors/eslint",
-    "openCollectiveTransactions": "https://opencollective.com/eslint/transactions"
+    "openCollectiveTransactions": "https://opencollective.com/eslint/transactions",
+    "stateOfJSUsage": "https://2026.stateofjs.com/en-US/other-tools/#utilities"
 }
