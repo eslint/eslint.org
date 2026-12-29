@@ -224,6 +224,7 @@ homepage:
     text: Trouvez et corrigez les erreurs de votre code JavaScript
     highlight_word: erreurs
     wrong_word: errurs
+    language_word: JavaScript
 
   install:
     title: Comment installer ESLint

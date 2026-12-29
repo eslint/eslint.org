@@ -18,6 +18,33 @@
 
 import { getCollection, getEntry } from "astro:content";
 import links from "../data/links.json";
+import type de from "../i18n/de.yml";
+import type en from "../i18n/en.yml";
+import type es from "../i18n/es.yml";
+import type fr from "../i18n/fr.yml";
+import type hi from "../i18n/hi.yml";
+import type ja from "../i18n/ja.yml";
+import type ptBr from "../i18n/pt-br.yml";
+import type zhHans from "../i18n/zh-hans.yml";
+
+//-----------------------------------------------------------------------------
+// Types
+//-----------------------------------------------------------------------------
+
+type Translation =
+	| typeof de
+	| typeof en
+	| typeof es
+	| typeof fr
+	| typeof hi
+	| typeof ja
+	| typeof ptBr
+	| typeof zhHans;
+
+type Site = Omit<Translation, "navigation"> & {
+	navigation: { text: string; link: keyof typeof links; target?: string }[];
+	[hook: string]: any;
+};
 
 //-----------------------------------------------------------------------------
 // Data
@@ -100,11 +127,11 @@ export { links };
  */
 export async function getSite(
 	locale: string | undefined = DEFAULT_LOCALE,
-): Promise<any> {
+): Promise<Site> {
 	const defaultSite = (await getEntry("sites", DEFAULT_LOCALE))!.data;
 
 	if (locale === DEFAULT_LOCALE) {
-		return defaultSite;
+		return defaultSite as Site;
 	}
 
 	const entry = await getEntry("sites", locale);

@@ -218,6 +218,7 @@ homepage:
     text: Encuentra y arregla problemas en su código Javascript
     highlight_word: problemas
     wrong_word: problmes
+    language_word: Javascript
 
   install:
     title: Código de instalación rápido de ESLint

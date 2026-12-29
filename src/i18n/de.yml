@@ -235,6 +235,7 @@ homepage:
     text: Finde und behebe Probleme in deinem JavaScript Code
     highlight_word: Probleme
     wrong_word: Probelme
+    language_word: JavaScript
 
   install:
     title: ESLint-Code zur Schnellinstallation

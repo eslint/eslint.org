@@ -216,6 +216,7 @@ homepage:
     text: JavaScriptコードの問題点の発見と修正
     highlight_word: problems
     wrong_word: problmes
+    language_word: JavaScript
 
   install:
     title: ESLint インストールコマンド
