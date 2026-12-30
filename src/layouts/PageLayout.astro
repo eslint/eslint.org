@@ -29,7 +29,7 @@ const {
 	<Header />
 
 	<main id="main" class="post-main" tabindex="-1">
-		<Hero title={title} supportingText={description} />
+		<Hero title={title ?? ""} supportingText={description} />
 
 		<div class="content-container content-container__no-sidebar">
 			<slot />

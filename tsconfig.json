@@ -1,10 +1,20 @@
 {
-  "extends": "astro/tsconfigs/base",
+  "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
     "paths": {
       "@/*": ["./src/*"]
     }
   },
+  "contentMappers": [
+    {
+      "package": "@astrojs/ts-content-mapper",
+      "extensions": [".astro"]
+    },
+    {
+      "package": "@motherload/yaml",
+      "extensions": [".yml"]
+    }
+  ],
   "include": [".astro/types.d.ts", "src", "astro.config.js"],
   "exclude": ["dist", "src/components/playground"]
 }

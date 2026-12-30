@@ -209,6 +209,7 @@ homepage:
     text: अपने JavaScript कोड में समस्याओं का पता लगाएं और उन्हें ठीक करें
     highlight_word: problems
     wrong_word: problmes
+    language_word: JavaScript
 
   install:
     title: ESLint इंस्टॉल कमांड

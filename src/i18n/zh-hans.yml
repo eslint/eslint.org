@@ -212,6 +212,7 @@ homepage:
     text: 检测并修复 JavaScript 代码中的问题。
     highlight_word: 代码中的问题。
     wrong_word: 代码中的提问。
+    language_word: JavaScript
 
   install:
     title: 快速安装 ESLint
