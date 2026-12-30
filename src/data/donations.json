@@ -1,5 +1,14 @@
 [
     {
+        "id": "SA_kwHOAFvahM4AGIe9",
+        "name": "kaitou1s",
+        "image": "https://avatars.githubusercontent.com/u/54185272",
+        "url": "https://info.hoagvu.dev/",
+        "amount": 1,
+        "date": "2026-12-29T07:18:41Z",
+        "source": "github"
+    },
+    {
         "id": "SA_kwHOAFvahM4AGIJr",
         "name": "elecdeer",
         "image": "https://avatars.githubusercontent.com/u/37701077",
@@ -321,15 +330,6 @@
         "image": "https://images.opencollective.com/oc-javascript-fund/4e5d7a5/logo.png",
         "amount": 50,
         "date": "2026-02-15T12:01:19.840Z",
-        "source": "opencollective"
-    },
-    {
-        "id": "3kzxy4v0-7wlr6mko-r47qmj9n-o8agdbe5",
-        "name": "JavaScript Fund",
-        "url": "https://funds.ecosyste.ms/funds/javascript",
-        "image": "https://images.opencollective.com/oc-javascript-fund/4e5d7a5/logo.png",
-        "amount": 228.53,
-        "date": "2026-02-15T12:01:15.893Z",
         "source": "opencollective"
     }
 ]
