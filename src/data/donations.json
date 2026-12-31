@@ -1,5 +1,14 @@
 [
     {
+        "id": "or_QnjxXy0ckgpaWbNCrG2Ho",
+        "name": "Guest",
+        "url": null,
+        "image": "https://images.opencollective.com/guest-bc2707c9/avatar.png",
+        "amount": 10,
+        "date": "2026-12-31T05:53:04.667Z",
+        "source": "opencollective"
+    },
+    {
         "id": "SA_kwHOAFvahM4AGIe9",
         "name": "kaitou1s",
         "image": "https://avatars.githubusercontent.com/u/54185272",
@@ -321,15 +330,6 @@
         "image": "https://images.opencollective.com/coni2k/0062ab9/avatar.png",
         "amount": 52,
         "date": "2026-03-05T08:21:10.407Z",
-        "source": "opencollective"
-    },
-    {
-        "id": "e0adkjrv-8xwm69or-yw467z5n-4l93bgoy",
-        "name": "JavaScript Fund",
-        "url": "https://funds.ecosyste.ms/funds/javascript",
-        "image": "https://images.opencollective.com/oc-javascript-fund/4e5d7a5/logo.png",
-        "amount": 50,
-        "date": "2026-02-15T12:01:19.840Z",
         "source": "opencollective"
     }
 ]
