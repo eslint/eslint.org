@@ -52,6 +52,8 @@ shared:
   eslint_logo_alt: ESLint प्रतीक चिन्ह
   description: >
     JavaScript में पैटर्न को पहचानने और रिपोर्ट करने के लिए प्लग करने योग्य और कॉन्फ़िगर करने योग्य लिंटर टूल। अपने कोड की गुणवत्ता को आसानी से बनाए रखें।
+  usage_stat: >
+    <a href="STATE_OF_JS_URL">State of JavaScript 2026</a> सर्वेक्षण में 82% उत्तरदाता नियमित रूप से ESLint का उपयोग करते हैं।
   title_format: PAGE_TITLE - ESLint - Pluggable JavaScript Linter
   skip_to_content: मुख्य विषयवस्तु में जाएं
 

@@ -53,6 +53,8 @@ shared:
   description: >
     Herramienta extensible mediante plugins y personalizable para encontrar
     y reportar patrones en Javascript. Mantenga la calidad de su código con facilidad.
+  usage_stat: >
+    El 82 % de los encuestados en <a href="STATE_OF_JS_URL">State of JavaScript 2026</a> usa ESLint regularmente.
   title_format: PAGE_TITLE - ESLint - Extensible mediante plugins, analizador de errores en JavaScript
   skip_to_content: Ir al contenido principal
 

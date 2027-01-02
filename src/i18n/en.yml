@@ -60,6 +60,8 @@ shared:
   description: >
     A pluggable and configurable linter tool for identifying and reporting on
     patterns in JavaScript. Maintain your code quality with ease.
+  usage_stat: >
+    ESLint is used regularly by 82% of respondents in the <a href="STATE_OF_JS_URL">State of JavaScript 2026</a> survey.
   title_format: PAGE_TITLE - ESLint - Pluggable JavaScript Linter
   skip_to_content: Skip to main content
 
